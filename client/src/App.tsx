@@ -10,6 +10,9 @@ import Home from "./pages/Home";
 import LabsPage from "./pages/LabsPage";
 import WolframPage from "./pages/WolframPage";
 import DojoPage from "./pages/DojoPage";
+import DojoDetailPage from "./pages/DojoDetailPage";
+import DojoModulePage from "./pages/DojoModulePage";
+import { DojoProgressProvider } from "./contexts/DojoProgressContext";
 import ChallengesPage from "./pages/ChallengesPage";
 import CurriculumPage from "./pages/CurriculumPage";
 
@@ -20,6 +23,8 @@ function Router() {
       <Route path="/labs" component={LabsPage} />
       <Route path="/wolfram" component={WolframPage} />
       <Route path="/dojo" component={DojoPage} />
+      <Route path="/dojo/:dojoId" component={DojoDetailPage} />
+      <Route path="/dojo/:dojoId/:moduleId" component={DojoModulePage} />
       <Route path="/challenges" component={ChallengesPage} />
       <Route path="/curriculum" component={CurriculumPage} />
       <Route path="/404" component={NotFound} />
@@ -34,10 +39,12 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <ProgressProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Router />
-          </TooltipProvider>
+          <DojoProgressProvider>
+            <TooltipProvider>
+              <Toaster />
+              <Router />
+            </TooltipProvider>
+          </DojoProgressProvider>
         </ProgressProvider>
       </ThemeProvider>
     </ErrorBoundary>

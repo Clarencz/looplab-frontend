@@ -2,6 +2,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowUpRight, Award, CheckCircle2, Menu, X } from "lucide-react";
 import { useProgress } from "@/contexts/ProgressContext";
+import { useDojoProgress } from "@/contexts/DojoProgressContext";
 
 export function RelayGlyph({ className = "" }: { className?: string }) {
   return (
@@ -25,7 +26,9 @@ const NAV_LINKS = [
 export function PageLayout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { currentBelt, totalXp, completedMilestones, totalMilestones } = useProgress();
+  const { completedMilestones, totalMilestones } = useProgress();
+  const { belt, solvedCount, totalChallenges } = useDojoProgress();
+  const beltLabel = `${belt ? belt.name : "No belt"} · ${solvedCount}/${totalChallenges}`;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -48,7 +51,7 @@ export function PageLayout({ children }: { children: ReactNode }) {
             aria-label="Primary navigation"
           >
             {NAV_LINKS.map((item) => {
-              const active = location === item.href;
+              const active = item.href === "/" ? location === "/" : location.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
@@ -65,12 +68,10 @@ export function PageLayout({ children }: { children: ReactNode }) {
             <Link
               href="/dojo"
               className="flex items-center gap-2 border border-white/15 bg-white/5 px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#d9d9d0] hover:border-[#b7eb2d]"
-              title="Dojo Belt Rank & XP"
+              title="Dojo belt and challenges solved"
             >
               <Award className="h-3.5 w-3.5 text-[#b7eb2d]" />
-              <span>
-                {currentBelt.name} · {totalXp} XP
-              </span>
+              <span>{beltLabel}</span>
             </Link>
             <Link
               href="/challenges"
@@ -105,7 +106,7 @@ export function PageLayout({ children }: { children: ReactNode }) {
           >
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => {
-                const active = location === item.href;
+                const active = item.href === "/" ? location === "/" : location.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
@@ -119,7 +120,7 @@ export function PageLayout({ children }: { children: ReactNode }) {
               })}
               <div className="mt-3 flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#b7eb2d]">
                 <span className="inline-flex items-center gap-1.5">
-                  <Award className="h-4 w-4" /> {currentBelt.name} · {totalXp} XP
+                  <Award className="h-4 w-4" /> {beltLabel}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4" /> {completedMilestones}/{totalMilestones} Mastered

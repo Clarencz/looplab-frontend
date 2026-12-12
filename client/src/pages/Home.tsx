@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 import { PageLayout, RelayGlyph } from "@/components/Layout";
 import { useProgress } from "@/contexts/ProgressContext";
-import { DOJO_CHALLENGES } from "@/data/dojoAndWolframData";
+import { useDojoProgress } from "@/contexts/DojoProgressContext";
+import { DOJOS } from "@shared/dojo/catalog";
 import { challengeQuestions } from "@/data/mathCurriculum";
 
 const learningStages = [
@@ -30,24 +31,19 @@ const learningStages = [
   ],
   [
     "03",
-    "Exploit",
-    "Use the Dojo Math Terminal to factor moduli, invert matrices, and solve optimization targets.",
+    "Do",
+    "Work your own randomized problems in the Dojo workspace: every learner gets different numbers.",
   ],
   [
     "04",
-    "Capture",
-    "Submit MATH{...} flags to earn XP, climb Dojo belt ranks, and unlock official mathematical writeups.",
+    "Check",
+    "Get exact, instant checking, hints only after you've struggled, and worked solutions once you've solved it.",
   ],
 ];
 
 export default function Home() {
-  const {
-    exploredLabs,
-    solvedIds,
-    pwnedCount,
-    totalXp,
-    currentBelt,
-  } = useProgress();
+  const { exploredLabs, solvedIds } = useProgress();
+  const { belt, solvedCount: dojoSolved, totalChallenges } = useDojoProgress();
 
   const exploredCount = Object.values(exploredLabs).filter(Boolean).length;
   const solvedCount = Object.values(solvedIds).filter(Boolean).length;
@@ -76,8 +72,8 @@ export default function Home() {
       title: "Math Dojo Arena",
       href: "/dojo",
       icon: Terminal,
-      stat: `${pwnedCount} / ${DOJO_CHALLENGES.length} targets pwned · ${totalXp} XP`,
-      copy: "pwn.college & HTB-style challenges with a live Math Terminal, MATH{...} flags, and belt progression.",
+      stat: `${dojoSolved} / ${totalChallenges} challenges · ${DOJOS.length} dojos`,
+      copy: "A pwn.college-style roadmap from school maths to ML: lectures, a live workspace, per-learner problems and belts.",
       cta: "Enter Dojo",
     },
     {
@@ -128,7 +124,7 @@ export default function Home() {
               See the math. Capture the flag.
             </h1>
             <p className="reveal-up delay-2 mt-7 max-w-[580px] font-serif text-[1.24rem] leading-[1.45] text-[#e7e6dc] sm:text-[1.38rem]">
-              MathematLab pairs Wolfram-style computational notebooks and live geometric labs with a pwn.college-inspired Math Dojo—learn by manipulating systems and solving hands-on targets.
+              MathematLab pairs Wolfram-style computational notebooks and live geometric labs with a pwn.college-inspired Math Dojo—learn by manipulating systems and solving hands-on problems you can check.
             </p>
             <div className="reveal-up delay-3 mt-10 flex flex-wrap items-center gap-3">
               <Link className="btn-lime inline-flex" href="/labs">
@@ -146,11 +142,13 @@ export default function Home() {
           <div className="hidden items-end justify-end pb-16 lg:flex">
             <div className="max-w-[240px] border-l border-[#b7eb2d] pl-5 text-[0.77rem] leading-relaxed text-[#d5d6ce]">
               <span className="mb-2 inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.16em] text-[#b7eb2d]">
-                <Award className="h-3.5 w-3.5" /> {currentBelt.name}
+                <Award className="h-3.5 w-3.5" /> {belt ? belt.name : "No belt yet"}
               </span>
-              <div className="font-mono text-xs text-[#f4f1e8]">{totalXp} XP earned</div>
+              <div className="font-mono text-xs text-[#f4f1e8]">
+                {dojoSolved}/{totalChallenges} challenges solved
+              </div>
               <p className="mt-2">
-                Explore visual proofs, compute in the notebook, and capture flags in the Dojo.
+                Explore visual proofs, compute in the notebook, and earn belts in the Dojo.
               </p>
             </div>
           </div>
@@ -169,7 +167,7 @@ export default function Home() {
                 Four dedicated workspaces for visual &amp; computational mastery.
               </h2>
               <p className="max-w-[440px] font-serif text-[1.15rem] leading-[1.5] text-[#4d5047]">
-                Jump directly into any workspace below. Your explored labs, solved challenges, and Dojo XP stay synced across every page.
+                Jump directly into any workspace below. Your explored labs, solved challenges, and Dojo belts stay synced across every page.
               </p>
             </div>
 

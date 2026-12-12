@@ -9,6 +9,43 @@ export const proofConcepts: Concept[] = [
     minutes: 10,
     buildsOn: [],
     practice: [{ dojo: "proofs", module: "logic" }],
+    palette: { p: "sky", q: "amber", result: "lime" },
+    blocks: [
+      { t: "wonder", text: "\"If it rains, the match is cancelled.\" It didn't rain, and the match was cancelled anyway. Was the sentence a lie?" },
+      { t: "p", text: "Proofs are written with a handful of words: **and**, **or**, **not**, **if … then**, **for all** and **there exists**. Each has an exact meaning, sometimes stricter than in everyday speech. Take two statements {{p|P}} and {{q|Q}}, each either true or false, and see how the words combine them into a {{result|result}}." },
+      { t: "visual", v: "truth-switches", caption: "Flip P and Q. Every combined sentence updates, and the table shows all four cases at once." },
+      {
+        t: "notice",
+        items: [
+          "Right now P is {{=p}} and Q is {{=q}}. \"P and Q\" is {{=and}}; \"P or Q\" is {{=or}}.",
+          "\"If P then Q\" is {{=implies}}. It's false in only one row: P true and Q false. When P is false the sentence makes no promise, so it can't be broken. The rain sentence wasn't a lie.",
+          "Compare \"not (P and Q)\", which is {{=notand}}, with \"(not P) or (not Q)\", which is {{=demorgan}}. Try all four cases: they always agree.",
+          "In maths, \"or\" is inclusive: \"P or Q\" is true when both are true.",
+        ],
+      },
+      { t: "predict", id: "logic-1", q: "What is the negation of \"every swan is white\"?", options: ["Every swan is black", "No swan is white", "At least one swan is not white", "Some swans are white"], answer: 2, explain: "To show that \"every swan is white\" is false, one swan that isn't white is enough. Negating \"for all\" gives \"there exists … not\"." },
+      { t: "define", term: "If P then Q", text: "The statement P → Q is false only when P is true and Q is false. Its **contrapositive**, \"if not Q then not P\", always means the same thing. Its **converse**, \"if Q then P\", does not." },
+      { t: "formula", parts: ["not (", ["P", "p"], " and ", ["Q", "q"], ")  ≡  (not ", ["P", "p"], ") or (not ", ["Q", "q"], ")"], caption: "De Morgan's law: to negate an \"and\", negate each part and switch to \"or\". It works the other way round too." },
+      {
+        t: "example",
+        title: "Negating a sentence with quantifiers",
+        steps: [
+          "Statement: \"Every student passed at least one exam.\"",
+          "Its shape: for every student, there exists an exam they passed.",
+          "Negate one piece at a time: \"for every\" becomes \"there exists\", \"there exists\" becomes \"for every\", and \"passed\" becomes \"did not pass\".",
+          "Result: \"There is a student who failed every exam.\"",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Programming", text: "`if`, `&&` and `||` are these words. De Morgan's law is how programmers simplify a tangled condition." },
+          { title: "Search", text: "Search filters combine conditions with AND and OR, exactly as in the truth table." },
+          { title: "Contracts", text: "An \"if … then\" clause only binds when its condition happens, just like P → Q." },
+        ],
+      },
+      { t: "p", text: "With this vocabulary you can start proving things, beginning with how to disprove them: [[counterexamples]]." },
+    ],
     study: [{ title: "Book of Proof, Chapter 2: Logic", source: "Richard Hammack (free PDF)", url: "https://www.people.vcu.edu/~rhammack/BookOfProof/" }],
   },
   {
@@ -73,6 +110,44 @@ export const proofConcepts: Concept[] = [
     minutes: 10,
     buildsOn: ["induction"],
     practice: [{ dojo: "proofs", module: "writing-proofs" }],
+    palette: { list: "sky", n: "amber", fresh: "rose" },
+    blocks: [
+      { t: "wonder", text: "Are there infinitely many prime numbers? You can't check them all. But you can show that every list of primes, however long, is missing one." },
+      { t: "p", text: "A **proof by contradiction** starts by assuming the opposite of what you want to prove, then follows the logic until something breaks. Here, assume the primes run out, so that some {{list|finite list}} contains every prime. Build one {{n|special number N}} from that list and see what happens." },
+      { t: "visual", v: "prime-escape", caption: "Pick any primes to play the part of \"all the primes there are\". N is their product plus one." },
+      {
+        t: "notice",
+        items: [
+          "Your list is {{=list}}. Their product is {{=product}}, so N = {{=n}}.",
+          "Divide N by any prime on the list and the remainder is 1. So no prime on the list divides N.",
+          "But every whole number above 1 has at least one prime factor. N factors as {{=factors}}, so N is {{=verdict}}.",
+          "Either way, {{=fresh}} is a prime that's missing from the list, so the assumption that the list held every prime was false.",
+          "Choose the first six primes: N = 30031 is not prime. The argument never needed N to be prime, only to have a prime factor that isn't on the list.",
+        ],
+      },
+      { t: "predict", id: "contra-1", q: "The argument shows that N = (product of the list) + 1 has a prime factor missing from the list. Does that mean N is always prime?", options: ["Yes, always", "No: 2·3·5·7·11·13 + 1 = 30031 = 59 × 509", "Only when the list is short", "Only when N is odd"], answer: 1, explain: "N only needs a new prime factor, and 30031 has two: 59 and 509. \"N is always prime\" is a common mistake when people retell this proof." },
+      { t: "define", term: "Proof by contradiction", text: "To prove a statement S, assume \"not S\" and deduce something impossible, such as a number that is both even and odd. True assumptions can't lead to falsehoods, so \"not S\" must be false, and S is true." },
+      { t: "formula", parts: [["N", "n"], " = ", ["p₁ · p₂ · ⋯ · pₖ", "list"], " + 1"], caption: "Every prime pᵢ on the list leaves remainder 1 when it divides N, so N's prime factors are all new." },
+      {
+        t: "example",
+        title: "√2 is not a fraction",
+        steps: [
+          "Assume the opposite: √2 = a/b, a fraction in lowest terms.",
+          "Square both sides: 2 = a²/b², so a² = 2b². That makes a² even, so a is even. Write a = 2c.",
+          "Then 4c² = 2b², so b² = 2c². That makes b even too.",
+          "Now a and b are both even, so a/b wasn't in lowest terms after all. That's a contradiction, so no such fraction exists.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Computer science", text: "No program can decide, for every program, whether it eventually stops. The proof is by contradiction." },
+          { title: "Cryptography", text: "RSA needs a steady supply of large primes. Euclid's argument guarantees they never run out." },
+          { title: "Everyday reasoning", text: "\"If they had been here, the camera would show them. It doesn't, so they weren't.\" That's the contrapositive from [[logic]] at work." },
+        ],
+      },
+      { t: "p", text: "Contradiction, induction and counterexamples are the three tools of this line. The words they're built from are in [[logic]]." },
+    ],
     study: [{ title: "Book of Proof, Chapter 6: Proof by contradiction", source: "Richard Hammack (free PDF)", url: "https://www.people.vcu.edu/~rhammack/BookOfProof/" }],
   },
 ];
@@ -231,6 +306,43 @@ export const changeConcepts: Concept[] = [
     minutes: 10,
     buildsOn: ["area", "derivative"],
     practice: [{ dojo: "calculus", module: "integration" }],
+    palette: { f: "sky", area: "amber", slope: "lime" },
+    blocks: [
+      { t: "wonder", text: "A car's speedometer shows its speed; its odometer shows the distance travelled. Each can be worked out from the other. How?" },
+      { t: "p", text: "Take a function {{f|f}} and sweep out the {{area|area}} under it from 0 up to a moving edge at x. That gives a new function, A(x): the area so far. The big question is how fast A grows as the edge moves. The {{slope|slope}} of A turns out to have a remarkably simple answer." },
+      { t: "visual", v: "area-accumulator", caption: "Drag the edge along the top graph. The bottom graph records the area swept out so far." },
+      {
+        t: "notice",
+        items: [
+          "At x = {{=x}} the height of f is {{=fx}}, and the slope of A is {{=slope}}. They match.",
+          "Move the edge anywhere and they still match. Nudging the edge by a tiny width h adds a thin strip of area, about f(x) × h, so A grows at rate f(x).",
+          "Where f dips below the axis, area counts as negative and A goes down. Right now A is {{=sign}}.",
+          "The area so far is {{=area}}. You could find it by adding up thin rectangles, or much faster from any function whose slope is f.",
+        ],
+      },
+      { t: "predict", id: "ftc-1", q: "f(x) = 3x². Without drawing anything, what is the area under it from x = 0 to x = 2?", options: ["6", "8", "12", "4"], answer: 1, explain: "x³ has slope 3x², so the area from 0 to 2 is 2³ − 0³ = 8. No rectangles needed." },
+      { t: "define", term: "The Fundamental Theorem of Calculus", text: "If A(x) is the area under f from a to x, then A′(x) = f(x): differentiating the area gives back the function. So to find the area from a to b, find any **antiderivative** F (a function with F′ = f) and subtract: F(b) − F(a)." },
+      { t: "formula", parts: [["∫ₐᵇ f(x) dx", "area"], " = F(b) − F(a),   where ", ["F′", "slope"], " = ", ["f", "f"]], caption: "Areas, which you'd otherwise add up from slices, come from reversing a derivative." },
+      {
+        t: "example",
+        title: "Distance from speed",
+        steps: [
+          "A train's speed is v(t) = 4t metres per second, for t from 0 to 5 seconds.",
+          "The distance it travels is the area under the speed graph: ∫₀⁵ 4t dt.",
+          "An antiderivative of 4t is 2t², because the slope of 2t² is 4t.",
+          "So the distance is 2·5² − 2·0² = 50 metres. The graph is a triangle with area ½ × 5 × 20 = 50 ✓.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Physics", text: "Speed gives distance, force gives work, and flow rate gives volume, each by integrating." },
+          { title: "Probability", text: "Area under a probability density gives a probability. Its antiderivative is the cumulative distribution." },
+          { title: "Economics", text: "Add up the cost of each extra unit (the marginal cost) and you get the total cost." },
+        ],
+      },
+      { t: "p", text: "Slopes and areas are now two sides of one idea. Next: the derivative in many directions at once, in [[gradients]]." },
+    ],
     study: [
       { title: "MIT 18.01SC Unit 3: The definite integral", source: "MIT OpenCourseWare", url: "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" },
       { title: "Essence of calculus, ch. 8", source: "3Blue1Brown", url: "https://www.3blue1brown.com/topics/calculus" },
@@ -244,6 +356,43 @@ export const changeConcepts: Concept[] = [
     minutes: 10,
     buildsOn: ["optimization", "vectors"],
     practice: [{ dojo: "calculus", module: "multivariable" }, { dojo: "math-for-ml", module: "losses" }],
+    palette: { uphill: "rose", downhill: "lime", contour: "violet" },
+    blocks: [
+      { t: "wonder", text: "You're on a foggy hillside and want to reach the valley floor. You can only feel the slope under your feet. Which way do you step?" },
+      { t: "p", text: "A function of two inputs, f(x, y), is a landscape. Its {{contour|contour lines}} join points of equal height. At any point, the slope depends on which way you face. The **gradient** ∇f is the arrow pointing {{uphill|straight uphill}}, the steepest way up. Step the opposite way, {{downhill|downhill}}, and the height drops as fast as possible." },
+      { t: "visual", v: "hill-walker", caption: "A bowl-shaped loss f(x, y). Each step moves against the gradient, scaled by the learning rate η." },
+      {
+        t: "notice",
+        items: [
+          "The walker is at ({{=x}}, {{=y}}), where the loss is {{=loss}} and the gradient is ({{=gx}}, {{=gy}}).",
+          "The uphill arrow always crosses the contour lines at right angles. Along a contour line the height doesn't change at all.",
+          "Take some steps: so far, {{=steps}} with η = {{=eta}}. Near the bottom the gradient shrinks, so the steps shrink too, and the walker slows as it arrives.",
+          "Raise η to 0.7 or more and step again. In the steep direction each step overshoots and lands higher than before. A learning rate that's too big makes training blow up.",
+        ],
+      },
+      { t: "predict", id: "grad-1", q: "At some point the gradient is (2, 0). Which way should you step to go downhill fastest?", options: ["In the +x direction", "In the −x direction", "In the +y direction", "Any direction: the ground is flat"], answer: 1, explain: "The gradient points uphill, in the +x direction, so steepest downhill is the opposite: −x. The 0 in the y slot means the ground is level in the y direction." },
+      { t: "define", term: "Gradient", text: "For f(x, y), the gradient is the vector of partial derivatives, ∇f = (∂f/∂x, ∂f/∂y). Each is the slope you get by changing one input while holding the other fixed. The gradient points in the direction of steepest increase, and its length is that steepest slope." },
+      { t: "formula", parts: ["(x, y)  ←  (x, y) ", ["− η ∇f(x, y)", "downhill"]], caption: "Gradient descent: repeat this update until the steps become tiny." },
+      {
+        t: "example",
+        title: "One step by hand",
+        steps: [
+          "Take f(x, y) = x² + y², starting at (3, 1), with η = 0.1.",
+          "The partial derivatives are ∂f/∂x = 2x = 6 and ∂f/∂y = 2y = 2, so ∇f = (6, 2).",
+          "Step: (3, 1) − 0.1 × (6, 2) = (2.4, 0.8).",
+          "The loss falls from 9 + 1 = 10 to 5.76 + 0.64 = 6.4 ✓.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Training neural networks", text: "This is how networks learn: gradient descent on the loss, with millions of inputs instead of two." },
+          { title: "Heat and water", text: "Heat flows down the temperature gradient. Streams run straight downhill, across the contour lines on a map." },
+          { title: "Maps", text: "Contour lines packed close together mean a steep slope, which means a long gradient arrow." },
+        ],
+      },
+      { t: "p", text: "Gradient descent needs a loss to minimise. The classic one is the squared error behind [[least-squares]]." },
+    ],
     study: [
       { title: "MIT 18.02SC Unit 2: Partial derivatives", source: "MIT OpenCourseWare", url: "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/" },
       { title: "Mathematics for Machine Learning, ch. 5 & 7", source: "Deisenroth, Faisal & Ong (free ebook)", url: "https://mml-book.github.io/book/mml-book.pdf" },

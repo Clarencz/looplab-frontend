@@ -1,40 +1,44 @@
-/** Operational Modernism: a focused, light-mode project ledger wrapped in a calm application shell. */
+/** Operational Modernism: multipage interactive mathematics platform. */
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { ProgressProvider } from "./contexts/ProgressContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-
+import LabsPage from "./pages/LabsPage";
+import WolframPage from "./pages/WolframPage";
+import DojoPage from "./pages/DojoPage";
+import ChallengesPage from "./pages/ChallengesPage";
+import CurriculumPage from "./pages/CurriculumPage";
 
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
+      <Route path="/" component={Home} />
+      <Route path="/labs" component={LabsPage} />
+      <Route path="/wolfram" component={WolframPage} />
+      <Route path="/dojo" component={DojoPage} />
+      <Route path="/challenges" component={ChallengesPage} />
+      <Route path="/curriculum" component={CurriculumPage} />
+      <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+      <ThemeProvider defaultTheme="light">
+        <ProgressProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </ProgressProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

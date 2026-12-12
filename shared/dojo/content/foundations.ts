@@ -216,7 +216,6 @@ export const foundations: DojoDef = {
       id: "trigonometry",
       name: "Trigonometry & the Unit Circle",
       description: "Sine and cosine as coordinates on the unit circle; radians as arc length.",
-      lab: { id: "trigonometry", label: "Unit Circle Lab" },
       resources: [
         R.khan("trigonometry", "Trigonometry"),
         R.mathIsFun("geometry/unit-circle.html", "The unit circle"),

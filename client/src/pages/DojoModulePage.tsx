@@ -1,11 +1,12 @@
 import { useEffect } from "react";
 import { Link, useLocation, useParams, useSearch } from "wouter";
-import { BookOpen, CheckCircle2, Circle, ExternalLink, FlaskConical, PlayCircle, Eye, PenLine } from "lucide-react";
+import { BookOpen, CheckCircle2, Circle, ExternalLink, GraduationCap, PlayCircle, Eye, PenLine } from "lucide-react";
 import { ChallengePanel } from "@/components/dojo/ChallengePanel";
 import { DojoShell, ProgressBar } from "@/components/dojo/DojoShell";
 import { useDojoProgress } from "@/contexts/DojoProgressContext";
 import { challengeKey, findDojo, moduleChallengeKeys } from "@shared/dojo/catalog";
 import type { ResourceKind } from "@shared/dojo/types";
+import { conceptsForModule } from "@/learn/content";
 import NotFound from "./NotFound";
 
 const RESOURCE_ICON: Record<ResourceKind, typeof BookOpen> = {
@@ -41,6 +42,7 @@ export default function DojoModulePage() {
   if (!dojo || !mod || !active) return <NotFound />;
 
   const keys = moduleChallengeKeys(dojo.id, mod);
+  const lessons = conceptsForModule(dojo.id, mod.id).filter((c) => c.blocks?.length);
   const done = keys.filter((k) => solved[k]).length;
   const idx = mod.challenges.indexOf(active);
   const modIdx = dojo.modules.indexOf(mod);
@@ -56,8 +58,8 @@ export default function DojoModulePage() {
 
   return (
     <DojoShell
-      sideLabel={`03 / ${dojo.name}`}
-      crumbs={[{ label: "Dojo", href: "/dojo" }, { label: dojo.name, href: `/dojo/${dojo.id}` }, { label: mod.name }]}
+      sideLabel={`Practice / ${dojo.name}`}
+      crumbs={[{ label: "Practice", href: "/dojo" }, { label: dojo.name, href: `/dojo/${dojo.id}` }, { label: mod.name }]}
     >
       <div className="mb-8 grid gap-4 md:grid-cols-[1fr_minmax(220px,320px)] md:items-end">
         <div>
@@ -74,6 +76,24 @@ export default function DojoModulePage() {
       <div className="grid gap-8 xl:grid-cols-[minmax(280px,0.72fr)_1.28fr]">
         {/* Module rail: study material + challenge list */}
         <aside className="order-2 space-y-6 xl:order-1">
+          {lessons.length > 0 && (
+            <div className="border border-[#b7eb2d]/40 bg-[#121510] p-4">
+              <div className="mb-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#b7eb2d]">Learn it first</div>
+              <ul className="space-y-3">
+                {lessons.map((c) => (
+                  <li key={c.id}>
+                    <Link href={`/learn/${c.id}`} className="group flex gap-2.5">
+                      <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#b7eb2d]" />
+                      <span>
+                        <span className="text-sm font-semibold text-[#f4f1e8] group-hover:underline">{c.title}</span>
+                        <span className="block text-[0.7rem] text-[#8d9084]">{c.short}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="border border-white/15 bg-[#121510] p-4">
             <div className="mb-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#b7eb2d]">Study</div>
@@ -97,17 +117,6 @@ export default function DojoModulePage() {
                   </li>
                 );
               })}
-              {mod.lab && (
-                <li>
-                  <Link href={`/labs?lab=${mod.lab.id}`} className="group flex gap-2.5">
-                    <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-[#b7eb2d]" />
-                    <span>
-                      <span className="text-sm font-semibold text-[#f4f1e8] group-hover:underline">{mod.lab.label}</span>
-                      <span className="block text-[0.7rem] text-[#8d9084]">interactive lab · MathematLab</span>
-                    </span>
-                  </Link>
-                </li>
-              )}
             </ul>
           </div>
 

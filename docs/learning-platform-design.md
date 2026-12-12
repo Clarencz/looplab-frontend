@@ -1,6 +1,61 @@
 # MathematLab: Online Maths Teaching Design
 
-How MathematLab teaches maths online, modelled on what makes pwn.college so learnable and structured around the two reference roadmaps.
+How MathematLab teaches maths online, structured around the two reference roadmaps. Learning comes first: you meet each idea as an interactive lesson, then practise it in the Dojo (modelled on what makes pwn.college so learnable), then experiment freely in the Workspace.
+
+## 0. Learning first: one flow instead of separate silos
+
+The site used to be five separate places: Labs, Wolfram, Dojo, Challenges and Curriculum. None of them told you what to learn next or why. They are now one flow with three places:
+
+| Place | Route | Job |
+|---|---|---|
+| **Learn** | `/learn`, `/learn/:concept` | A map of concepts. Each concept is a short lesson built around a picture you control. |
+| **Practice** | `/dojo/…` | Problems generated for each learner and checked exactly. Every lesson links to its module, and every module links back to the lessons that teach it. |
+| **Workspace** | `/workspace` | A grapher and a calculator terminal for open-ended experiments. |
+
+The old addresses redirect: `/labs?lab=calculus` goes to `/learn/derivative` (and likewise for the others), `/wolfram` to `/workspace`, `/challenges` and `/curriculum` to `/learn`. The four original labs were not thrown away. They appear as "lab bench" pictures inside the lessons that explain them.
+
+**The map.** Concepts are grouped into seven *lines* that follow the roadmap order: Numbers & Functions, Reasoning & Proof, Angles & Waves, Space, Change, Chance, Data. Each concept lists what it `buildsOn`, which may be on another line. Those links are the interchanges, so the map shows, for example, that the derivative borrows slope and least squares borrows the derivative. A recommended path (`PATH`) is a topological sort that prefers line order. A concept with no lesson yet stays on the map, marked dashed, with links to the best free reading, so the map is complete even where the lessons aren't.
+
+**A lesson's order.** Each lesson runs in this order:
+1. **Wonder:** a real question.
+2. **Play:** a picture you drag or slide.
+3. **Notice:** prompts that quote the picture's *live* numbers.
+4. **Predict:** you commit to a guess before the answer is revealed. Guesses are stored, so they stay honest.
+5. **Name it:** only now the definition and the formula.
+6. **Worked example:** revealed step by step.
+7. **Where you'll meet it:** real-world uses.
+8. **Mark as understood:** this lights up the station on the map.
+9. **Practise:** links into the Dojo.
+
+**A reactive document.** Lessons are data (`client/src/learn/content/*.ts`), written in a small markup:
+- `{{=name}}` shows a value that the picture publishes live (`usePublish`).
+- `{{key|word}}` colour-links a word to a meaning. Hovering the word, or the same symbol in the formula, thickens that part of the picture (`useEmphasis`).
+- `[[concept|label]]` links to another stop.
+
+`client/src/learn/content.test.ts` checks the content:
+- Every link resolves, and every picture exists.
+- Every colour key is defined in the lesson's palette.
+- Every prediction's answer is one of its options.
+- Every lesson has a picture, a prediction and a definition.
+- Prerequisites come before the concepts that need them on the path.
+
+```
+client/src/learn/types.ts, palette.ts        Block / Concept / Trail model, shared colours
+client/src/learn/LessonContext.tsx           live values + hover highlight shared by text, formula and picture
+client/src/learn/Markup.tsx, Blocks.tsx      lesson markup and block renderers (predict, example, formula, …)
+client/src/learn/kit.tsx                     SVG kit: Stage/frame, Plot, draggable Handle, Seg, Slider, Readout
+client/src/learn/visuals/*.tsx               the pictures (function machine, slope triangle, zoom lens, eigen spin, Bayes grid, …)
+client/src/learn/content/*.ts                the concepts and lessons; index.ts holds trails, PATH, leadsTo, conceptsForModule
+client/src/contexts/LearnProgressContext.tsx visited / understood / predictions (localStorage, same backend path as the Dojo later)
+client/src/pages/{LearnMapPage,LessonPage,WorkspacePage,Home}.tsx
+```
+
+**Adding a lesson:**
+1. Add `blocks` to a planned concept, or add a new concept to a line.
+2. If it needs a new picture, write it with the kit and register it in `visuals/index.tsx`.
+3. Run `pnpm test`.
+
+The backend plan below covers learning progress as well. Add `lesson_progress(user_id, concept_id, visited_at, understood_at)` and `predictions(user_id, predict_id, choice, at)`. Predictions also tell us which misconceptions are common.
 
 ## 1. Inputs
 
@@ -152,6 +207,8 @@ enrollments(course_id, user_id, role)                                 -- student
 
 ## 6. Delivery phases
 1. **Done:** the dojo engine, 8 dojos / 123 challenges, guided/solo levels, struggle-first hints, local progress and belts.
+1b. **Done:** the learning-first restructure: a map of 33 concepts on 7 lines, 21 interactive lessons, and Learn / Practice / Workspace as one flow.
+1c. **Next content:** write the 12 planned lessons (quadratics, exponentials, logic, contradiction, FTC, gradients, systems, counting, expectation, confidence, …).
 2. **Accounts and sync:** Supabase Auth plus the `solves`/`attempts` tables, with local progress imported on first sign-in.
 3. **Server-side checking:** move generation and checking behind `/api/*` with HMAC seeds, then turn on scoreboards.
 4. **Courses:** access codes, deadlines, instructor dashboards.

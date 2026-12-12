@@ -3,7 +3,10 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { DojoShell, ProgressBar } from "@/components/dojo/DojoShell";
 import { useDojoProgress } from "@/contexts/DojoProgressContext";
 import { findDojo, moduleChallengeKeys } from "@shared/dojo/catalog";
+import { conceptsForModule, isWritten } from "@/learn/content";
 import NotFound from "./NotFound";
+
+const lessonCount = (dojoId: string, moduleId: string) => conceptsForModule(dojoId, moduleId).filter(isWritten).length;
 
 export default function DojoDetailPage() {
   const { dojoId } = useParams<{ dojoId: string }>();
@@ -13,7 +16,7 @@ export default function DojoDetailPage() {
   const total = dojoProgress(dojo.id);
 
   return (
-    <DojoShell sideLabel={`03 / ${dojo.name}`} crumbs={[{ label: "Dojo", href: "/dojo" }, { label: dojo.name }]}>
+    <DojoShell sideLabel={`Practice / ${dojo.name}`} crumbs={[{ label: "Practice", href: "/dojo" }, { label: dojo.name }]}>
       <div className="mb-10 max-w-[900px]">
         <span className="font-mono text-xs text-[#b7eb2d]">{dojo.track === "core" ? `STEP ${String(dojo.step).padStart(2, "0")}` : "ELECTIVE"}</span>
         <h1 className="mt-3 font-display text-[clamp(2.1rem,4vw,3.8rem)] font-semibold leading-[0.96] tracking-[-0.06em]">{dojo.name}</h1>
@@ -47,7 +50,8 @@ export default function DojoDetailPage() {
                   </h2>
                   <p className="mt-1 text-sm text-[#cfcfc6]">{mod.description}</p>
                   <p className="mt-2 text-[0.68rem] uppercase tracking-[0.1em] text-[#8d9084]">
-                    {mod.resources.length} resources · {mod.challenges.length} challenges{mod.lab ? ` · ${mod.lab.label}` : ""}
+                    {mod.challenges.length} challenges · {mod.resources.length} resources
+                    {lessonCount(dojo.id, mod.id) > 0 && ` · ${lessonCount(dojo.id, mod.id)} lesson${lessonCount(dojo.id, mod.id) > 1 ? "s" : ""} to learn it`}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">

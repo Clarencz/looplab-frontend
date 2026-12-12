@@ -1,8 +1,11 @@
 import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowUpRight, Award, CheckCircle2, Menu, X } from "lucide-react";
-import { useProgress } from "@/contexts/ProgressContext";
 import { useDojoProgress } from "@/contexts/DojoProgressContext";
+import { useLearnProgress } from "@/contexts/LearnProgressContext";
+import { CONCEPTS, isWritten } from "@/learn/content";
+
+const LESSONS = CONCEPTS.filter(isWritten).length;
 
 export function RelayGlyph({ className = "" }: { className?: string }) {
   return (
@@ -16,17 +19,19 @@ export function RelayGlyph({ className = "" }: { className?: string }) {
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Labs", href: "/labs" },
-  { label: "Wolfram", href: "/wolfram" },
-  { label: "Dojo", href: "/dojo" },
-  { label: "Challenges", href: "/challenges" },
-  { label: "Curriculum", href: "/curriculum" },
+  { label: "Learn", href: "/learn" },
+  { label: "Practice", href: "/dojo" },
+  { label: "Workspace", href: "/workspace" },
 ];
+
+function isActive(href: string, location: string) {
+  return href === "/" ? location === "/" : location === href || location.startsWith(`${href}/`);
+}
 
 export function PageLayout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { completedMilestones, totalMilestones } = useProgress();
+  const { understoodCount, nextUp } = useLearnProgress();
   const { belt, solvedCount, totalChallenges } = useDojoProgress();
   const beltLabel = `${belt ? belt.name : "No belt"} · ${solvedCount}/${totalChallenges}`;
 
@@ -51,7 +56,7 @@ export function PageLayout({ children }: { children: ReactNode }) {
             aria-label="Primary navigation"
           >
             {NAV_LINKS.map((item) => {
-              const active = item.href === "/" ? location === "/" : location.startsWith(item.href);
+              const active = isActive(item.href, location);
               return (
                 <Link
                   key={item.href}
@@ -66,25 +71,25 @@ export function PageLayout({ children }: { children: ReactNode }) {
 
           <div className="hidden items-center gap-3 lg:flex">
             <Link
+              href="/learn"
+              className="flex items-center gap-2 border border-white/15 bg-white/5 px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#d9d9d0] hover:border-[#b7eb2d]"
+              title="Lessons you've marked as understood"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#b7eb2d]" />
+              <span>
+                {understoodCount}/{LESSONS} understood
+              </span>
+            </Link>
+            <Link
               href="/dojo"
               className="flex items-center gap-2 border border-white/15 bg-white/5 px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#d9d9d0] hover:border-[#b7eb2d]"
-              title="Dojo belt and challenges solved"
+              title="Practice belt and problems solved"
             >
               <Award className="h-3.5 w-3.5 text-[#b7eb2d]" />
               <span>{beltLabel}</span>
             </Link>
-            <Link
-              href="/challenges"
-              className="flex items-center gap-2 border border-white/15 bg-white/5 px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#d9d9d0] hover:border-[#b7eb2d]"
-              title="Interactive labs explored + concept challenges solved"
-            >
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#b7eb2d]" />
-              <span>
-                {completedMilestones}/{totalMilestones}
-              </span>
-            </Link>
-            <Link className="btn-lime inline-flex" href="/dojo">
-              Enter Dojo <ArrowUpRight className="h-4 w-4" />
+            <Link className="btn-lime inline-flex" href={nextUp ? `/learn/${nextUp}` : "/learn"}>
+              Keep learning <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -106,7 +111,7 @@ export function PageLayout({ children }: { children: ReactNode }) {
           >
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => {
-                const active = item.href === "/" ? location === "/" : location.startsWith(item.href);
+                const active = isActive(item.href, location);
                 return (
                   <Link
                     key={item.href}
@@ -120,10 +125,10 @@ export function PageLayout({ children }: { children: ReactNode }) {
               })}
               <div className="mt-3 flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#b7eb2d]">
                 <span className="inline-flex items-center gap-1.5">
-                  <Award className="h-4 w-4" /> {beltLabel}
+                  <CheckCircle2 className="h-4 w-4" /> {understoodCount}/{LESSONS} understood
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4" /> {completedMilestones}/{totalMilestones} Mastered
+                  <Award className="h-4 w-4" /> {beltLabel}
                 </span>
               </div>
             </div>
@@ -143,7 +148,7 @@ export function PageLayout({ children }: { children: ReactNode }) {
               </span>
             </div>
             <p className="mt-3 text-sm text-[#aeb0a6]">
-              Interactive mathematics, computational notebooks &amp; Math Dojo.
+              Mathematics you can see move, from school algebra to machine learning.
             </p>
           </div>
           <div className="flex flex-wrap gap-6 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[#aeb0a6]">

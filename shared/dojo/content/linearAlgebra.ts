@@ -87,7 +87,6 @@ export const linearAlgebra: DojoDef = {
       id: "matrices",
       name: "Matrices as Transformations",
       description: "Matrix–vector and matrix–matrix products, and the determinant as signed area.",
-      lab: { id: "linear-algebra", label: "Matrix Lab" },
       resources: [
         R.strang("Lectures 2–3, Elimination and multiplication"),
         R.threeBlue("Essence of linear algebra, ch. 3–6", "https://www.3blue1brown.com/topics/linear-algebra"),

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { BookOpen, Sigma, Sparkles } from "lucide-react";
-import { WOLFRAM_CONCEPTS, WolframConcept } from "@/data/dojoAndWolframData";
+import { GRAPH_EXAMPLES, GraphExample } from "@/data/graphExamples";
 import {
   evaluateExpression,
   numericalDerivative,
@@ -10,18 +10,18 @@ import {
 const SVG_W = 580;
 const SVG_H = 340;
 
-export function WolframExplorer() {
-  const [activeConcept, setActiveConcept] = useState<WolframConcept>(WOLFRAM_CONCEPTS[0]);
-  const [expr, setExpr] = useState<string>(WOLFRAM_CONCEPTS[0].defaultExpr);
-  const [xMin, setXMin] = useState<number>(WOLFRAM_CONCEPTS[0].domain[0]);
-  const [xMax, setXMax] = useState<number>(WOLFRAM_CONCEPTS[0].domain[1]);
+export function GraphExplorer() {
+  const [activeConcept, setActiveConcept] = useState<GraphExample>(GRAPH_EXAMPLES[0]);
+  const [expr, setExpr] = useState<string>(GRAPH_EXAMPLES[0].defaultExpr);
+  const [xMin, setXMin] = useState<number>(GRAPH_EXAMPLES[0].domain[0]);
+  const [xMax, setXMax] = useState<number>(GRAPH_EXAMPLES[0].domain[1]);
   const [probeX, setProbeX] = useState<number>(1);
-  const [intA, setIntA] = useState<number>(WOLFRAM_CONCEPTS[0].integralBounds[0]);
-  const [intB, setIntB] = useState<number>(WOLFRAM_CONCEPTS[0].integralBounds[1]);
+  const [intA, setIntA] = useState<number>(GRAPH_EXAMPLES[0].integralBounds[0]);
+  const [intB, setIntB] = useState<number>(GRAPH_EXAMPLES[0].integralBounds[1]);
   const [showDeriv, setShowDeriv] = useState<boolean>(true);
   const [showIntegral, setShowIntegral] = useState<boolean>(true);
 
-  const loadConcept = (concept: WolframConcept) => {
+  const loadConcept = (concept: GraphExample) => {
     setActiveConcept(concept);
     setExpr(concept.defaultExpr);
     setXMin(concept.domain[0]);
@@ -137,7 +137,7 @@ export function WolframExplorer() {
     <div className="space-y-8">
       {/* Concept Selector Strip */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {WOLFRAM_CONCEPTS.map((c) => {
+        {GRAPH_EXAMPLES.map((c) => {
           const active = c.id === activeConcept.id;
           return (
             <button
@@ -165,7 +165,7 @@ export function WolframExplorer() {
         })}
       </div>
 
-      {/* Main Wolfram Notebook Grid */}
+      {/* Main plotting grid */}
       <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
         {/* Left: Computational Input + Plot */}
         <div className="border border-[#191b17]/20 bg-[#121510] p-4 text-[#f4f1e8] sm:p-6">
@@ -340,7 +340,7 @@ export function WolframExplorer() {
           </div>
         </div>
 
-        {/* Right: Wolfram MathWorld Concept Card & Computed Properties */}
+        {/* Right: Concept card & Computed Properties */}
         <div className="flex flex-col justify-between gap-6 border border-[#191b17]/20 bg-[#f4f1e8] p-5 sm:p-7">
           <div>
             <div className="flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#557609]">

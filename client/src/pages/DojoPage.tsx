@@ -8,7 +8,7 @@ import { BELTS, DOJOS, findDojo } from "@shared/dojo/catalog";
 import type { DojoDef } from "@shared/dojo/types";
 
 const PRINCIPLES = [
-  { icon: BookOpen, title: "Learn", text: "Every module pairs lectures, readings and visual explainers with its challenges." },
+  { icon: BookOpen, title: "Learn first", text: "Every module links back to the interactive lessons that teach it, plus the best lectures and readings." },
   { icon: FlaskConical, title: "Do", text: "Work real problems in a live workspace. Nothing is multiple-choice trivia." },
   { icon: Shuffle, title: "Yours alone", text: "Every learner gets different numbers, so answers can't be copied; they have to be computed." },
   { icon: CheckCircle2, title: "Check", text: "Instant, exact checking, so you always know whether your own work is right." },
@@ -62,19 +62,19 @@ export default function DojoPage() {
   const electives = DOJOS.filter((d) => d.track === "elective");
 
   return (
-    <DojoShell sideLabel="03 / Math Dojo">
+    <DojoShell sideLabel="Practice / Math Dojo">
       <div className="mb-10 grid gap-6 lg:grid-cols-[1fr_0.75fr] lg:items-end">
         <div>
           <div className="section-kicker text-[#b7eb2d]">
-            <RelayGlyph className="relay-glyph--small" /> The Math Dojo
+            <RelayGlyph className="relay-glyph--small" /> Practice · The Math Dojo
           </div>
           <h1 className="mt-5 font-display text-[clamp(2.3rem,4.6vw,4.5rem)] font-semibold leading-[0.94] tracking-[-0.065em]">
-            Learn maths from zero by doing it, and checking every step.
+            Understood a lesson? Now do it with your own numbers.
           </h1>
         </div>
         <p className="max-w-[460px] font-serif text-[1.12rem] leading-[1.5] text-[#d2d2c9]">
-          One subject at a time, in the order that works: school maths, proofs, linear algebra, calculus, probability, statistics. Self-study doesn't die from bad lectures. It dies when you
-          have no way to check your own work.
+          Seeing an idea is half of learning it; the other half is using it. Every problem here is generated for you and checked
+          exactly, in the same order as the <Link href="/learn" className="text-[#b7eb2d] underline underline-offset-2">map of lessons</Link>.
         </p>
       </div>
 

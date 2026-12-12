@@ -34,7 +34,6 @@ export const calculus: DojoDef = {
       id: "derivatives",
       name: "Derivatives",
       description: "The power rule, the chain rule, and tangent lines.",
-      lab: { id: "calculus", label: "Derivative Lab" },
       resources: [
         R.calc1("Unit 1, Differentiation"),
         R.threeBlue("Essence of calculus", "https://www.3blue1brown.com/topics/calculus"),

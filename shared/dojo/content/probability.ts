@@ -156,7 +156,6 @@ export const probability: DojoDef = {
       id: "distributions",
       name: "Random Variables & Distributions",
       description: "Binomial and geometric distributions: their shape, mean and spread.",
-      lab: { id: "probability", label: "Probability Lab" },
       resources: [
         R.stat110("Lectures 7–12, Random variables, expectation, variance"),
         R.seeingTheory("probability-distributions/index.html", "Probability distributions"),

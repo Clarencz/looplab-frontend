@@ -1,263 +1,197 @@
 /**
- * Operational Modernism landing page for the multipage MathematLab platform.
+ * Landing page. The platform is learning-first: you meet an idea moving, then
+ * practise it, then experiment freely. The page shows that order, and shows a
+ * live picture before it asks anyone to read.
  */
 import { Link } from "wouter";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Award,
-  BookOpen,
-  CheckCircle2,
-  MoveRight,
-  Sigma,
-  Terminal,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, PenLine, Terminal } from "lucide-react";
 import { PageLayout, RelayGlyph } from "@/components/Layout";
-import { useProgress } from "@/contexts/ProgressContext";
 import { useDojoProgress } from "@/contexts/DojoProgressContext";
-import { DOJOS } from "@shared/dojo/catalog";
-import { challengeQuestions } from "@/data/mathCurriculum";
+import { useLearnProgress } from "@/contexts/LearnProgressContext";
+import { LessonProvider } from "@/learn/LessonContext";
+import { Markup } from "@/learn/Markup";
+import { CONCEPTS, TRAILS, conceptById, isWritten } from "@/learn/content";
+import { COLORS } from "@/learn/palette";
+import { LineFamily } from "@/learn/visuals/functions";
 
-const learningStages = [
-  [
-    "01",
-    "Manipulate",
-    "Drag points, adjust matrix entries, or vary probabilities to see how mathematical objects respond in real time.",
-  ],
-  [
-    "02",
-    "Compute",
-    "Enter symbolic expressions in the Wolfram-style notebook to inspect derivatives, definite integrals, and roots.",
-  ],
-  [
-    "03",
-    "Do",
-    "Work your own randomized problems in the Dojo workspace: every learner gets different numbers.",
-  ],
-  [
-    "04",
-    "Check",
-    "Get exact, instant checking, hints only after you've struggled, and worked solutions once you've solved it.",
-  ],
+const FLOW: [string, string][] = [
+  ["Wonder", "Every lesson opens with a question worth caring about: a fare, a ramp, a medical test."],
+  ["Play", "A picture you can push around. Drag a point, slide a number, and the maths moves with you."],
+  ["Notice", "Prompts point at what just happened, using the live numbers from your picture."],
+  ["Predict", "Commit to a guess before the answer appears. Being surprised is how ideas stick."],
+  ["Name it", "Only now the definition and the formula, colour-linked to the parts of the picture."],
+  ["Practise", "Problems generated just for you, checked exactly, with hints when you're truly stuck."],
 ];
 
 export default function Home() {
-  const { exploredLabs, solvedIds } = useProgress();
-  const { belt, solvedCount: dojoSolved, totalChallenges } = useDojoProgress();
-
-  const exploredCount = Object.values(exploredLabs).filter(Boolean).length;
-  const solvedCount = Object.values(solvedIds).filter(Boolean).length;
-
-  const platformSpaces = [
-    {
-      number: "01",
-      title: "Interactive Visual Labs",
-      href: "/labs",
-      icon: BookOpen,
-      stat: `${exploredCount} / 4 labs explored`,
-      copy: "Manipulate tangent slopes, unit-circle wave projections, 2×2 matrix grids, and Monte Carlo probability trials.",
-      cta: "Open Labs",
-    },
-    {
-      number: "02",
-      title: "Wolfram Notebook",
-      href: "/wolfram",
-      icon: Sigma,
-      stat: "Symbolic & numerical engine",
-      copy: "Plot custom expressions f(x), inspect numerical derivatives f'(x), shade definite integrals, and detect roots.",
-      cta: "Open Notebook",
-    },
-    {
-      number: "03",
-      title: "Math Dojo Arena",
-      href: "/dojo",
-      icon: Terminal,
-      stat: `${dojoSolved} / ${totalChallenges} challenges · ${DOJOS.length} dojos`,
-      copy: "A pwn.college-style roadmap from school maths to ML: lectures, a live workspace, per-learner problems and belts.",
-      cta: "Enter Dojo",
-    },
-    {
-      number: "04",
-      title: "Concept Challenges",
-      href: "/challenges",
-      icon: CheckCircle2,
-      stat: `${solvedCount} / ${challengeQuestions.length} verified`,
-      copy: "Test your mathematical intuition with instant feedback, hints, and one-click links back to the visual labs.",
-      cta: "Start Checks",
-    },
-  ];
+  const { understoodCount, nextUp, last } = useLearnProgress();
+  const { belt, solvedCount, totalChallenges } = useDojoProgress();
+  const lessons = CONCEPTS.filter(isWritten).length;
+  const resume = conceptById(nextUp ?? "functions")!;
+  const started = understoodCount > 0 || last !== null;
 
   return (
     <PageLayout>
       {/* Hero */}
-      <section className="relative min-h-[680px] overflow-hidden bg-[#121510] text-[#f4f1e8] lg:min-h-[760px]">
-        <div className="absolute inset-0 opacity-35">
+      <section className="relative overflow-hidden bg-[#121510] text-[#f4f1e8]">
+        <div className="absolute inset-0 opacity-30">
           <div className="hero-grid" />
         </div>
-        <div className="absolute bottom-0 right-0 top-0 w-full overflow-hidden lg:w-[59%]">
-          <div className="hero-architecture" aria-hidden="true">
-            <span className="arch-block arch-block--one" />
-            <span className="arch-block arch-block--two" />
-            <span className="arch-block arch-block--three" />
-            <span className="arch-block arch-block--four" />
-            <span className="arch-route arch-route--one" />
-            <span className="arch-route arch-route--two" />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#121510] via-[#121510]/75 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#121510]/55 via-transparent to-[#121510]/20" />
-        </div>
-
-        <div className="relative mx-auto grid min-h-[680px] max-w-[1600px] grid-cols-1 px-5 pb-12 pt-16 lg:min-h-[760px] lg:grid-cols-[150px_minmax(0,780px)_1fr] lg:px-8 lg:pt-20">
-          <aside className="hidden border-r border-white/15 pr-7 lg:flex lg:flex-col lg:justify-between lg:pb-5">
-            <div className="side-label text-[#b7eb2d]">Interactive Math Studio</div>
-            <div className="side-label vertical-label text-[#d9d9d0]">
-              Visual Labs / Wolfram Notebook / Math Dojo
-            </div>
-          </aside>
-
-          <div className="flex flex-col justify-end pb-10 lg:px-12 lg:pb-16">
-            <div className="reveal-up mb-7 flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#b7eb2d]">
+        <div className="relative mx-auto grid max-w-[1320px] gap-10 px-5 pb-16 pt-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end lg:px-8 lg:pb-24 lg:pt-24">
+          <div>
+            <div className="mb-6 flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#b7eb2d]">
               <span className="h-px w-10 bg-[#b7eb2d]" />
-              Computational &amp; Dojo Mathematics
+              From school algebra to machine learning
             </div>
-            <h1 className="reveal-up delay-1 max-w-[780px] font-display text-[clamp(3.1rem,6.8vw,6.6rem)] font-semibold leading-[0.88] tracking-[-0.075em]">
-              See the math. Capture the flag.
+            <h1 className="max-w-[820px] font-display text-[clamp(3rem,7vw,6.2rem)] font-semibold leading-[0.9] tracking-[-0.075em]">
+              Don't memorise maths. Watch it move.
             </h1>
-            <p className="reveal-up delay-2 mt-7 max-w-[580px] font-serif text-[1.24rem] leading-[1.45] text-[#e7e6dc] sm:text-[1.38rem]">
-              MathematLab pairs Wolfram-style computational notebooks and live geometric labs with a pwn.college-inspired Math Dojo—learn by manipulating systems and solving hands-on problems you can check.
+            <p className="mt-7 max-w-[600px] font-serif text-[1.3rem] leading-[1.45] text-[#e7e6dc]">
+              Each idea is a short lesson built around a picture you control. Ideas connect into lines on a map, so every lesson tells you
+              what it needs and where it leads.
             </p>
-            <div className="reveal-up delay-3 mt-10 flex flex-wrap items-center gap-3">
-              <Link className="btn-lime inline-flex" href="/labs">
-                Launch Interactive Labs <ArrowUpRight className="h-4 w-4" />
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Link className="btn-lime inline-flex" href={`/learn/${resume.id}`}>
+                {started ? `Continue: ${resume.title}` : `Start with ${resume.title}`} <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <Link className="btn-ink inline-flex" href="/wolfram">
-                Wolfram Notebook <ArrowDownRight className="h-4 w-4" />
-              </Link>
-              <Link className="btn-ink inline-flex" href="/dojo">
-                Enter Math Dojo <ArrowDownRight className="h-4 w-4" />
+              <Link className="btn-ink inline-flex" href="/learn">
+                See the map <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
-
-          <div className="hidden items-end justify-end pb-16 lg:flex">
-            <div className="max-w-[240px] border-l border-[#b7eb2d] pl-5 text-[0.77rem] leading-relaxed text-[#d5d6ce]">
-              <span className="mb-2 inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.16em] text-[#b7eb2d]">
-                <Award className="h-3.5 w-3.5" /> {belt ? belt.name : "No belt yet"}
-              </span>
-              <div className="font-mono text-xs text-[#f4f1e8]">
-                {dojoSolved}/{totalChallenges} challenges solved
-              </div>
-              <p className="mt-2">
-                Explore visual proofs, compute in the notebook, and earn belts in the Dojo.
-              </p>
+          <div className="border-l border-[#b7eb2d] pl-5 text-sm text-[#d5d6ce]">
+            <div className="font-mono text-xs text-[#f4f1e8]">
+              {understoodCount}/{lessons} lessons understood
             </div>
+            <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-[#f4f1e8]">
+              <Award className="h-3.5 w-3.5 text-[#b7eb2d]" /> {belt ? belt.name : "No belt yet"} · {solvedCount}/{totalChallenges} problems
+            </div>
+            <p className="mt-3 leading-relaxed">
+              {TRAILS.length} lines, {CONCEPTS.length} stops. {lessons} lessons are ready to explore now; the rest link to the best reading
+              until they're written.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Platform Modules Directory */}
+      {/* Try it, right here */}
       <section className="border-b border-[#191b17]/15 bg-[#f4f1e8]">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-[150px_1fr] lg:px-8">
-          <aside className="hidden border-r border-[#191b17]/15 pr-7 pt-12 lg:block">
-            <div className="side-label">01 / Workspaces</div>
-          </aside>
-          <div className="px-5 py-16 lg:px-12 lg:py-20">
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(340px,0.72fr)] lg:items-end">
-              <h2 className="font-display text-[clamp(2.3rem,4.8vw,4.8rem)] font-semibold leading-[0.93] tracking-[-0.07em]">
-                Four dedicated workspaces for visual &amp; computational mastery.
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-5 py-16 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:px-8 lg:py-20">
+          <LessonProvider palette={{ slope: "lime", intercept: "violet" }}>
+            <div>
+              <div className="section-kicker">
+                <RelayGlyph className="relay-glyph--small" /> Try it before you read
+              </div>
+              <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[0.95] tracking-[-0.06em]">
+                Two numbers decide every straight line.
               </h2>
-              <p className="max-w-[440px] font-serif text-[1.15rem] leading-[1.5] text-[#4d5047]">
-                Jump directly into any workspace below. Your explored labs, solved challenges, and Dojo belts stay synced across every page.
+              <p className="mt-5 font-serif text-[1.15rem] leading-[1.6] text-[#2d302a]">
+                <Markup text="Move the sliders. Your line is y = {{=m}}x + {{=b}}. The {{slope|slope}} sets how steep it is; the {{intercept|intercept}} sets where it crosses the vertical axis. Right now it crosses the horizontal axis at x = {{=xint}}." />
+              </p>
+              <p className="mt-4 font-serif text-[1.15rem] leading-[1.6] text-[#2d302a]">
+                <Markup text="What happens when the slope is 0? Find out, then see the whole lesson: [[lines|Lines]]." />
               </p>
             </div>
-
-            <div className="mt-12 grid gap-px bg-[#191b17]/15 md:grid-cols-2 xl:grid-cols-4">
-              {platformSpaces.map((space) => {
-                const Icon = space.icon;
-                return (
-                  <article
-                    key={space.number}
-                    className="service-card group flex flex-col justify-between bg-[#f4f1e8] p-6 sm:p-8"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between">
-                        <span className="font-display text-sm font-semibold tracking-[-0.04em] text-[#5c6055]">
-                          {space.number}
-                        </span>
-                        <Icon className="h-5 w-5 text-[#191b17]" />
-                      </div>
-                      <h3 className="mt-12 font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.05em]">
-                        {space.title}
-                      </h3>
-                      <p className="mt-3 text-[0.92rem] leading-[1.6] text-[#4d5047]">
-                        {space.copy}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="mt-6 border-t border-[#191b17]/15 pt-4 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[#557609]">
-                        {space.stat}
-                      </p>
-                      <Link
-                        href={space.href}
-                        className="mt-5 inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#191b17] hover:text-[#557609]"
-                      >
-                        {space.cta} <MoveRight className="h-4 w-4" />
-                      </Link>
-                    </div>
-
-                    <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-[#b7eb2d] transition-transform duration-300 group-hover:scale-x-100" />
-                  </article>
-                );
-              })}
+            <div className="min-w-0">
+              <LineFamily />
             </div>
+          </LessonProvider>
+        </div>
+      </section>
+
+      {/* How a lesson flows */}
+      <section className="border-b border-[#191b17]/15 bg-[#e7e4da]">
+        <div className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8 lg:py-20">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
+            <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[0.95] tracking-[-0.06em]">
+              Every lesson follows the order your brain prefers.
+            </h2>
+            <p className="font-serif text-[1.1rem] leading-[1.5] text-[#4d5047]">
+              Textbooks start with the definition. Here it comes near the end, once you've already seen the thing it describes.
+            </p>
+          </div>
+          <ol className="mt-12 grid gap-px bg-[#191b17]/20 sm:grid-cols-2 lg:grid-cols-6">
+            {FLOW.map(([title, copy], i) => (
+              <li key={title} className="bg-[#e7e4da] p-5">
+                <span className="font-mono text-xs text-[#5c6055]">0{i + 1}</span>
+                <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.04em]">{title}</h3>
+                <p className="mt-2 text-sm leading-[1.6] text-[#4d5047]">{copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* The lines */}
+      <section className="border-b border-[#191b17]/15 bg-[#f4f1e8]">
+        <div className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8 lg:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[0.95] tracking-[-0.06em]">Seven lines, one map.</h2>
+            <Link href="/learn" className="inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] hover:text-[#557609]">
+              Open the full map <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-px bg-[#191b17]/15 sm:grid-cols-2 lg:grid-cols-4">
+            {TRAILS.map((t) => {
+              const ready = t.concepts.filter((id) => isWritten(conceptById(id)!));
+              const first = ready[0] ?? t.concepts[0];
+              return (
+                <Link key={t.id} href={`/learn/${first}`} className="group bg-[#f4f1e8] p-5 hover:bg-white">
+                  <div className="flex items-center gap-1">
+                    {t.concepts.map((id) => (
+                      <span
+                        key={id}
+                        className="h-3 w-3 rounded-full border-[3px]"
+                        style={{ borderColor: COLORS[t.color], borderStyle: ready.includes(id) ? "solid" : "dashed" }}
+                      />
+                    ))}
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.04em]" style={{ color: COLORS[t.color] }}>
+                    {t.name}
+                  </h3>
+                  <p className="text-xs uppercase tracking-[0.12em] text-[#6b6e64]">{t.theme}</p>
+                  <p className="mt-3 text-sm text-[#4d5047]">
+                    {t.concepts.map((id) => conceptById(id)!.title).join(" → ")}
+                  </p>
+                </Link>
+              );
+            })}
+            <Link href="/learn" className="group flex flex-col justify-between bg-[#191b17] p-5 text-[#f4f1e8]">
+              <span className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#b7eb2d]">Where lines cross</span>
+              <span className="mt-4 font-serif text-[1.05rem] leading-[1.5]">
+                The derivative borrows slope. Eigenvectors borrow matrices. Least squares borrows the derivative. The map shows every link.
+              </span>
+              <ArrowRight className="mt-4 h-5 w-5 text-[#b7eb2d] transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Learning Loop */}
-      <section className="bg-[#e7e4da]">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-[150px_1fr] lg:px-8">
-          <aside className="hidden border-r border-[#191b17]/15 pr-7 pt-12 lg:block">
-            <div className="side-label">02 / Method</div>
-          </aside>
-          <div className="px-5 py-16 lg:px-12 lg:py-20">
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,0.98fr)_minmax(330px,0.62fr)] lg:items-start">
-              <div>
-                <div className="section-kicker">
-                  <RelayGlyph className="relay-glyph--small" /> The learning loop
-                </div>
-                <h2 className="mt-7 max-w-[760px] font-display text-[clamp(2.3rem,4.8vw,4.8rem)] font-semibold leading-[0.93] tracking-[-0.07em]">
-                  Intuition first. Computation &amp; mastery second.
-                </h2>
-              </div>
-              <p className="max-w-[400px] border-l-2 border-[#b7eb2d] pl-5 font-serif text-[1.16rem] leading-[1.5] text-[#4d5047] lg:mt-8">
-                Traditional math starts with static definitions. MathematLab combines visual intuition, computational notebooks, and hands-on Dojo targets.
-              </p>
-            </div>
-
-            <div className="relative mt-14 border-t border-[#191b17]/20">
-              <div className="absolute left-0 top-0 hidden h-1 w-[78%] bg-[#b7eb2d] lg:block" />
-              <div className="grid divide-y divide-[#191b17]/20 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-                {learningStages.map(([number, title, copy]) => (
-                  <article className="relative px-0 py-8 lg:px-6 lg:py-12" key={number}>
-                    <span className="font-display text-sm font-semibold text-[#5c6055]">
-                      {number}
-                    </span>
-                    <div className="mt-10 flex h-9 w-9 items-center justify-center border border-[#191b17] bg-[#e7e4da] text-[#191b17]">
-                      <RelayGlyph className="relay-glyph--micro" />
-                    </div>
-                    <h3 className="mt-6 font-display text-[1.6rem] font-semibold leading-none tracking-[-0.055em]">
-                      {title}
-                    </h3>
-                    <p className="mt-4 max-w-[270px] text-[0.91rem] leading-[1.7] text-[#4d5047]">
-                      {copy}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
+      {/* After a lesson */}
+      <section className="bg-[#121510] text-[#f4f1e8]">
+        <div className="mx-auto grid max-w-[1320px] gap-px bg-white/10 px-0 lg:grid-cols-2">
+          <Link href="/dojo" className="group bg-[#121510] p-8 hover:bg-[#1c2118] lg:p-12">
+            <PenLine className="h-6 w-6 text-[#b7eb2d]" />
+            <h2 className="mt-8 font-display text-3xl font-semibold tracking-[-0.05em]">Practice</h2>
+            <p className="mt-3 max-w-[460px] text-[#cfcfc6]">
+              When a lesson clicks, make it stick. Every lesson links to problems with your own numbers, checked instantly, with belts
+              to earn along the way.
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs text-[#aeb0a6]">
+              {solvedCount}/{totalChallenges} solved <ArrowRight className="h-4 w-4 text-[#b7eb2d] transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
+          <Link href="/workspace" className="group bg-[#121510] p-8 hover:bg-[#1c2118] lg:p-12">
+            <Terminal className="h-6 w-6 text-[#b7eb2d]" />
+            <h2 className="mt-8 font-display text-3xl font-semibold tracking-[-0.05em]">Workspace</h2>
+            <p className="mt-3 max-w-[460px] text-[#cfcfc6]">
+              Your own sandbox. Graph any function, read off its slope and area, and calculate in a terminal that knows algebra, counting
+              and statistics.
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs text-[#aeb0a6]">
+              Open it <ArrowRight className="h-4 w-4 text-[#b7eb2d] transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
         </div>
       </section>
     </PageLayout>

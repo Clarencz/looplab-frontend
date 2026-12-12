@@ -1,4 +1,4 @@
-export interface WolframConcept {
+export interface GraphExample {
   id: string;
   title: string;
   category: string;
@@ -11,7 +11,7 @@ export interface WolframConcept {
   related: string[];
 }
 
-export const WOLFRAM_CONCEPTS: WolframConcept[] = [
+export const GRAPH_EXAMPLES: GraphExample[] = [
   {
     id: "polynomial-calculus",
     title: "Polynomial & Critical Points",

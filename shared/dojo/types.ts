@@ -85,8 +85,6 @@ export interface ModuleDef {
   description: string;
   /** Lectures, readings and visual explainers studied alongside the challenges. */
   resources: Resource[];
-  /** Optional link into one of the interactive labs. */
-  lab?: { id: "calculus" | "trigonometry" | "linear-algebra" | "probability"; label: string };
   challenges: ChallengeDef[];
 }
 

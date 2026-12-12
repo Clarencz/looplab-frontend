@@ -67,6 +67,7 @@ export default function LessonPage() {
 
           {isWritten(concept) && <Understood id={concept.id} />}
           <Practice concept={concept} />
+          {isWritten(concept) && concept.study && concept.study.length > 0 && <GoDeeper concept={concept} />}
 
           <nav className="mt-14 grid gap-px border-t border-[#191b17]/15 bg-[#191b17]/15 sm:grid-cols-2" aria-label="Lesson order">
             {prev ? <PathLink concept={prev} dir="prev" /> : <div className="bg-[#f4f1e8]" />}
@@ -175,6 +176,31 @@ function Planned({ concept }: { concept: Concept }) {
         </ul>
       )}
     </div>
+  );
+}
+
+function GoDeeper({ concept }: { concept: Concept }) {
+  return (
+    <section className="mt-8" aria-labelledby="deeper-heading">
+      <h2 id="deeper-heading" className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#5c6055]">
+        Go deeper
+      </h2>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        {concept.study!.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} target="_blank" rel="noreferrer" className="group flex items-start gap-2.5">
+              <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[#5c6055]" />
+              <span>
+                <span className="text-sm font-semibold group-hover:underline">
+                  {s.title} <ExternalLink className="inline h-3 w-3 opacity-60" />
+                </span>
+                <span className="block text-xs text-[#6b6e64]">{s.source}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

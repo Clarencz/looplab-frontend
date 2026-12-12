@@ -121,6 +121,45 @@ export const numbersConcepts: Concept[] = [
     minutes: 10,
     buildsOn: ["lines"],
     practice: [{ dojo: "foundations", module: "algebra-2" }],
+    palette: { vertex: "amber", roots: "rose", shape: "sky" },
+    blocks: [
+      { t: "wonder", text: "Throw a ball and it rises, turns, and falls back down. Where does it peak? When does it land? One kind of function answers both questions." },
+      { t: "p", text: "A line has the same slope everywhere. Square the input and you get something new: a curve that turns around. Every quadratic can be written `y = a(x − h)² + k`. The point (h, k) is its {{vertex|turning point}}, the number a sets its {{shape|shape}}, and the places it crosses the x-axis are its {{roots|roots}}." },
+      { t: "visual", v: "parabola-shape", caption: "Drag the turning point, or use the sliders. The dashed line through the vertex is a mirror." },
+      {
+        t: "notice",
+        items: [
+          "Right now a = {{=a}}, so the curve opens {{=opens}}, and its turning point is ({{=h}}, {{=k}}). Roots: {{=roots}}.",
+          "Make a bigger, ignoring its sign: the curve gets narrower. Flip the sign of a and the curve turns upside down.",
+          "With the curve opening downward, drag the vertex above the axis: two roots. Drag it below: none. For an upward curve it's the other way round.",
+          "The two roots always sit the same distance either side of the mirror line.",
+          "Watch b² − 4ac in the readout, now {{=disc}}. It's positive when there are two roots, zero when there's one, and negative when there are none.",
+        ],
+      },
+      { t: "predict", id: "quad-1", q: "A parabola opens upward and its turning point is at (2, −3). How many times does it cross the x-axis?", options: ["0", "1", "2", "It depends on how wide it is"], answer: 2, explain: "Its lowest point is below the axis and it rises forever on both sides, so it must cross twice. The width changes where it crosses, not whether it does." },
+      { t: "define", term: "Quadratic function", text: "A function `f(x) = ax² + bx + c` with a ≠ 0. Its graph is a parabola with one {{vertex|turning point}}, and its {{roots|roots}} are the inputs where f(x) = 0." },
+      { t: "formula", parts: ["x = (−b ± √(", ["b² − 4ac", "roots"], ")) / 2a"], caption: "The quadratic formula. The part under the square root, the discriminant, decides how many roots there are." },
+      {
+        t: "example",
+        title: "When does the ball land?",
+        steps: [
+          "A ball's height in metres after t seconds is `h(t) = −5t² + 10t + 15`.",
+          "It lands when h(t) = 0. Divide through by −5: `t² − 2t − 3 = 0`.",
+          "Factor: `(t − 3)(t + 1) = 0`, so t = 3 or t = −1.",
+          "A negative time makes no sense here, so the ball lands after 3 seconds.",
+          "The peak is halfway between the roots, at t = 1: `h(1) = −5 + 10 + 15 = 20` metres.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Anything thrown", text: "Under gravity alone, height is a quadratic in time. That's why fountains and basketball shots trace parabolas." },
+          { title: "Dish antennas", text: "A parabola reflects every incoming parallel ray to one point, the focus, so satellite dishes have this shape." },
+          { title: "Best shapes", text: "A fixed length of fence gives an area that's quadratic in one side. Its vertex is the best rectangle: see [[optimization]]." },
+        ],
+      },
+      { t: "p", text: "Quadratics turn around once. For growth that never turns and keeps speeding up, see [[exponentials]]." },
+    ],
     study: [
       { title: "Quadratic equations", source: "Math Is Fun", url: "https://www.mathsisfun.com/algebra/quadratic-equation.html" },
       { title: "Algebra 2", source: "Khan Academy", url: "https://www.khanacademy.org/math/algebra2" },
@@ -134,6 +173,44 @@ export const numbersConcepts: Concept[] = [
     minutes: 10,
     buildsOn: ["functions"],
     practice: [{ dojo: "foundations", module: "algebra-2" }],
+    palette: { growth: "lime", linear: "sky", log: "violet" },
+    blocks: [
+      { t: "wonder", text: "Fold a sheet of paper in half, then in half again. Each fold doubles the thickness. After 42 folds the stack would reach past the Moon. How can doubling outrun everything so fast?" },
+      { t: "p", text: "Adding the same amount at every step gives a {{linear|straight line}}. Multiplying by the same {{growth|growth factor}} b at every step gives exponential growth: `y = bˣ`. The question \"how many steps to reach a target?\" has its own name: the {{log|logarithm}}." },
+      { t: "visual", v: "growth-race", caption: "Both start at 1 and take the same first step. One keeps adding that step; the other keeps multiplying." },
+      {
+        t: "notice",
+        items: [
+          "With b = {{=base}}, ten steps of multiplying reach {{=exp10}}. Ten steps of adding {{=step1}} reach only {{=lin10}}.",
+          "For the first step they agree. After that the multiplying curve bends upward and never looks back.",
+          "Reaching {{=target}} takes {{=steps}} steps of ×{{=base}}. That count is the logarithm: log base {{=base}} of {{=target}}.",
+          "Set b = 2 and the target to 32: exactly 5 steps, since 2⁵ = 32. Now set the target to 64. Doubling the target costs just one more step.",
+        ],
+      },
+      { t: "predict", id: "exp-1", q: "Bacteria in a dish double every hour, and the dish is full after 10 hours. When was it half full?", options: ["After 5 hours", "After 8 hours", "After 9 hours", "After 9½ hours"], answer: 2, explain: "It doubles every hour, so one hour before it's full it was half full: after 9 hours. Exponential growth does most of its work at the very end." },
+      { t: "define", term: "Exponential and logarithm", text: "An exponential function multiplies by the same factor b each time its input goes up by 1: `f(x) = bˣ`. The logarithm undoes it: `log_b(y)` is the power you must raise b to in order to get y." },
+      { t: "formula", parts: [["b", "growth"], "ˣ = y   ⇔   x = ", ["log_b(y)", "log"]], caption: "Two ways to say the same fact. log₂(8) = 3 because 2³ = 8." },
+      {
+        t: "example",
+        title: "How long until savings double?",
+        steps: [
+          "Money grows 7% a year, so each year it's multiplied by 1.07.",
+          "It has doubled when `1.07ˣ = 2`.",
+          "Take logarithms of both sides: `x = ln 2 / ln 1.07`.",
+          "That's 0.693 ÷ 0.0677 ≈ 10.2 years.",
+          "A handy rule of thumb: divide 70 by the percentage rate. 70 ÷ 7 = 10.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Epidemics", text: "Early on, each case causes a similar number of new ones, so case counts grow exponentially." },
+          { title: "Sound", text: "Decibels are a logarithm: every +10 dB means ten times the intensity." },
+          { title: "Machine learning", text: "Softmax uses eˣ to turn scores into probabilities, and the log loss uses ln to score them." },
+        ],
+      },
+      { t: "p", text: "Repeated multiplying produces a list: 1, 2, 4, 8, … Lists made by a rule, and their sums, come next: [[sequences]]." },
+    ],
     study: [
       { title: "Logarithms", source: "Math Is Fun", url: "https://www.mathsisfun.com/algebra/logarithms.html" },
       { title: "Exponential growth and decay", source: "Khan Academy", url: "https://www.khanacademy.org/math/algebra2" },
@@ -147,6 +224,43 @@ export const numbersConcepts: Concept[] = [
     minutes: 8,
     buildsOn: ["functions"],
     practice: [{ dojo: "foundations", module: "precalculus" }],
+    palette: { term: "amber", sum: "lime" },
+    blocks: [
+      { t: "wonder", text: "Walk halfway to a wall. Then walk half of the distance that's left, then half again. You take infinitely many steps. Do you ever go further than the wall?" },
+      { t: "p", text: "A **sequence** is a list made by a rule, where each {{term|term}} comes from the one before. Add the terms up and you get a **series**: the running {{sum|total}}. Two rules matter most: add the same amount every time, or multiply by the same amount." },
+      { t: "visual", v: "series-stack", caption: "The bars are the terms; the dots track the running total. Switch between adding and multiplying." },
+      {
+        t: "notice",
+        items: [
+          "Right now there are {{=n}} terms. The last term is {{=term}} and the total is {{=sum}}.",
+          "In **Multiply** mode with r = 0.5 the terms are 1, ½, ¼, … The total keeps creeping up but never passes 2. Where the total heads right now: {{=limit}}.",
+          "Push r up to 1 or beyond. The terms stop shrinking, and the total grows without limit.",
+          "In **Add a step** mode the terms grow steadily, so the total grows faster and faster.",
+        ],
+      },
+      { t: "predict", id: "seq-1", q: "What is 1 + ½ + ¼ + ⅛ + ⋯, continued forever?", options: ["Infinity", "2", "Just under 2", "3"], answer: 1, explain: "Each running total is exactly 2 minus the last term added, so the gap to 2 halves every step and shrinks to nothing. An infinite sum is defined as the value its running totals approach, and here that's exactly 2." },
+      { t: "define", term: "Series", text: "A sequence is a list a₁, a₂, a₃, … made by a rule; a series is the sum of its terms. An infinite series has a value when its running totals settle towards a single number, called its **limit**." },
+      { t: "formula", parts: [["Sₙ", "sum"], " = n · (", ["a₁", "term"], " + ", ["aₙ", "term"], ") / 2"], caption: "The sum of an arithmetic sequence: pair the first term with the last, the second with the second-last, and so on. Every pair has the same total." },
+      {
+        t: "example",
+        title: "Gauss's trick",
+        steps: [
+          "Add up 1 + 2 + 3 + ⋯ + 100.",
+          "Write the sum forwards, and underneath it backwards. Each column adds to 101.",
+          "There are 100 columns, so twice the sum is 100 × 101 = 10,100.",
+          "So the sum is 5050. That's the formula: 100 × (1 + 100) ÷ 2.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Repeating decimals", text: "0.333… is the series 3/10 + 3/100 + 3/1000 + ⋯, which sums to exactly ⅓." },
+          { title: "Loans", text: "Each repayment is worth a little less in today's money than the one before. The total value is a geometric series." },
+          { title: "Software", text: "A list that doubles its storage whenever it fills up copies 1 + 2 + 4 + ⋯ items in total: less than twice its final size." },
+        ],
+      },
+      { t: "p", text: "Running totals that close in on a limit are the seed of calculus: see [[limits]] and [[area]]." },
+    ],
     study: [
       { title: "Sequences and series", source: "Math Is Fun", url: "https://www.mathsisfun.com/algebra/sequences-series.html" },
       { title: "Precalculus", source: "Khan Academy", url: "https://www.khanacademy.org/math/precalculus" },
@@ -220,6 +334,43 @@ export const wavesConcepts: Concept[] = [
     minutes: 10,
     buildsOn: ["sine-cosine"],
     practice: [{ dojo: "foundations", module: "trigonometry" }],
+    palette: { cos: "sky", sin: "amber", one: "lime" },
+    blocks: [
+      { t: "wonder", text: "Most equations are true for just a few values of x. Some are true for every value you could ever pick. What makes an equation true for every angle?" },
+      { t: "p", text: "Put a point on the unit circle at angle θ. Its distance across is {{cos|cos θ}}, its height is {{sin|sin θ}}, and its distance from the centre is {{one|1}}. Those three lengths form a right triangle, and that one triangle produces most of the identities you will ever need." },
+      { t: "visual", v: "circle-pythagoras", caption: "Drag the point around the circle. The bar adds cos²θ and sin²θ together." },
+      {
+        t: "notice",
+        items: [
+          "At θ = {{=deg}}°, cos θ = {{=cos}} and sin θ = {{=sin}}.",
+          "Square them: {{=cos2}} + {{=sin2}} = {{=total}}. Go anywhere on the circle and the bar is always exactly full.",
+          "Past 90°, cos θ is negative, but its square isn't. The identity doesn't care about signs.",
+          "Show the angle −θ: it's the mirror image below the axis, with the same distance across and the opposite height. So cos(−θ) = cos θ and sin(−θ) = −sin θ.",
+        ],
+      },
+      { t: "predict", id: "trig-1", q: "θ is between 0° and 90°, and sin θ = 0.6. What is cos θ?", options: ["0.4", "0.8", "0.36", "0.64"], answer: 1, explain: "cos²θ = 1 − 0.36 = 0.64, so cos θ = 0.8. It's positive because θ is less than 90°. This is the 3-4-5 triangle shrunk until its longest side is 1." },
+      { t: "define", term: "Identity", text: "An equation that holds for every value of its variable (wherever both sides make sense), not just for particular solutions. `cos²θ + sin²θ = 1` is Pythagoras' theorem for the triangle inside the unit circle." },
+      { t: "formula", parts: [["cos²θ", "cos"], " + ", ["sin²θ", "sin"], " = ", ["1", "one"]], caption: "The Pythagorean identity. cos²θ means (cos θ)²." },
+      {
+        t: "example",
+        title: "A second identity for free",
+        steps: [
+          "Start from cos²θ + sin²θ = 1.",
+          "Divide every term by cos²θ, which is allowed whenever cos θ ≠ 0: 1 + sin²θ/cos²θ = 1/cos²θ.",
+          "sin θ / cos θ is tan θ, so 1 + tan²θ = 1/cos²θ.",
+          "Check at θ = 45°: tan θ = 1 and cos²θ = ½, so the left side is 1 + 1 = 2 and the right side is 1 ÷ ½ = 2 ✓.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Forces", text: "Split a force into horizontal and vertical parts. Pythagoras puts the size of the force back together." },
+          { title: "Sound and signals", text: "A sine and a cosine of the same frequency add up to a single shifted wave. Identities give its height." },
+          { title: "Calculus", text: "Identities turn hard integrals like ∫ sin²x dx into easy ones." },
+        ],
+      },
+      { t: "p", text: "Identities make waves easy to calculate with. To see how fast a wave changes at each moment, continue to [[derivative]]." },
+    ],
     study: [{ title: "Trigonometric identities", source: "Math Is Fun", url: "https://www.mathsisfun.com/algebra/trigonometric-identities.html" }],
   },
 ];

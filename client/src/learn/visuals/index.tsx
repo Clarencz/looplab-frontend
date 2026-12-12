@@ -6,7 +6,11 @@ import { UnitCircleLab } from "@/components/labs/UnitCircleLab";
 import { AreaSum, BoxFold, CurveSecant, ZoomLens } from "./change";
 import { BalanceBeam, CoinRuns, PeopleGrid, ResidualSquares } from "./chanceData";
 import { FunctionMachine, LineFamily, SlopeTriangle } from "./functions";
+import { Arrangements, IntervalNet, PayoffGame } from "./chanceMore";
+import { GrowthRace, ParabolaShape, SeriesStack } from "./growth";
+import { CirclePythagoras, PrimeEscape, TruthSwitches } from "./logicTrig";
 import { DotShadow, EigenSpin, VectorAdd } from "./space";
+import { AreaAccumulator, HillWalker, LinesMeet } from "./systemsCalc";
 import { OddSquares, PrimePattern, RadianWrap } from "./trigProof";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -32,4 +36,16 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "probability-lab": { component: ProbabilityLab, bench: true },
   "balance-beam": { component: BalanceBeam },
   "residual-squares": { component: ResidualSquares },
+  "parabola-shape": { component: ParabolaShape },
+  "growth-race": { component: GrowthRace },
+  "series-stack": { component: SeriesStack },
+  "truth-switches": { component: TruthSwitches },
+  "prime-escape": { component: PrimeEscape },
+  "circle-pythagoras": { component: CirclePythagoras },
+  "lines-meet": { component: LinesMeet },
+  "area-accumulator": { component: AreaAccumulator },
+  "hill-walker": { component: HillWalker },
+  "arrangements": { component: Arrangements },
+  "payoff-game": { component: PayoffGame },
+  "interval-net": { component: IntervalNet },
 };

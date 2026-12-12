@@ -67,8 +67,10 @@ export default function Home() {
               <Award className="h-3.5 w-3.5 text-[#b7eb2d]" /> {belt ? belt.name : "No belt yet"} · {solvedCount}/{totalChallenges} problems
             </div>
             <p className="mt-3 leading-relaxed">
-              {TRAILS.length} lines, {CONCEPTS.length} stops. {lessons} lessons are ready to explore now; the rest link to the best reading
-              until they're written.
+              {TRAILS.length} lines, {CONCEPTS.length} stops.{" "}
+              {lessons === CONCEPTS.length
+                ? "Every stop is an interactive lesson, with links to the best free reading for going deeper."
+                : `${lessons} lessons are ready to explore now; the rest link to the best reading until they're written.`}
             </p>
           </div>
         </div>

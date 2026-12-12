@@ -90,6 +90,44 @@ export const spaceConcepts: Concept[] = [
     minutes: 10,
     buildsOn: ["matrices"],
     practice: [{ dojo: "linear-algebra", module: "systems" }],
+    palette: { row1: "sky", row2: "amber", solution: "lime" },
+    blocks: [
+      { t: "wonder", text: "Two coffees and a muffin cost $9.00. One coffee and two muffins cost $9.60. Can you work out the price of each without guessing?" },
+      { t: "p", text: "An equation in two unknowns, like `2x + y = 9`, is a straight line: all the points (x, y) that satisfy it. Solving two equations together means finding a point on {{row1|the first line}} and {{row2|the second line}} at the same time, which is where they {{solution|cross}}." },
+      { t: "visual", v: "lines-meet", caption: "Each row of sliders is one equation, a·x + b·y = e. Try the three presets." },
+      {
+        t: "notice",
+        items: [
+          "Equation 1 is `{{=eq1}}` and equation 2 is `{{=eq2}}`. Result: {{=verdict}}, with x = {{=x}} and y = {{=y}}.",
+          "Press **Parallel**. The lines have the same slope but different heights, so they never meet: no solution.",
+          "Press **Same line**. The second equation is just the first one doubled, so every point on the line works: infinitely many solutions.",
+          "Watch det = ad − bc, now {{=det}}. It's zero in exactly those two bad cases, when the lines have the same slope.",
+        ],
+      },
+      { t: "predict", id: "sys-1", q: "How many solutions do x + y = 4 and 2x + 2y = 5 have together?", options: ["None", "Exactly one", "Exactly two", "Infinitely many"], answer: 0, explain: "Halve the second equation: x + y = 2.5. The first says x + y = 4. Both can't be true at once, so the lines are parallel and there's no solution." },
+      { t: "p", text: "In [[matrices|matrix]] language, the two equations are one: `Ax = b`, where A holds the four coefficients. The question becomes: which vector does A send to b? When det A = 0, A squashes the plane flat onto a line, and most vectors b can't be reached." },
+      { t: "define", term: "Linear system", text: "Several linear equations in the same unknowns, written Ax = b. A solution satisfies all of them at once. Two equations in two unknowns have exactly one solution when det A = ad − bc ≠ 0. Otherwise they have none or infinitely many." },
+      { t: "formula", parts: ["x = (e·d − b·f) / ", ["det", "solution"], ",   y = (a·f − e·c) / ", ["det", "solution"]], caption: "Cramer's rule for two equations. You can't divide by zero, which is why det = 0 means trouble." },
+      {
+        t: "example",
+        title: "Coffee and muffins",
+        steps: [
+          "Let c be the price of a coffee and m the price of a muffin: 2c + m = 9 and c + 2m = 9.6.",
+          "Eliminate m: double the first equation to get 4c + 2m = 18, then subtract the second: 3c = 8.4.",
+          "So c = 2.80. Put that into the first equation: 5.60 + m = 9, so m = 3.40.",
+          "Check with the second equation: 2.80 + 2 × 3.40 = 9.60 ✓.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Markets", text: "The supply line and the demand line cross at the market price." },
+          { title: "Circuits", text: "Each junction in a circuit gives one equation; solving them all gives every current." },
+          { title: "Machine learning", text: "Fitting a best-fit line ends with a small system to solve: see [[least-squares]]." },
+        ],
+      },
+      { t: "p", text: "Some vectors come out of A pointing the same way they went in. They are the subject of [[eigenvectors]]." },
+    ],
     study: [{ title: "MIT 18.06 lectures 2–3, 7–8", source: "Gilbert Strang, MIT OpenCourseWare", url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/" }],
   },
   {
@@ -155,6 +193,43 @@ export const chanceConcepts: Concept[] = [
     minutes: 10,
     buildsOn: ["probability"],
     practice: [{ dojo: "probability", module: "counting" }],
+    palette: { perm: "amber", comb: "teal", kfact: "violet" },
+    blocks: [
+      { t: "wonder", text: "A team of 11 is picked from a squad of 20. How many different teams are possible? Far too many to list, but not too many to count." },
+      { t: "p", text: "Fill slots one at a time. If the first slot has n choices, and the next has n − 1 because you can't reuse anything, multiply. That counts the arrangements where {{perm|order matters}}. If order doesn't matter, each group has been counted once for every one of its {{kfact|k! orders}}, so divide. What's left is the number of {{comb|groups}}." },
+      { t: "visual", v: "arrangements", caption: "Letters fill the slots. Switch to \"Order doesn't\" to merge arrangements that use the same letters." },
+      {
+        t: "notice",
+        items: [
+          "Choosing {{=k}} from {{=n}}: there are {{=perms}} arrangements but only {{=combos}} groups.",
+          "Each group appears {{=kfact}} times among the arrangements, once for each order of its letters. That's why {{=perms}} ÷ {{=kfact}} = {{=combos}}.",
+          "Set k = n so every letter is used. There are n! = n × (n − 1) × ⋯ × 1 arrangements, but only one group: all of them.",
+          "Choosing 2 from 6 gives as many groups as choosing 4 from 6. Picking who's in is the same as picking who's out.",
+        ],
+      },
+      { t: "predict", id: "count-1", q: "How many ways can you pick a 2-person committee from 4 people?", options: ["6", "8", "12", "16"], answer: 0, explain: "4 × 3 = 12 ordered pairs, but each committee was counted twice (AB and BA). 12 ÷ 2 = 6." },
+      { t: "define", term: "Permutations and combinations", text: "A **permutation** is an arrangement of k things chosen from n, where order matters. There are n × (n − 1) × ⋯ × (n − k + 1) of them. A **combination** is a choice where order doesn't matter, written C(n, k) or \"n choose k\"." },
+      { t: "formula", parts: [["C(n, k)", "comb"], " = ", ["n! / (n − k)!", "perm"], " ÷ ", ["k!", "kfact"]], caption: "Count the arrangements, then divide out the orders of each group. n! means n × (n − 1) × ⋯ × 1." },
+      {
+        t: "example",
+        title: "The lottery",
+        steps: [
+          "Choose 6 numbers from 1 to 49. Order doesn't matter.",
+          "Arrangements: 49 × 48 × 47 × 46 × 45 × 44 = 10,068,347,520.",
+          "Each set of 6 appears 6! = 720 times among those, so divide: 13,983,816 different tickets.",
+          "One ticket has about a 1 in 14 million chance of winning.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Passwords", text: "Each extra character multiplies the number of possible passwords, which is why length beats cleverness." },
+          { title: "Cards", text: "There are C(52, 5) = 2,598,960 possible five-card hands." },
+          { title: "Probability", text: "When outcomes are equally likely, probability is counting: favourable outcomes ÷ all outcomes." },
+        ],
+      },
+      { t: "p", text: "Counting is where the C(n, k) in the [[binomial]] distribution comes from." },
+    ],
     study: [{ title: "Harvard Stat 110, lectures 1–2", source: "Joe Blitzstein", url: "https://projects.iq.harvard.edu/stat110/home" }],
   },
   {
@@ -218,6 +293,42 @@ export const chanceConcepts: Concept[] = [
     minutes: 8,
     buildsOn: ["probability"],
     practice: [{ dojo: "probability", module: "expectation" }],
+    palette: { ev: "violet", avg: "amber" },
+    blocks: [
+      { t: "wonder", text: "A fairground game costs $1 to play. Is it worth it? Any one play is down to luck, but you can know what the game is worth on average before you ever play." },
+      { t: "p", text: "Each outcome of a random game has a payoff and a probability. Multiply each payoff by its probability and add them up: that's the {{ev|expected value}}. It isn't what happens on any single play. It's where the {{avg|running average}} settles if you play many times." },
+      { t: "visual", v: "payoff-game", caption: "Set the spinner's chances, then play. The dashed line is the expected value." },
+      {
+        t: "notice",
+        items: [
+          "With these chances the expected value is ${{=ev}} per play. After {{=plays}} plays your average is ${{=avg}}.",
+          "Play 10 at a time and the average jumps around. Play 500 and it hugs the dashed line. That's the law of large numbers.",
+          "Set +$10 to 0.10 and +$2 to 0.50. The expected value is 1 + 1 − 2 = 0: a fair game. Casinos make sure theirs comes out negative for you.",
+        ],
+      },
+      { t: "predict", id: "ev-1", q: "Roll a fair die and win the number shown, in dollars. What's the expected win?", options: ["$3", "$3.50", "$4", "$6"], answer: 1, explain: "(1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 21 ÷ 6 = $3.50. You can never win exactly $3.50 on one roll; it's the long-run average." },
+      { t: "define", term: "Expected value", text: "If a random quantity X takes values x with probabilities P(X = x), its expected value is E[X] = Σ x · P(X = x), the probability-weighted average. Expectation is **linear**: E[X + Y] = E[X] + E[Y], even when X and Y depend on each other." },
+      { t: "formula", parts: [["E[X]", "ev"], " = Σ x · P(X = x)"], caption: "Each possible value, weighted by how likely it is, all added up." },
+      {
+        t: "example",
+        title: "Linearity does the hard work",
+        steps: [
+          "Roll two dice. What's the expected total?",
+          "You could list all 36 outcomes, but there's a shortcut.",
+          "Each die has expected value 3.5, and expectations add: 3.5 + 3.5 = 7.",
+          "The same idea gives the expected number of sixes in 60 rolls: each roll adds a 1/6 chance, so 60 × 1/6 = 10.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Insurance", text: "A premium is the expected payout plus a margin for the insurer." },
+          { title: "Decisions", text: "Comparing expected values is a starting point. Risk, the spread around the average, matters too." },
+          { title: "Machine learning", text: "A loss function is an expected value: the average error over all the data." },
+        ],
+      },
+      { t: "p", text: "Expected value is the centre of a distribution. For data, the same idea and the spread around it are in [[mean-spread]]." },
+    ],
     study: [{ title: "Harvard Stat 110, lectures 8–9", source: "Joe Blitzstein", url: "https://projects.iq.harvard.edu/stat110/home" }],
   },
 ];
@@ -258,6 +369,43 @@ export const dataConcepts: Concept[] = [
     minutes: 10,
     buildsOn: ["mean-spread", "binomial"],
     practice: [{ dojo: "statistics", module: "inference" }],
+    palette: { interval: "sky", truth: "amber", miss: "rose" },
+    blocks: [
+      { t: "wonder", text: "A poll of 1,000 people says 52% will vote yes. The country has millions of voters. How can so few speak for so many, and how sure should anyone be?" },
+      { t: "p", text: "A sample gives an estimate p̂ of a {{truth|true proportion}} p that you can't see. Different samples give different estimates. So instead of a single number, report an {{interval|interval}}: the estimate plus or minus a margin. The method is designed so that 95% of the intervals it produces catch the truth, and the rest {{miss|miss}} it." },
+      { t: "visual", v: "interval-net", caption: "Each row is the interval from one sample. In real life you'd see a single row, and never the dashed line." },
+      {
+        t: "notice",
+        items: [
+          "Your latest sample estimated p̂ = {{=phat}}, with a margin of ±{{=margin}}.",
+          "So far {{=hits}} of {{=total}} intervals caught the true p: {{=rate}}. Take 100 samples a few times and it hovers around 95%.",
+          "Multiply the sample size by 4 and the intervals get half as wide. Precision is expensive: halving the margin takes four times the data.",
+          "The 95% describes the method, not any one interval. A single interval either contains p or it doesn't.",
+        ],
+      },
+      { t: "predict", id: "conf-1", q: "You make the sample four times bigger. What happens to the margin of error?", options: ["It shrinks to a quarter", "It halves", "It stays the same", "It doubles"], answer: 1, explain: "The margin has √n in the denominator. √(4n) = 2√n, so the margin halves." },
+      { t: "define", term: "95% confidence interval", text: "An interval computed from a sample by a method that, over many repeated samples, contains the true value 95% of the time. For a proportion it is p̂ ± 1.96 · √(p̂(1 − p̂)/n)." },
+      { t: "formula", parts: [["p̂", "interval"], " ± 1.96 · √( ", ["p̂", "interval"], "(1 − ", ["p̂", "interval"], ") / n )"], caption: "1.96 comes from the normal curve: 95% of its area lies within 1.96 standard deviations of the centre." },
+      {
+        t: "example",
+        title: "Reading the poll",
+        steps: [
+          "n = 1000 and p̂ = 0.52.",
+          "Standard error: √(0.52 × 0.48 ÷ 1000) = √0.0002496 ≈ 0.0158.",
+          "Margin: 1.96 × 0.0158 ≈ 0.031, about 3 percentage points.",
+          "Interval: 52% ± 3%, from 49% to 55%. It includes 50%, so the poll can't say that yes is winning.",
+        ],
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Polls", text: "\"±3 points\" in a news report is this margin, usually for a sample of about 1,000." },
+          { title: "Medicine", text: "Clinical trials report how much a treatment helps as an interval, not a single number." },
+          { title: "Product tests", text: "A/B tests ask whether the interval for the difference between versions excludes zero." },
+        ],
+      },
+      { t: "p", text: "From estimating one number to fitting a whole line through data: [[least-squares]]." },
+    ],
     study: [
       { title: "MIT 18.05 Unit 3", source: "MIT OpenCourseWare", url: "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/" },
       { title: "Frequentist inference", source: "Seeing Theory", url: "https://seeing-theory.brown.edu/frequentist-inference/index.html" },

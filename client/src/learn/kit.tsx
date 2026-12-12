@@ -318,7 +318,7 @@ export function Slider({
 }) {
   return (
     <label className="block">
-      <span className="flex items-baseline justify-between text-[0.72rem] font-semibold uppercase tracking-[0.1em]" style={{ color }}>
+      <span className="flex items-baseline justify-between text-[0.8rem] font-semibold tracking-[0.01em]" style={{ color }}>
         <span>{label}</span>
         <span className="font-mono text-sm normal-case tracking-normal tabular-nums">{format(value).replace("-", "−")}</span>
       </span>
@@ -341,7 +341,7 @@ export function Readout({ items }: { items: { label: ReactNode; value: ReactNode
     <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-[repeat(auto-fit,minmax(110px,1fr))]">
       {items.map((it, i) => (
         <div key={i} className="border-l-2 pl-2.5" style={{ borderColor: it.color ?? INK }}>
-          <dt className="text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[#6b6e64]">{it.label}</dt>
+          <dt className="text-[0.74rem] font-medium tracking-[0.01em] text-[#6b6e64]">{it.label}</dt>
           <dd className="font-mono text-[0.98rem] tabular-nums" style={{ color: it.color ?? INK }}>
             {it.value}
           </dd>
@@ -371,7 +371,7 @@ export function Btn({ children, onClick, active }: { children: ReactNode; onClic
     <button
       type="button"
       onClick={onClick}
-      className={`border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
+      className={`border px-3 py-1.5 text-[0.8rem] font-semibold transition-colors ${
         active ? "border-[#191b17] bg-[#191b17] text-[#f4f1e8]" : "border-[#191b17]/25 hover:border-[#191b17]"
       }`}
     >

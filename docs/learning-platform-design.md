@@ -207,8 +207,8 @@ enrollments(course_id, user_id, role)                                 -- student
 
 ## 6. Delivery phases
 1. **Done:** the dojo engine, 8 dojos / 123 challenges, guided/solo levels, struggle-first hints, local progress and belts.
-1b. **Done:** the learning-first restructure: a map of 33 concepts on 7 lines, 21 interactive lessons, and Learn / Practice / Workspace as one flow.
-1c. **Next content:** write the 12 planned lessons (quadratics, exponentials, logic, contradiction, FTC, gradients, systems, counting, expectation, confidence, …).
+1b. **Done:** the learning-first restructure: a map of 33 concepts on 7 lines, Learn / Practice / Workspace as one flow, and an interactive lesson for every stop (33 lessons, 33 pictures).
+1c. **Next content:** new stops where the roadmaps go further: complex numbers, matrix decompositions (SVD/PCA), the chain rule and backpropagation, hypothesis tests, Markov chains.
 2. **Accounts and sync:** Supabase Auth plus the `solves`/`attempts` tables, with local progress imported on first sign-in.
 3. **Server-side checking:** move generation and checking behind `/api/*` with HMAC seeds, then turn on scoreboards.
 4. **Courses:** access codes, deadlines, instructor dashboards.

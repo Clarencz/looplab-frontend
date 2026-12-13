@@ -1,0 +1,307 @@
+/**
+ * The library: the authored books MathematLab teaches from, in reading order.
+ * Chapter and section titles and learning objectives follow the books themselves
+ * (checked against openstax.org and mml-book.github.io). Lessons follow a section's
+ * structure and objectives; their explanations, pictures and exercises are our own.
+ */
+import type { ColorKey } from "@/learn/palette";
+import type { Block, Exercise } from "@/learn/types";
+import { AT1 } from "./lessons/at1";
+
+export interface BookSection {
+  /** e.g. "at-1-3" */
+  id: string;
+  /** e.g. "AT 1.3" */
+  code: string;
+  /** e.g. "1.3" */
+  n: string;
+  title: string;
+  /** The section's learning objectives, in the book's order. */
+  objectives: string[];
+  url: string;
+}
+
+export interface BookChapter {
+  n: number;
+  title: string;
+  /** Listed once the chapter's lessons are being written. */
+  sections?: BookSection[];
+  /** This chapter repeats another book's chapter (e.g. Calculus Vol 2 opens with Vol 1's integration). */
+  sameAs?: string;
+}
+
+export interface Book {
+  id: string;
+  /** Ticker code, e.g. "AT". */
+  code: string;
+  title: string;
+  authors: string;
+  publisher: string;
+  url: string;
+  licence: { name: string; url: string };
+  /** Foundations (OpenStax) or the machine-learning stretch. */
+  part: "foundations" | "ml";
+  chapters: BookChapter[];
+}
+
+export interface BookLesson {
+  minutes: number;
+  palette?: Record<string, ColorKey>;
+  blocks: Block[];
+  terms: { term: string; def: string }[];
+}
+
+const NC_SA = { name: "CC BY-NC-SA 4.0", url: "https://creativecommons.org/licenses/by-nc-sa/4.0/" };
+const OS = "https://openstax.org/books";
+
+function sections(book: string, ch: number, base: string, list: [string, string, string[]][]): BookSection[] {
+  return list.map(([slug, title, objectives], i) => ({
+    id: `${book}-${ch}-${i + 1}`,
+    code: `${book.toUpperCase()} ${ch}.${i + 1}`,
+    n: `${ch}.${i + 1}`,
+    title,
+    objectives,
+    url: `${base}/pages/${slug}`,
+  }));
+}
+
+const chapters = (titles: string[]): BookChapter[] => titles.map((title, i) => ({ n: i + 1, title }));
+
+export const BOOKS: Book[] = [
+  {
+    id: "at",
+    code: "AT",
+    title: "Algebra and Trigonometry 2e",
+    authors: "Jay Abramson et al.",
+    publisher: "OpenStax",
+    url: `${OS}/algebra-and-trigonometry-2e`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: [
+      {
+        n: 1,
+        title: "Prerequisites",
+        sections: sections("at", 1, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "1-1-real-numbers-algebra-essentials",
+            "Real Numbers: Algebra Essentials",
+            [
+              "Classify a real number as natural, whole, integer, rational or irrational",
+              "Perform calculations using the order of operations",
+              "Use the commutative, associative, distributive, inverse and identity properties",
+              "Evaluate algebraic expressions",
+              "Simplify algebraic expressions",
+            ],
+          ],
+          [
+            "1-2-exponents-and-scientific-notation",
+            "Exponents and Scientific Notation",
+            [
+              "Use the product, quotient and power rules of exponents",
+              "Use the zero and negative exponent rules",
+              "Find the power of a product and of a quotient",
+              "Simplify exponential expressions",
+              "Use scientific notation",
+            ],
+          ],
+          [
+            "1-3-radicals-and-rational-exponents",
+            "Radicals and Rational Exponents",
+            [
+              "Evaluate square roots",
+              "Use the product and quotient rules to simplify square roots",
+              "Add and subtract square roots",
+              "Rationalize denominators",
+              "Use rational roots and rational exponents",
+            ],
+          ],
+          [
+            "1-4-polynomials",
+            "Polynomials",
+            [
+              "Identify the degree and leading coefficient of a polynomial",
+              "Add and subtract polynomials",
+              "Multiply polynomials, including binomials with FOIL",
+              "Recognise perfect square trinomials and differences of squares",
+              "Perform operations with polynomials of several variables",
+            ],
+          ],
+          [
+            "1-5-factoring-polynomials",
+            "Factoring Polynomials",
+            [
+              "Factor out the greatest common factor",
+              "Factor a trinomial, including by grouping",
+              "Factor perfect square trinomials and differences of squares",
+              "Factor sums and differences of cubes",
+              "Factor expressions with fractional or negative exponents",
+            ],
+          ],
+          [
+            "1-6-rational-expressions",
+            "Rational Expressions",
+            [
+              "Simplify rational expressions",
+              "Multiply and divide rational expressions",
+              "Add and subtract rational expressions",
+              "Simplify complex rational expressions",
+            ],
+          ],
+        ]),
+      },
+      ...chapters([
+        "Equations and Inequalities",
+        "Functions",
+        "Linear Functions",
+        "Polynomial and Rational Functions",
+        "Exponential and Logarithm Functions",
+        "The Unit Circle: Sine and Cosine Functions",
+        "Periodic Functions",
+        "Trigonometric Identities and Equations",
+        "Further Applications of Trigonometry",
+        "Systems of Equations and Inequalities",
+        "Analytic Geometry",
+        "Sequences, Probability, and Counting Theory",
+      ]).map((c) => ({ ...c, n: c.n + 1 })),
+    ],
+  },
+  {
+    id: "calc1",
+    code: "CA1",
+    title: "Calculus Volume 1",
+    authors: "Gilbert Strang, Edwin Herman et al.",
+    publisher: "OpenStax",
+    url: `${OS}/calculus-volume-1`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: chapters(["Functions and Graphs", "Limits", "Derivatives", "Applications of Derivatives", "Integration", "Applications of Integration"]),
+  },
+  {
+    id: "calc2",
+    code: "CA2",
+    title: "Calculus Volume 2",
+    authors: "Gilbert Strang, Edwin Herman et al.",
+    publisher: "OpenStax",
+    url: `${OS}/calculus-volume-2`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: [
+      { n: 1, title: "Integration", sameAs: "CA1 ch. 5" },
+      { n: 2, title: "Applications of Integration", sameAs: "CA1 ch. 6" },
+      ...chapters(["Techniques of Integration", "Introduction to Differential Equations", "Sequences and Series", "Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
+        ...c,
+        n: c.n + 2,
+      })),
+    ],
+  },
+  {
+    id: "calc3",
+    code: "CA3",
+    title: "Calculus Volume 3",
+    authors: "Gilbert Strang, Edwin Herman et al.",
+    publisher: "OpenStax",
+    url: `${OS}/calculus-volume-3`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: [
+      { n: 1, title: "Parametric Equations and Polar Coordinates", sameAs: "CA2 ch. 7" },
+      ...chapters([
+        "Vectors in Space",
+        "Vector-Valued Functions",
+        "Differentiation of Functions of Several Variables",
+        "Multiple Integration",
+        "Vector Calculus",
+        "Second-Order Differential Equations",
+      ]).map((c) => ({ ...c, n: c.n + 1 })),
+    ],
+  },
+  {
+    id: "stats",
+    code: "STA",
+    title: "Introductory Statistics 2e",
+    authors: "Barbara Illowsky, Susan Dean et al.",
+    publisher: "OpenStax",
+    url: `${OS}/introductory-statistics-2e`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: chapters([
+      "Sampling and Data",
+      "Descriptive Statistics",
+      "Probability Topics",
+      "Discrete Random Variables",
+      "Continuous Random Variables",
+      "The Normal Distribution",
+      "The Central Limit Theorem",
+      "Confidence Intervals",
+      "Hypothesis Testing with One Sample",
+      "Hypothesis Testing with Two Samples",
+      "The Chi-Square Distribution",
+      "Linear Regression and Correlation",
+      "F Distribution and One-Way ANOVA",
+    ]),
+  },
+  {
+    id: "mml",
+    code: "MML",
+    title: "Mathematics for Machine Learning",
+    authors: "Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong",
+    publisher: "Cambridge University Press",
+    url: "https://mml-book.github.io/",
+    licence: { name: "© the authors; free PDF, structure followed only", url: "https://mml-book.github.io/" },
+    part: "ml",
+    chapters: chapters([
+      "Introduction and Motivation",
+      "Linear Algebra",
+      "Analytic Geometry",
+      "Matrix Decompositions",
+      "Vector Calculus",
+      "Probability and Distributions",
+      "Continuous Optimization",
+      "When Models Meet Data",
+      "Linear Regression",
+      "Dimensionality Reduction with Principal Component Analysis",
+      "Density Estimation with Gaussian Mixture Models",
+      "Classification with Support Vector Machines",
+    ]),
+  },
+];
+
+/** Written lessons by section id. */
+export const LESSONS: Record<string, BookLesson> = { ...AT1 };
+
+export interface SectionRef {
+  book: Book;
+  chapter: BookChapter;
+  section: BookSection;
+}
+
+/** Every listed section in reading order. */
+export const SECTIONS: SectionRef[] = BOOKS.flatMap((book) =>
+  book.chapters.flatMap((chapter) => (chapter.sections ?? []).map((section) => ({ book, chapter, section }))),
+);
+
+const byId = new Map(SECTIONS.map((r) => [r.section.id, r]));
+export const sectionById = (id: string) => byId.get(id);
+export const lessonFor = (id: string): BookLesson | undefined => LESSONS[id];
+export const isWrittenSection = (id: string) => Boolean(LESSONS[id]);
+
+export function exercisesOf(id: string): Exercise[] {
+  return (LESSONS[id]?.blocks ?? []).filter((b): b is Exercise => b.t === "exercise");
+}
+
+export function neighbours(id: string): { prev?: SectionRef; next?: SectionRef } {
+  const i = SECTIONS.findIndex((r) => r.section.id === id);
+  return { prev: SECTIONS[i - 1], next: SECTIONS[i + 1] };
+}
+
+/** "1.3", "at 1.3", "AT1.3" → section. */
+export function findSectionByCode(raw: string): SectionRef | undefined {
+  const m = raw.trim().toLowerCase().match(/^([a-z]+\d?)?\s*(\d+)\.(\d+)$/);
+  if (!m) return undefined;
+  const code = m[1];
+  return SECTIONS.find(
+    (r) => r.section.n === `${m[2]}.${m[3]}` && (!code || r.book.id === code || r.book.code.toLowerCase() === code),
+  );
+}
+
+export const FIRST_SECTION = SECTIONS[0];

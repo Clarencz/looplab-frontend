@@ -12,6 +12,7 @@ import { CirclePythagoras, PrimeEscape, TruthSwitches } from "./logicTrig";
 import { DotShadow, EigenSpin, VectorAdd } from "./space";
 import { AreaAccumulator, HillWalker, LinesMeet } from "./systemsCalc";
 import { OddSquares, PrimePattern, RadianWrap } from "./trigProof";
+import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
 export const VISUALS: Record<string, { component: ComponentType; bench?: boolean }> = {
@@ -48,4 +49,14 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "arrangements": { component: Arrangements },
   "payoff-game": { component: PayoffGame },
   "interval-net": { component: IntervalNet },
+  // Book: Algebra & Trigonometry, chapter 1
+  "number-nest": { component: NumberNest },
+  "op-order": { component: OpOrder },
+  "exponent-tiles": { component: ExponentTiles },
+  "scale-dial": { component: ScaleDial },
+  "root-square": { component: RootSquare },
+  "area-model": { component: AreaModel },
+  "factor-hunt": { component: FactorHunt },
+  "square-cut": { component: SquareCut },
+  "hole-graph": { component: HoleGraph },
 };

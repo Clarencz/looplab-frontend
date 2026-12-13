@@ -51,8 +51,11 @@ export default function Home() {
               what it needs and where it leads.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link className="btn-lime inline-flex" href={`/learn/${resume.id}`}>
-                {started ? `Continue: ${resume.title}` : `Start with ${resume.title}`} <ArrowUpRight className="h-4 w-4" />
+              <Link className="btn-lime inline-flex" href="/book">
+                Open the book terminal <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link className="btn-ink inline-flex" href={`/learn/${resume.id}`}>
+                {started ? `Continue: ${resume.title}` : `Start with ${resume.title}`} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link className="btn-ink inline-flex" href="/learn">
                 See the map <ArrowRight className="h-4 w-4" />

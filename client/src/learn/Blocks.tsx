@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Check, ChevronRight, Eye, FlaskConical, Lightbulb, Sparkles, X } from "lucide-react";
 import { useLearnProgress } from "@/contexts/LearnProgressContext";
-import { COLORS } from "./palette";
 import { useLesson } from "./LessonContext";
 import { Markup } from "./Markup";
 import type { Block } from "./types";
@@ -34,6 +33,9 @@ export function LessonBlock({ block }: { block: Block }) {
       return <Example title={block.title} steps={block.steps} />;
     case "life":
       return <Life items={block.items} />;
+    case "exercise":
+      // Exercises belong to book sections, which the terminal renders.
+      return null;
   }
 }
 
@@ -159,14 +161,14 @@ function Define({ term, text }: { term: string; text: string }) {
 }
 
 function Formula({ parts, caption }: { parts: (string | [string, string])[]; caption?: string }) {
-  const { palette, highlight, setHighlight } = useLesson();
+  const { palette, colors, highlight, setHighlight } = useLesson();
   return (
     <figure className="mt-8 text-center">
       <div className="inline-block border border-[#191b17]/15 bg-white px-6 py-5 font-mono text-[clamp(1.2rem,3.2vw,1.7rem)] leading-snug">
         {parts.map((part, i) => {
           if (typeof part === "string") return <span key={i}>{part}</span>;
           const [sym, key] = part;
-          const color = COLORS[palette[key] ?? "ink"];
+          const color = colors[palette[key] ?? "ink"];
           return (
             <span
               key={i}

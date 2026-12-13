@@ -1,3 +1,4 @@
+import type { AnswerSpec } from "@shared/dojo/types";
 import type { ColorKey } from "./palette";
 
 /**
@@ -8,7 +9,8 @@ import type { ColorKey } from "./palette";
  */
 export type Block =
   | { t: "wonder"; text: string }
-  | { t: "h"; text: string }
+  /** `obj` ties a heading to one of a book section's learning objectives (1-based). */
+  | { t: "h"; text: string; obj?: number }
   | { t: "p"; text: string }
   | { t: "visual"; v: string; caption?: string }
   | { t: "notice"; items: string[] }
@@ -16,7 +18,31 @@ export type Block =
   | { t: "define"; term: string; text: string }
   | { t: "formula"; parts: (string | [string, string])[]; caption?: string }
   | { t: "example"; title: string; steps: string[] }
-  | { t: "life"; items: { title: string; text: string }[] };
+  | { t: "life"; items: { title: string; text: string }[] }
+  | Exercise;
+
+/**
+ * A problem answered in place and checked exactly (the Dojo's checker).
+ * `form` stops the trivial answer (typing the question back), see AnswerForm.
+ */
+export interface Exercise {
+  t: "exercise";
+  id: string;
+  /** Which learning objective this exercise evidences (1-based). */
+  obj: number;
+  q: string;
+  answer: AnswerSpec;
+  /** Placeholder for the answer box, e.g. "e.g. 3/4". */
+  format?: string;
+  form?: AnswerForm;
+  /** Extra "not in this form" checks: a regex on the typed answer and why it's refused. */
+  reject?: { pattern: string; why: string }[];
+  hint?: string;
+  /** Shown after a correct answer, or when the learner gives up. */
+  solution: string;
+  /** A correct answer as a learner would type it (tests check it passes). Defaults from `answer`. */
+  canonical?: string;
+}
 
 export interface StudyLink {
   title: string;
@@ -51,3 +77,10 @@ export interface Trail {
   /** Concept ids in learning order. */
   concepts: string[];
 }
+
+/**
+ * expanded: no brackets · factored: a product with a bracketed factor ·
+ * radical: every √n is fully simplified · positive-exponents: no negative powers ·
+ * single-fraction: at most one fraction bar outside brackets.
+ */
+export type AnswerForm = "expanded" | "factored" | "radical" | "positive-exponents" | "single-fraction";

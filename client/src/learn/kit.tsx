@@ -84,7 +84,7 @@ export function Stage({
         viewBox={`0 0 ${frame.w} ${frame.h}`}
         role="img"
         aria-label={label}
-        className={`h-auto w-full touch-none select-none ${className}`}
+        className={`kit-stage h-auto w-full touch-none select-none ${className}`}
         style={{ background: PAPER }}
       >
         {grid && <Grid step={step} stepY={stepY ?? step} />}
@@ -104,7 +104,7 @@ function ticks(a: number, b: number, step: number): number[] {
 function Grid({ step, stepY }: { step: number; stepY: number }) {
   const f = useFrame();
   return (
-    <g stroke={GRID} strokeWidth={1}>
+    <g className="kit-grid" stroke={GRID} strokeWidth={1}>
       {ticks(f.x0, f.x1, step).map((x) => (
         <line key={`x${x}`} x1={f.X(x)} x2={f.X(x)} y1={f.Y(f.y0)} y2={f.Y(f.y1)} />
       ))}
@@ -121,7 +121,7 @@ function Axes({ step, stepY }: { step: number; stepY: number }) {
   const ay = Math.min(Math.max(0, f.y0), f.y1);
   const fmt = (v: number) => String(+v.toFixed(2)).replace("-", "−");
   return (
-    <g fontFamily="Space Grotesk, sans-serif" fontSize={10} fill={MUTED}>
+    <g className="kit-axes" fontFamily="Space Grotesk, sans-serif" fontSize={10} fill={MUTED}>
       <line x1={f.X(f.x0)} x2={f.X(f.x1)} y1={f.Y(ay)} y2={f.Y(ay)} stroke={INK} strokeOpacity={0.55} />
       <line y1={f.Y(f.y0)} y2={f.Y(f.y1)} x1={f.X(ax)} x2={f.X(ax)} stroke={INK} strokeOpacity={0.55} />
       {ticks(f.x0, f.x1, step)
@@ -233,7 +233,7 @@ export function Handle({
       }}
     >
       <circle cx={f.X(x)} cy={f.Y(y)} r={r * 2.4} fill={color} opacity={0.12} />
-      <circle cx={f.X(x)} cy={f.Y(y)} r={r} fill={PAPER} stroke={color} strokeWidth={3} />
+      <circle className="kit-handle" cx={f.X(x)} cy={f.Y(y)} r={r} fill={PAPER} stroke={color} strokeWidth={3} />
     </g>
   );
 }
@@ -252,6 +252,7 @@ export function Label({ x, y, children, color = INK, anchor = "middle", dy = 0, 
   const f = useFrame();
   return (
     <text
+      className="kit-label"
       x={f.X(x)}
       y={f.Y(y) + dy}
       textAnchor={anchor}
@@ -304,7 +305,7 @@ export function Slider({
   max,
   step = 0.01,
   onChange,
-  color = INK,
+  color = "var(--lab-ink)",
   format = (v: number) => String(+v.toFixed(2)),
 }: {
   label: ReactNode;
@@ -317,7 +318,7 @@ export function Slider({
   format?: (v: number) => string;
 }) {
   return (
-    <label className="block">
+    <label className="kit-slider block">
       <span className="flex items-baseline justify-between text-[0.8rem] font-semibold tracking-[0.01em]" style={{ color }}>
         <span>{label}</span>
         <span className="font-mono text-sm normal-case tracking-normal tabular-nums">{format(value).replace("-", "−")}</span>
@@ -340,9 +341,9 @@ export function Readout({ items }: { items: { label: ReactNode; value: ReactNode
   return (
     <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-[repeat(auto-fit,minmax(110px,1fr))]">
       {items.map((it, i) => (
-        <div key={i} className="border-l-2 pl-2.5" style={{ borderColor: it.color ?? INK }}>
-          <dt className="text-[0.74rem] font-medium tracking-[0.01em] text-[#6b6e64]">{it.label}</dt>
-          <dd className="font-mono text-[0.98rem] tabular-nums" style={{ color: it.color ?? INK }}>
+        <div key={i} className="border-l-2 pl-2.5" style={{ borderColor: it.color ?? "var(--lab-ink)" }}>
+          <dt className="kit-dt text-[0.74rem] font-medium tracking-[0.01em] text-[#6b6e64]">{it.label}</dt>
+          <dd className="kit-dd font-mono text-[0.98rem] tabular-nums" style={{ color: it.color ?? "var(--lab-ink)" }}>
             {it.value}
           </dd>
         </div>
@@ -355,7 +356,7 @@ export function Readout({ items }: { items: { label: ReactNode; value: ReactNode
 export function Panel({ children, controls, readout }: { children: ReactNode; controls?: ReactNode; readout?: ReactNode }) {
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(220px,0.8fr)]">
-      <div className="min-w-0 border border-[#191b17]/15">{children}</div>
+      <div className="kit-panel min-w-0 border border-[#191b17]/15">{children}</div>
       {(controls || readout) && (
         <div className="flex flex-col gap-5">
           {readout}
@@ -371,8 +372,9 @@ export function Btn({ children, onClick, active }: { children: ReactNode; onClic
     <button
       type="button"
       onClick={onClick}
-      className={`border px-3 py-1.5 text-[0.8rem] font-semibold transition-colors ${
-        active ? "border-[#191b17] bg-[#191b17] text-[#f4f1e8]" : "border-[#191b17]/25 hover:border-[#191b17]"
+      aria-pressed={active}
+      className={`kit-btn border px-3 py-1.5 text-[0.8rem] font-semibold transition-colors ${
+        active ? "kit-btn-on border-[#191b17] bg-[#191b17] text-[#f4f1e8]" : "border-[#191b17]/25 hover:border-[#191b17]"
       }`}
     >
       {children}

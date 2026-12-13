@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 import { Link } from "wouter";
-import { COLORS } from "./palette";
 import { useLesson } from "./LessonContext";
 import { conceptById } from "./content";
 
@@ -16,7 +15,7 @@ function fmt(v: string | number | undefined): string {
 
 /** Renders lesson text: bold, maths, colour links, live values and concept links. */
 export function Markup({ text }: { text: string }) {
-  const { palette, values, setHighlight } = useLesson();
+  const { palette, colors, values, setHighlight } = useLesson();
   const parts = text.split(TOKEN);
   return (
     <>
@@ -25,7 +24,7 @@ export function Markup({ text }: { text: string }) {
         if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
         if (part.startsWith("`"))
           return (
-            <code key={i} className="mx-0.5 whitespace-nowrap bg-[#191b17]/[0.06] px-1.5 py-0.5 font-mono text-[0.9em]">
+            <code key={i} className="mk-code mx-0.5 whitespace-nowrap bg-[#191b17]/[0.06] px-1.5 py-0.5 font-mono text-[0.9em]">
               {/* live values may sit inside maths: `y = {{=m}}x` */}
               {part
                 .slice(1, -1)
@@ -36,14 +35,14 @@ export function Markup({ text }: { text: string }) {
         if (part.startsWith("{{=")) {
           const name = part.slice(3, -2).trim();
           return (
-            <span key={i} className="mx-0.5 inline-block min-w-[2.2em] border-b-2 border-dotted border-[#191b17]/40 text-center font-mono text-[0.92em] tabular-nums">
+            <span key={i} className="mk-live mx-0.5 inline-block min-w-[2.2em] border-b-2 border-dotted border-[#191b17]/40 text-center font-mono text-[0.92em] tabular-nums">
               {fmt(values[name])}
             </span>
           );
         }
         if (part.startsWith("{{")) {
           const [key, label] = part.slice(2, -2).split("|");
-          const color = COLORS[palette[key] ?? "ink"];
+          const color = colors[palette[key] ?? "ink"];
           return (
             <span
               key={i}
@@ -63,7 +62,7 @@ export function Markup({ text }: { text: string }) {
           const [id, label] = part.slice(2, -2).split("|");
           const c = conceptById(id);
           return (
-            <Link key={i} href={`/learn/${id}`} className="font-semibold text-[#3f6212] underline decoration-[#b7eb2d] decoration-2 underline-offset-[3px] hover:bg-[#b7eb2d]/30">
+            <Link key={i} href={`/learn/${id}`} className="mk-link font-semibold text-[#3f6212] underline decoration-[#b7eb2d] decoration-2 underline-offset-[3px] hover:bg-[#b7eb2d]/30">
               {label ?? c?.title ?? id}
             </Link>
           );

@@ -7,6 +7,7 @@
 import type { ColorKey } from "@/learn/palette";
 import type { Block, Exercise } from "@/learn/types";
 import { AT1 } from "./lessons/at1";
+import { AT2 } from "./lessons/at2";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -149,8 +150,73 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
+      {
+        n: 2,
+        title: "Equations and Inequalities",
+        sections: sections("at", 2, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "2-1-the-rectangular-coordinate-systems-and-graphs",
+            "The Rectangular Coordinate Systems and Graphs",
+            [
+              "Plot ordered pairs in a Cartesian coordinate system",
+              "Graph equations by plotting points",
+              "Graph equations with a graphing utility",
+              "Find x-intercepts and y-intercepts",
+              "Use the distance formula",
+              "Use the midpoint formula",
+            ],
+          ],
+          [
+            "2-2-linear-equations-in-one-variable",
+            "Linear Equations in One Variable",
+            [
+              "Solve equations in one variable algebraically",
+              "Solve a rational equation",
+              "Find a linear equation",
+              "Given the equations of two lines, determine whether their graphs are parallel or perpendicular",
+              "Write the equation of a line parallel or perpendicular to a given line",
+            ],
+          ],
+          [
+            "2-3-models-and-applications",
+            "Models and Applications",
+            ["Set up a linear equation to solve a real-world application", "Use a formula to solve a real-world application"],
+          ],
+          ["2-4-complex-numbers", "Complex Numbers", ["Add and subtract complex numbers", "Multiply and divide complex numbers", "Simplify powers of i"]],
+          [
+            "2-5-quadratic-equations",
+            "Quadratic Equations",
+            [
+              "Solve quadratic equations by factoring",
+              "Solve quadratic equations by the square root property",
+              "Solve quadratic equations by completing the square",
+              "Solve quadratic equations by using the quadratic formula",
+            ],
+          ],
+          [
+            "2-6-other-types-of-equations",
+            "Other Types of Equations",
+            [
+              "Solve equations involving rational exponents",
+              "Solve equations using factoring",
+              "Solve radical equations",
+              "Solve absolute value equations",
+              "Solve other types of equations",
+            ],
+          ],
+          [
+            "2-7-linear-inequalities-and-absolute-value-inequalities",
+            "Linear Inequalities and Absolute Value Inequalities",
+            [
+              "Use interval notation",
+              "Use properties of inequalities",
+              "Solve inequalities in one variable algebraically",
+              "Solve absolute value inequalities",
+            ],
+          ],
+        ]),
+      },
       ...chapters([
-        "Equations and Inequalities",
         "Functions",
         "Linear Functions",
         "Polynomial and Rational Functions",
@@ -162,7 +228,7 @@ export const BOOKS: Book[] = [
         "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 1 })),
+      ]).map((c) => ({ ...c, n: c.n + 2 })),
     ],
   },
   {
@@ -267,7 +333,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2 };
 
 export interface SectionRef {
   book: Book;

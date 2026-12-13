@@ -12,6 +12,7 @@ import { CirclePythagoras, PrimeEscape, TruthSwitches } from "./logicTrig";
 import { DotShadow, EigenSpin, VectorAdd } from "./space";
 import { AreaAccumulator, HillWalker, LinesMeet } from "./systemsCalc";
 import { OddSquares, PrimePattern, RadianWrap } from "./trigProof";
+import { ComplexPlane, DistanceMidpoint, ExtraneousRoot, InequalityLine, LinePair, PlanCompare, QuadRoots } from "@/book/visuals/ch2";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -59,4 +60,11 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "factor-hunt": { component: FactorHunt },
   "square-cut": { component: SquareCut },
   "hole-graph": { component: HoleGraph },
+  "distance-midpoint": { component: DistanceMidpoint },
+  "line-pair": { component: LinePair },
+  "plan-compare": { component: PlanCompare },
+  "complex-plane": { component: ComplexPlane },
+  "quad-roots": { component: QuadRoots },
+  "extraneous-root": { component: ExtraneousRoot },
+  "inequality-line": { component: InequalityLine },
 };

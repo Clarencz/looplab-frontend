@@ -31,7 +31,7 @@ export interface Exercise {
   /** Which learning objective this exercise evidences (1-based). */
   obj: number;
   q: string;
-  answer: AnswerSpec;
+  answer: BookAnswer;
   /** Placeholder for the answer box, e.g. "e.g. 3/4". */
   format?: string;
   form?: AnswerForm;
@@ -43,6 +43,23 @@ export interface Exercise {
   /** A correct answer as a learner would type it (tests check it passes). Defaults from `answer`. */
   canonical?: string;
 }
+
+/** One piece of an interval-notation answer; ±Infinity for unbounded ends. */
+export interface Interval {
+  lo: number;
+  hi: number;
+  loClosed: boolean;
+  hiClosed: boolean;
+}
+
+/**
+ * What a book exercise can ask for: anything the Dojo checks, plus a complex number
+ * in a + bi form and a solution set in interval notation.
+ */
+export type BookAnswer =
+  | AnswerSpec
+  | { kind: "complex"; re: number; im: number }
+  | { kind: "interval"; parts: Interval[] };
 
 export interface StudyLink {
   title: string;

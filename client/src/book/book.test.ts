@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import type { Exercise } from "@/learn/types";
 import { VISUALS } from "@/learn/visuals";
 import { texts } from "@/learn/blockText";
-import { checkExercise, formProblem } from "./check";
+import { checkExercise, formProblem, parseComplex, parseIntervals } from "./check";
 import { BOOKS, LESSONS, SECTIONS, exercisesOf, findSectionByCode, sectionById } from "./library";
 import { expandBinomials, factorPairs, largestSquareFactor, standardForm } from "./visuals/ch1";
+import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
   if (ex.canonical) return ex.canonical;
@@ -39,6 +40,7 @@ describe("library", () => {
     expect(findSectionByCode("1.3")?.section.id).toBe("at-1-3");
     expect(findSectionByCode("AT 1.5")?.section.id).toBe("at-1-5");
     expect(findSectionByCode("at1.6")?.section.id).toBe("at-1-6");
+    expect(findSectionByCode("2.4")?.section.id).toBe("at-2-4");
     expect(findSectionByCode("mml 1.1")).toBeUndefined();
   });
 });
@@ -108,6 +110,15 @@ describe("book lessons", () => {
     expect(checkExercise(ex("at15-e2"), "(x+4)(x-6)").correct).toBe(true);
     expect(checkExercise(ex("at13-e2"), "4sqrt(3)").correct).toBe(true);
     expect(checkExercise(ex("at16-e4"), "(3x+1)/(x^2+x)").correct).toBe(true);
+    refused("at24-e1", "(3 + 2i) + (5 − 6i)");
+    refused("at24-e4", "(2 + 3i)(4 − i)");
+    refused("at24-e6", "(7 + i)/(1 − i)");
+    refused("at24-e7", "i^35");
+    refused("at26-e5", "1, 6");
+    refused("at22-e4", "0");
+    expect(checkExercise(ex("at24-e4"), "10i + 11").correct).toBe(true);
+    expect(checkExercise(ex("at27-e3"), "[3, ∞) ∪ (−∞, 0)").correct).toBe(true);
+    expect(checkExercise(ex("at27-e1"), "x >= -2").correct).toBe(false);
   });
 });
 
@@ -127,7 +138,47 @@ describe("answer forms", () => {
   });
 });
 
+describe("complex and interval answers", () => {
+  it("reads a + bi", () => {
+    expect(parseComplex("3 - 2i")).toEqual({ re: 3, im: -2 });
+    expect(parseComplex("−i")).toEqual({ re: 0, im: -1 });
+    expect(parseComplex("4i")).toEqual({ re: 0, im: 4 });
+    expect(parseComplex("z = 5")).toEqual({ re: 5, im: 0 });
+    expect(() => parseComplex("2 + i^2")).toThrow(/a \+ bi/);
+    expect(() => parseComplex("√(-4)")).toThrow(/using i/);
+  });
+  it("reads interval notation and explains bracket mistakes", () => {
+    expect(parseIntervals("(-inf, 3] U [5, ∞)")).toEqual([
+      { lo: -Infinity, hi: 3, loClosed: false, hiClosed: true },
+      { lo: 5, hi: Infinity, loClosed: true, hiClosed: false },
+    ]);
+    expect(() => parseIntervals("[-2, inf]")).toThrow(/round bracket/);
+    expect(() => parseIntervals("(5, 1)")).toThrow(/smaller/);
+    const ex = exercisesOf("at-2-7").find((e) => e.id === "at27-e2")!;
+    expect(checkExercise(ex, "[-1, 4]").feedback).toMatch(/included/);
+    expect(checkExercise(ex, "(-1, 5]").feedback).toMatch(/endpoints/);
+  });
+});
+
 describe("instrument maths", () => {
+  it("writes lines and solves quadratics", () => {
+    expect(lineThrough(1, 2, 3, 8).text).toBe("y = 3x − 1");
+    expect(lineThrough(2, 0, 2, 5).text).toBe("x = 2");
+    expect(linear(-1, 0)).toBe("−x");
+    expect(linear(0, 4)).toBe("4");
+    expect(quadRoots(1, -2, -3)).toEqual([-1, 3]);
+    expect(quadRoots(1, 2, 1)).toEqual([-1]);
+    expect(quadRoots(1, 0, 4)).toEqual([]);
+  });
+  it("finds extraneous roots and absolute-value solution sets", () => {
+    expect(radicalCandidates(3, 3)).toEqual([
+      { x: 1, keep: false },
+      { x: 6, keep: true },
+    ]);
+    expect(absSolution(1, 4, "<")).toBe("(−3, 5)");
+    expect(absSolution(0, 2, "≥")).toBe("(−∞, −2] ∪ [2, ∞)");
+    expect(absSolution(0, -1, "<")).toMatch(/no solution/);
+  });
   it("writes numbers out in standard form", () => {
     expect(standardForm(1.7, 0).text).toBe("1.7");
     expect(standardForm(4.2, -5).text).toBe("0.000042");

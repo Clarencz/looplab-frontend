@@ -21,7 +21,13 @@ export function Markup({ text }: { text: string }) {
     <>
       {parts.map((part, i) => {
         if (!part) return null;
-        if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+        if (part.startsWith("**"))
+          return (
+            <strong key={i}>
+              {/* bold may wrap a live value: **{{=kind}}** */}
+              <Markup text={part.slice(2, -2)} />
+            </strong>
+          );
         if (part.startsWith("`"))
           return (
             <code key={i} className="mk-code mx-0.5 whitespace-nowrap bg-[#191b17]/[0.06] px-1.5 py-0.5 font-mono text-[0.9em]">

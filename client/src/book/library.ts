@@ -8,6 +8,7 @@ import type { ColorKey } from "@/learn/palette";
 import type { Block, Exercise } from "@/learn/types";
 import { AT1 } from "./lessons/at1";
 import { AT2 } from "./lessons/at2";
+import { AT3 } from "./lessons/at3";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -216,8 +217,68 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
+      {
+        n: 3,
+        title: "Functions",
+        sections: sections("at", 3, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "3-1-functions-and-function-notation",
+            "Functions and Function Notation",
+            [
+              "Determine whether a relation represents a function",
+              "Find the value of a function",
+              "Determine whether a function is one-to-one",
+              "Use the vertical line test to identify functions",
+              "Graph the functions listed in the library of functions",
+            ],
+          ],
+          ["3-2-domain-and-range", "Domain and Range", ["Find the domain of a function defined by an equation", "Graph piecewise-defined functions"]],
+          [
+            "3-3-rates-of-change-and-behavior-of-graphs",
+            "Rates of Change and Behavior of Graphs",
+            [
+              "Find the average rate of change of a function",
+              "Use a graph to determine where a function is increasing, decreasing, or constant",
+              "Use a graph to locate local maxima and local minima",
+              "Use a graph to locate the absolute maximum and absolute minimum",
+            ],
+          ],
+          [
+            "3-4-composition-of-functions",
+            "Composition of Functions",
+            [
+              "Combine functions using algebraic operations",
+              "Create a new function by composition of functions",
+              "Evaluate composite functions",
+              "Find the domain of a composite function",
+              "Decompose a composite function into its component functions",
+            ],
+          ],
+          [
+            "3-5-transformation-of-functions",
+            "Transformation of Functions",
+            [
+              "Graph functions using vertical and horizontal shifts",
+              "Graph functions using reflections about the x-axis and the y-axis",
+              "Determine whether a function is even, odd, or neither from its graph",
+              "Graph functions using compressions and stretches",
+              "Combine transformations",
+            ],
+          ],
+          ["3-6-absolute-value-functions", "Absolute Value Functions", ["Graph an absolute value function", "Solve an absolute value equation"]],
+          [
+            "3-7-inverse-functions",
+            "Inverse Functions",
+            [
+              "Verify inverse functions",
+              "Determine the domain and range of an inverse function, and restrict the domain of a function to make it one-to-one",
+              "Find or evaluate the inverse of a function",
+              "Use the graph of a one-to-one function to graph its inverse function on the same axes",
+            ],
+          ],
+        ]),
+      },
       ...chapters([
-        "Functions",
         "Linear Functions",
         "Polynomial and Rational Functions",
         "Exponential and Logarithm Functions",
@@ -228,7 +289,7 @@ export const BOOKS: Book[] = [
         "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 2 })),
+      ]).map((c) => ({ ...c, n: c.n + 3 })),
     ],
   },
   {
@@ -333,7 +394,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3 };
 
 export interface SectionRef {
   book: Book;

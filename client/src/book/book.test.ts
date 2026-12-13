@@ -5,6 +5,7 @@ import { texts } from "@/learn/blockText";
 import { checkExercise, formProblem, parseComplex, parseIntervals } from "./check";
 import { BOOKS, LESSONS, SECTIONS, exercisesOf, findSectionByCode, sectionById } from "./library";
 import { expandBinomials, factorPairs, largestSquareFactor, standardForm } from "./visuals/ch1";
+import { RELATIONS, PIECEWISE, absEquation, avgRate, piecewiseAt, transformText } from "./visuals/ch3";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -116,6 +117,12 @@ describe("book lessons", () => {
     refused("at24-e7", "i^35");
     refused("at26-e5", "1, 6");
     refused("at22-e4", "0");
+    refused("at31-e4", "(a+1)^2+1");
+    refused("at34-e4", "(2x+1)^2");
+    expect(checkExercise(ex("at35-e10"), "-2|x+1|+3").correct).toBe(true);
+    expect(checkExercise(ex("at37-e6"), "∛(x+4)").correct).toBe(true);
+    expect(checkExercise(ex("at37-e6"), "(x+4)^(1/3)").correct).toBe(true);
+    expect(checkExercise(ex("at37-e5"), "y = (x-5)/2").correct).toBe(true);
     expect(checkExercise(ex("at24-e4"), "10i + 11").correct).toBe(true);
     expect(checkExercise(ex("at27-e3"), "[3, ∞) ∪ (−∞, 0)").correct).toBe(true);
     expect(checkExercise(ex("at27-e1"), "x >= -2").correct).toBe(false);
@@ -169,6 +176,25 @@ describe("instrument maths", () => {
     expect(quadRoots(1, -2, -3)).toEqual([-1, 3]);
     expect(quadRoots(1, 2, 1)).toEqual([-1]);
     expect(quadRoots(1, 0, 4)).toEqual([]);
+  });
+  it("runs the line tests, piecewise rules and transformations", () => {
+    const circle = RELATIONS.find((r) => r.name.startsWith("x² + y²"))!;
+    expect(circle.ys(0)).toHaveLength(2);
+    expect(circle.ys(3)).toHaveLength(1);
+    const sq = RELATIONS[0];
+    expect(sq.xs(4)).toEqual([-2, 2]);
+    const three = PIECEWISE[0].pieces;
+    expect(piecewiseAt(three, -3).y).toBe(-1);
+    expect(piecewiseAt(three, 2)).toEqual({ y: 4, k: 1 });
+    expect(piecewiseAt(three, 5).y).toBe(1);
+    expect(Number.isNaN(piecewiseAt(PIECEWISE[1].pieces, -1).y)).toBe(true);
+    expect(avgRate((x) => x * x, 1, 4)).toBe(5);
+    expect(absEquation(2, 1, -2, 4)).toEqual([-2, 4]);
+    expect(absEquation(1, 1, 0, 0)).toEqual([1]);
+    expect(absEquation(-1, 0, 4, 5)).toEqual([]);
+    expect(transformText("x²", -2, 1, -1, 3)).toBe("−2(x + 1)² + 3");
+    expect(transformText("√x", 1, 1, 0, 0)).toBe("√x");
+    expect(transformText("|x|", 1, 2, 1, 0)).toBe("|2(x − 1)|");
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

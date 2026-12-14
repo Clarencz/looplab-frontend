@@ -19,6 +19,7 @@ import { Asymptotes, EndBehavior, Multiplicity, SyntheticDivision, Variation, Ve
 import { CompoundInterest, ExpFit, ExpGraph, ExpSolve, GrowthModels, LogGraph, LogRuler, SlideRule } from "@/book/visuals/ch6";
 import { AngleDial, RightTriangle, SixFunctions, UnitCircle } from "@/book/visuals/ch7";
 import { InverseTrig, Sinusoid, TrigGraphs } from "@/book/visuals/ch8";
+import { AngleSum, Beats, DoubleAngle, IdentityCheck, TrigSolve } from "@/book/visuals/ch9";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -105,4 +106,9 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "sinusoid": { component: Sinusoid },
   "trig-graphs": { component: TrigGraphs },
   "inverse-trig": { component: InverseTrig },
+  "identity-check": { component: IdentityCheck },
+  "angle-sum": { component: AngleSum },
+  "double-angle": { component: DoubleAngle },
+  "beats": { component: Beats },
+  "trig-solve": { component: TrigSolve },
 };

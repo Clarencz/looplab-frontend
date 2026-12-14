@@ -14,6 +14,7 @@ import { AT5 } from "./lessons/at5";
 import { AT6 } from "./lessons/at6";
 import { AT7 } from "./lessons/at7";
 import { AT8 } from "./lessons/at8";
+import { AT9 } from "./lessons/at9";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -510,13 +511,58 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
+      {
+        n: 9,
+        title: "Trigonometric Identities and Equations",
+        sections: sections("at", 9, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "9-1-verifying-trigonometric-identities-and-using-trigonometric-identities-to-simplify-trigonometric-expressions",
+            "Verifying Trigonometric Identities and Using Trigonometric Identities to Simplify Trigonometric Expressions",
+            ["Verify the fundamental trigonometric identities", "Simplify trigonometric expressions using algebra and the identities"],
+          ],
+          [
+            "9-2-sum-and-difference-identities",
+            "Sum and Difference Identities",
+            [
+              "Use sum and difference formulas for cosine",
+              "Use sum and difference formulas for sine",
+              "Use sum and difference formulas for tangent",
+              "Use sum and difference formulas for cofunctions",
+              "Use sum and difference formulas to verify identities",
+            ],
+          ],
+          [
+            "9-3-double-angle-half-angle-and-reduction-formulas",
+            "Double-Angle, Half-Angle, and Reduction Formulas",
+            [
+              "Use double-angle formulas to find exact values",
+              "Use double-angle formulas to verify identities",
+              "Use reduction formulas to simplify an expression",
+              "Use half-angle formulas to find exact values",
+            ],
+          ],
+          ["9-4-sum-to-product-and-product-to-sum-formulas", "Sum-to-Product and Product-to-Sum Formulas", ["Express products as sums", "Express sums as products"]],
+          [
+            "9-5-solving-trigonometric-equations",
+            "Solving Trigonometric Equations",
+            [
+              "Solve linear trigonometric equations in sine and cosine",
+              "Solve equations involving a single trigonometric function",
+              "Solve trigonometric equations using a calculator",
+              "Solve trigonometric equations that are quadratic in form",
+              "Solve trigonometric equations using fundamental identities",
+              "Solve trigonometric equations with multiple angles",
+              "Solve right triangle problems",
+            ],
+          ],
+        ]),
+      },
       ...chapters([
-        "Trigonometric Identities and Equations",
         "Further Applications of Trigonometry",
         "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 8 })),
+      ]).map((c) => ({ ...c, n: c.n + 9 })),
     ],
   },
   {
@@ -621,7 +667,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9 };
 
 export interface SectionRef {
   book: Book;

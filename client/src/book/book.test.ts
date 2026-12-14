@@ -11,6 +11,7 @@ import { HUNTS, negateX, polyEval, polyText, rationalCandidates, signChanges, sy
 import { EXP_DATA, compound, fitExponential, fitLogarithmic, logb } from "./visuals/ch6";
 import { coterminal, piText, quadrant, referenceAngle } from "./visuals/ch7";
 import { trigAsymptotes } from "./visuals/ch8";
+import { looksIdentical, solveTrig } from "./visuals/ch9";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -132,6 +133,9 @@ describe("book lessons", () => {
     refused("at63-e3", "log_3(81)");
     refused("at72-e3", "sin(pi/3)");
     refused("at83-e3", "sin^-1(1/2)");
+    refused("at91-e1", "tan(x)cos(x)");
+    refused("at94-e4", "sin(5x) + sin(x)");
+    expect(checkExercise(ex("at91-e5"), "sin(x)/cos(x)").correct).toBe(true);
     expect(checkExercise(ex("at83-e6"), "arcsin(0.3)").correct).toBe(true);
     expect(checkExercise(ex("at74-e10"), "cot(40pi/180)").correct).toBe(true);
     refused("at65-e4", "ln(x^2y/z)");
@@ -268,6 +272,16 @@ describe("instrument maths", () => {
     expect(trigAsymptotes("tan", 1, -Math.PI, Math.PI).map((x) => +x.toFixed(6))).toEqual([-Math.PI / 2, Math.PI / 2].map((x) => +x.toFixed(6)));
     expect(trigAsymptotes("cot", 1, -0.1, 4).map((x) => +x.toFixed(6))).toEqual([0, +Math.PI.toFixed(6)]);
     expect(trigAsymptotes("sec", 2, 0, Math.PI)).toHaveLength(2);
+  });
+  it("tells identities apart and solves trig equations", () => {
+    expect(looksIdentical((x) => Math.sin(2 * x), (x) => 2 * Math.sin(x) * Math.cos(x))).toBe(true);
+    expect(looksIdentical((x) => Math.sin(2 * x), (x) => 2 * Math.sin(x))).toBe(false);
+    const near = (a: number[], b: number[]) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
+    expect(near(solveTrig("sin", 1, 0.5), [Math.PI / 6, (5 * Math.PI) / 6])).toBe(true);
+    expect(near(solveTrig("tan", 1, -1), [(3 * Math.PI) / 4, (7 * Math.PI) / 4])).toBe(true);
+    expect(solveTrig("sin", 2, Math.sqrt(3) / 2)).toHaveLength(4);
+    expect(solveTrig("cos", 1, 2)).toEqual([]);
+    expect(near(solveTrig("cos", 1, 1), [0])).toBe(true);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

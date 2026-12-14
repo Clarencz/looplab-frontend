@@ -18,6 +18,7 @@ import { AT9 } from "./lessons/at9";
 import { AT10 } from "./lessons/at10";
 import { AT11 } from "./lessons/at11";
 import { AT12 } from "./lessons/at12";
+import { AT13 } from "./lessons/at13";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -741,7 +742,72 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
-      ...chapters(["Sequences, Probability, and Counting Theory"]).map((c) => ({ ...c, n: c.n + 12 })),
+      {
+        n: 13,
+        title: "Sequences, Probability, and Counting Theory",
+        sections: sections("at", 13, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "13-1-sequences-and-their-notations",
+            "Sequences and Their Notations",
+            ["Write the terms of a sequence defined by an explicit formula", "Write the terms of a sequence defined by a recursive formula", "Use factorial notation"],
+          ],
+          [
+            "13-2-arithmetic-sequences",
+            "Arithmetic Sequences",
+            [
+              "Find the common difference for an arithmetic sequence",
+              "Write terms of an arithmetic sequence",
+              "Use a recursive formula for an arithmetic sequence",
+              "Use an explicit formula for an arithmetic sequence",
+            ],
+          ],
+          [
+            "13-3-geometric-sequences",
+            "Geometric Sequences",
+            [
+              "Find the common ratio for a geometric sequence",
+              "List the terms of a geometric sequence",
+              "Use a recursive formula for a geometric sequence",
+              "Use an explicit formula for a geometric sequence",
+            ],
+          ],
+          [
+            "13-4-series-and-their-notations",
+            "Series and Their Notations",
+            [
+              "Use summation notation",
+              "Use the formula for the sum of the first n terms of an arithmetic series",
+              "Use the formula for the sum of the first n terms of a geometric series",
+              "Use the formula for the sum of an infinite geometric series",
+              "Solve annuity problems",
+            ],
+          ],
+          [
+            "13-5-counting-principles",
+            "Counting Principles",
+            [
+              "Solve counting problems using the Addition Principle",
+              "Solve counting problems using the Multiplication Principle",
+              "Solve counting problems using permutations involving n distinct objects",
+              "Solve counting problems using combinations",
+              "Find the number of subsets of a given set",
+              "Solve counting problems using permutations involving n non-distinct objects",
+            ],
+          ],
+          ["13-6-binomial-theorem", "Binomial Theorem", ["Apply the Binomial Theorem"]],
+          [
+            "13-7-probability",
+            "Probability",
+            [
+              "Construct probability models",
+              "Compute probabilities of equally likely outcomes",
+              "Compute probabilities of the union of two events",
+              "Use the complement rule to find probabilities",
+              "Compute probability using counting theory",
+            ],
+          ],
+        ]),
+      },
     ],
   },
   {
@@ -846,7 +912,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13 };
 
 export interface SectionRef {
   book: Book;

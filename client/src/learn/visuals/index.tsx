@@ -23,6 +23,7 @@ import { AngleSum, Beats, DoubleAngle, IdentityCheck, TrigSolve } from "@/book/v
 import { ComplexPolar, LawOfCosines, LawOfSines, Parametric, PolarGraph, PolarPoint, Vectors } from "@/book/visuals/ch10";
 import { MatrixGrid, NonlinearSystem, PartialFractions, RowReduce, System2 } from "@/book/visuals/ch11";
 import { Ellipse, Hyperbola, ParabolaFocus, PolarConic, RotatedConic } from "@/book/visuals/ch12";
+import { ArithGeo, Counting, DiceGrid, Pascal, SequencePlot, SeriesSum } from "@/book/visuals/ch13";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -131,4 +132,10 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "parabola-focus": { component: ParabolaFocus },
   "rotated-conic": { component: RotatedConic },
   "polar-conic": { component: PolarConic },
+  "sequence-plot": { component: SequencePlot },
+  "arith-geo": { component: ArithGeo },
+  "series-sum": { component: SeriesSum },
+  "counting": { component: Counting },
+  "pascal": { component: Pascal },
+  "dice-grid": { component: DiceGrid },
 };

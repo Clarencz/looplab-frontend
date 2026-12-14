@@ -1,0 +1,733 @@
+/**
+ * Algebra and Trigonometry 2e (OpenStax), Chapter 13: Sequences, Probability, and Counting Theory.
+ * Sections and learning objectives follow the book; every explanation, picture
+ * and exercise here is original to MathematLab (the book is CC BY-NC-SA).
+ */
+import type { BookLesson } from "../library";
+
+export const AT13: Record<string, BookLesson> = {
+  /* ---------------------------------------------------------------- 13.1 */
+  "at-13-1": {
+    minutes: 30,
+    palette: { term: "sky", now: "amber" },
+    terms: [
+      { term: "Sequence", def: "A function whose domain is the positive integers: a₁, a₂, a₃, …" },
+      { term: "Explicit formula", def: "Gives aₙ directly from n, such as aₙ = 3n − 2." },
+      { term: "Recursive formula", def: "Gives each term from earlier ones, plus starting value(s)." },
+      { term: "Factorial", def: "n! = n(n − 1)···2·1, with 0! = 1." },
+    ],
+    blocks: [
+      {
+        t: "wonder",
+        text: "Rabbits that breed in pairs each month, starting from one pair, give 1, 1, 2, 3, 5, 8, 13, … pairs. There's no obvious formula for the 50th term, but there's a dead-simple rule for getting from one term to the next. Sequences can be described either way.",
+      },
+      { t: "h", text: "Explicit formulas", obj: 1 },
+      {
+        t: "p",
+        text: "A sequence is a function of n = 1, 2, 3, … An **explicit** formula like `aₙ = 3n − 2` gives any term directly: substitute n. Its graph is a set of separate dots, not a connected curve.",
+      },
+      { t: "visual", v: "sequence-plot", caption: "Pick a sequence and choose how many terms to show." },
+      {
+        t: "notice",
+        items: [
+          "{{=seq}} ({{=kind}}) starts {{=list}}; term {{=N}} is {{=last}}.",
+          "`(−1)ⁿ n²` alternates in sign: the factor `(−1)ⁿ` is the standard way to make terms flip.",
+          "`n!` grows so fast that 8 terms already dwarf the others. Factorials outrun every exponential.",
+        ],
+      },
+      {
+        t: "exercise",
+        id: "at131-e1",
+        obj: 1,
+        q: "`aₙ = 3n − 2`. Find a₅.",
+        answer: { kind: "number", value: 13 },
+        solution: "`3 × 5 − 2 = 13`.",
+      },
+      {
+        t: "exercise",
+        id: "at131-e2",
+        obj: 1,
+        q: "`aₙ = (−1)ⁿ n²`. Find a₄.",
+        answer: { kind: "number", value: 16 },
+        solution: "`(−1)⁴ × 16 = 16`.",
+      },
+      { t: "h", text: "Recursive formulas", obj: 2 },
+      {
+        t: "p",
+        text: "A **recursive** formula gives the first term(s) and a rule for the next from the previous: `a₁ = 2, aₙ = 3aₙ₋₁ − 1`. To find a₄ you must compute a₂ and a₃ on the way.",
+      },
+      {
+        t: "exercise",
+        id: "at131-e3",
+        obj: 2,
+        q: "`a₁ = 2`, `aₙ = 3aₙ₋₁ − 1`. Find a₄.",
+        answer: { kind: "number", value: 41 },
+        solution: "`a₂ = 5`, `a₃ = 14`, `a₄ = 41`.",
+      },
+      {
+        t: "exercise",
+        id: "at131-e4",
+        obj: 2,
+        q: "`a₁ = a₂ = 1`, `aₙ = aₙ₋₁ + aₙ₋₂`. Find a₈.",
+        answer: { kind: "number", value: 21 },
+        solution: "1, 1, 2, 3, 5, 8, 13, 21.",
+      },
+      { t: "h", text: "Factorial notation", obj: 3 },
+      {
+        t: "p",
+        text: "`n! = n × (n − 1) × … × 1`. By convention `0! = 1` (there is exactly one way to arrange nothing). Ratios of factorials cancel heavily: `6!/4! = 6 × 5`.",
+      },
+      {
+        t: "predict",
+        id: "at131-zero",
+        q: "What is 0!?",
+        options: ["0", "1", "Undefined", "∞"],
+        answer: 1,
+        explain: "`0! = 1`. It keeps formulas like `n!/(n − 1)! = n` working at n = 1, and there's one way to arrange zero things.",
+      },
+      {
+        t: "exercise",
+        id: "at131-e5",
+        obj: 3,
+        q: "Evaluate `6!/4!`.",
+        answer: { kind: "number", value: 30 },
+        reject: [{ pattern: "!", why: "Simplify: cancel the common factors." }],
+        solution: "`6 × 5 × 4!/4! = 30`.",
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Algorithms", text: "Recursive definitions are how programmers describe sorting, searching and fractals." },
+          { title: "Nature", text: "Fibonacci numbers appear in sunflower spirals and pine-cone scales." },
+          { title: "Combinatorics", text: "Factorials count arrangements: 10! is how many orders 10 people can queue in." },
+        ],
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- 13.2 */
+  "at-13-2": {
+    minutes: 30,
+    palette: { term: "sky", step: "amber" },
+    terms: [
+      { term: "Arithmetic sequence", def: "Each term is the previous plus a fixed common difference d." },
+      { term: "Explicit form", def: "aₙ = a₁ + (n − 1)d." },
+      { term: "Recursive form", def: "aₙ = aₙ₋₁ + d, with a₁ given." },
+    ],
+    blocks: [
+      {
+        t: "wonder",
+        text: "A taxi meter adds the same amount every kilometre. Seat rows in a theatre gain two seats each row back. Add a constant again and again and you get the simplest sequences there are, and they're secretly straight lines.",
+      },
+      { t: "h", text: "The common difference", obj: 1 },
+      {
+        t: "p",
+        text: "In an **arithmetic** sequence, consecutive terms differ by the same amount d: subtract any term from the next to find it. d can be negative or a fraction.",
+      },
+      { t: "visual", v: "arith-geo", caption: "Arithmetic mode: set the first term and the common difference." },
+      {
+        t: "notice",
+        items: [
+          "{{=formula}}: the terms run {{=list}}, …, and a₁₀ = {{=a10}}.",
+          "The dots lie on a line with slope d: an arithmetic sequence is a linear function sampled at whole numbers.",
+        ],
+      },
+      {
+        t: "exercise",
+        id: "at132-e1",
+        obj: 1,
+        q: "Find the common difference of `7, 3, −1, −5, …`.",
+        answer: { kind: "number", value: -4 },
+        solution: "`3 − 7 = −4`.",
+      },
+      { t: "h", text: "Writing terms", obj: 2 },
+      {
+        t: "exercise",
+        id: "at132-e2",
+        obj: 2,
+        q: "Write the first five terms with `a₁ = 2` and `d = 5`.",
+        answer: { kind: "vector", values: [2, 7, 12, 17, 22] },
+        solution: "`2, 7, 12, 17, 22`.",
+      },
+      { t: "h", text: "Recursive formula", obj: 3 },
+      {
+        t: "exercise",
+        id: "at132-e3",
+        obj: 3,
+        q: "`a₁ = −3`, `aₙ = aₙ₋₁ + 6`. Find a₄.",
+        answer: { kind: "number", value: 15 },
+        solution: "`−3, 3, 9, 15`.",
+      },
+      { t: "h", text: "Explicit formula", obj: 4 },
+      {
+        t: "p",
+        text: "Getting to term n takes `n − 1` steps of d from a₁: `aₙ = a₁ + (n − 1)d`. It also answers \"which term is it?\": solve for n.",
+      },
+      {
+        t: "predict",
+        id: "at132-steps",
+        q: "From a₁ to a₁₀, how many times is d added?",
+        options: ["10", "9", "11", "d"],
+        answer: 1,
+        explain: "Nine steps: `a₁₀ = a₁ + 9d`. That's where the `n − 1` comes from.",
+      },
+      {
+        t: "exercise",
+        id: "at132-e4",
+        obj: 4,
+        q: "Write an explicit formula for `4, 11, 18, …`.",
+        answer: { kind: "expression", expr: "7n - 3", variables: ["n"] },
+        format: "in terms of n, e.g. 7n - 3",
+        solution: "`aₙ = 4 + 7(n − 1) = 7n − 3`.",
+      },
+      {
+        t: "exercise",
+        id: "at132-e5",
+        obj: 4,
+        q: "Which term of `4, 11, 18, …` equals 165?",
+        answer: { kind: "number", value: 24 },
+        solution: "`7n − 3 = 165`, so `n = 24`.",
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Savings", text: "Putting the same amount aside every week builds an arithmetic sequence of balances." },
+          { title: "Depreciation", text: "Straight-line depreciation lowers a value by the same amount each year." },
+          { title: "Scheduling", text: "Buses every 12 minutes from 6:05 give departure times in an arithmetic sequence." },
+        ],
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- 13.3 */
+  "at-13-3": {
+    minutes: 30,
+    palette: { term: "sky", step: "amber" },
+    terms: [
+      { term: "Geometric sequence", def: "Each term is the previous times a fixed common ratio r." },
+      { term: "Explicit form", def: "aₙ = a₁ · rⁿ⁻¹." },
+      { term: "Recursive form", def: "aₙ = r · aₙ₋₁, with a₁ given." },
+    ],
+    blocks: [
+      {
+        t: "wonder",
+        text: "Legend says a king offered a reward of rice: 1 grain on the first chessboard square, 2 on the next, 4, 8, doubling each time. By the 64th square the pile would outweigh all the rice ever grown. Multiplying by a constant is far more powerful than adding one.",
+      },
+      { t: "h", text: "The common ratio", obj: 1 },
+      {
+        t: "p",
+        text: "In a **geometric** sequence, each term divided by the one before gives the same ratio r. A negative r makes terms alternate in sign; `|r| < 1` makes them shrink toward 0.",
+      },
+      { t: "visual", v: "arith-geo", caption: "Switch to geometric mode and change the ratio." },
+      {
+        t: "notice",
+        items: [
+          "{{=formula}}: {{=list}}, …, a₁₀ = {{=a10}}.",
+          "Push r above 1: the dots curve upward like an exponential function, because that's what they are.",
+          "Make r negative: the terms bounce between positive and negative.",
+        ],
+      },
+      {
+        t: "exercise",
+        id: "at133-e1",
+        obj: 1,
+        q: "Find the common ratio of `3, −6, 12, −24, …`.",
+        answer: { kind: "number", value: -2 },
+        solution: "`−6/3 = −2`.",
+      },
+      { t: "h", text: "Listing terms", obj: 2 },
+      {
+        t: "exercise",
+        id: "at133-e2",
+        obj: 2,
+        q: "List the first four terms with `a₁ = 5` and `r = 3`.",
+        answer: { kind: "vector", values: [5, 15, 45, 135] },
+        solution: "`5, 15, 45, 135`.",
+      },
+      { t: "h", text: "Recursive formula", obj: 3 },
+      {
+        t: "exercise",
+        id: "at133-e3",
+        obj: 3,
+        q: "`a₁ = 2`, `aₙ = 4aₙ₋₁`. Find a₄.",
+        answer: { kind: "number", value: 128 },
+        solution: "`2, 8, 32, 128`.",
+      },
+      { t: "h", text: "Explicit formula", obj: 4 },
+      {
+        t: "p",
+        text: "n − 1 multiplications by r from a₁: `aₙ = a₁ · rⁿ⁻¹`. It's an exponential function of n.",
+      },
+      {
+        t: "predict",
+        id: "at133-chess",
+        q: "1 grain on square 1, doubling each square. Roughly how many on square 64 alone?",
+        options: ["About 128", "About 4000", "About 9 × 10¹⁸", "About 64²"],
+        answer: 2,
+        explain: "`2⁶³ ≈ 9.2 × 10¹⁸` grains on that one square.",
+      },
+      {
+        t: "exercise",
+        id: "at133-e4",
+        obj: 4,
+        q: "Write an explicit formula for `6, 3, 1.5, …`.",
+        answer: { kind: "expression", expr: "6*(1/2)^(n-1)", variables: ["n"], domain: [1, 6] },
+        format: "e.g. 6(1/2)^(n-1)",
+        solution: "`r = 1/2`: `aₙ = 6(1/2)ⁿ⁻¹`.",
+      },
+      {
+        t: "exercise",
+        id: "at133-e5",
+        obj: 4,
+        q: "Find the 10th term of `2, 6, 18, …`.",
+        answer: { kind: "number", value: 39366 },
+        solution: "`2 · 3⁹ = 39 366`.",
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Interest", text: "Yearly balances under compound interest form a geometric sequence with r = 1 + rate." },
+          { title: "Medicine", text: "Drug left in the body after each half-life forms a geometric sequence with r = 1/2." },
+          { title: "Music", text: "Each semitone up multiplies a note's frequency by 2^(1/12): the piano is a geometric sequence." },
+        ],
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- 13.4 */
+  "at-13-4": {
+    minutes: 40,
+    palette: { term: "sky", sum: "amber", limit: "lime" },
+    terms: [
+      { term: "Series", def: "The sum of the terms of a sequence." },
+      { term: "Summation notation", def: "Σₖ₌₁ⁿ aₖ = a₁ + a₂ + … + aₙ." },
+      { term: "Arithmetic series", def: "Sₙ = n(a₁ + aₙ)/2." },
+      { term: "Geometric series", def: "Sₙ = a₁(1 − rⁿ)/(1 − r); infinite sum a₁/(1 − r) when |r| < 1." },
+      { term: "Annuity", def: "Equal regular deposits earning compound interest; its value is a geometric series." },
+    ],
+    blocks: [
+      {
+        t: "wonder",
+        text: "Walk halfway to a wall, then half the remaining distance, then half again, forever. Infinitely many steps, yet you never pass the wall: `1/2 + 1/4 + 1/8 + … = 1`. An infinite sum can have a finite answer.",
+      },
+      { t: "h", text: "Summation notation", obj: 1 },
+      {
+        t: "p",
+        text: "`Σₖ₌₁⁵ k²` means: substitute k = 1, 2, …, 5 into `k²` and add: `1 + 4 + 9 + 16 + 25`. The letter k is just a counter: the answer doesn't depend on it.",
+      },
+      {
+        t: "exercise",
+        id: "at134-e1",
+        obj: 1,
+        q: "Evaluate `Σₖ₌₁⁵ k²`.",
+        answer: { kind: "number", value: 55 },
+        solution: "`1 + 4 + 9 + 16 + 25 = 55`.",
+      },
+      { t: "h", text: "Arithmetic series", obj: 2 },
+      {
+        t: "p",
+        text: "Pair the first and last terms, the second and second-last, and so on: every pair has the same total. So `Sₙ = n(a₁ + aₙ)/2`: the number of terms times the average of the first and last.",
+      },
+      {
+        t: "exercise",
+        id: "at134-e2",
+        obj: 2,
+        q: "Sum the first 20 terms of `3, 7, 11, …`.",
+        answer: { kind: "number", value: 820 },
+        solution: "`a₂₀ = 3 + 19 × 4 = 79`; `S = 20(3 + 79)/2 = 820`.",
+      },
+      { t: "h", text: "Geometric series", obj: 3 },
+      {
+        t: "p",
+        text: "Write S, multiply by r, and subtract: almost everything cancels, leaving `S − rS = a₁ − a₁rⁿ`. So `Sₙ = a₁(1 − rⁿ)/(1 − r)`.",
+      },
+      {
+        t: "exercise",
+        id: "at134-e3",
+        obj: 3,
+        q: "Sum the first 8 terms of `2, 6, 18, …`.",
+        answer: { kind: "number", value: 6560 },
+        solution: "`2(1 − 3⁸)/(1 − 3) = 3⁸ − 1 = 6560`.",
+      },
+      { t: "h", text: "Infinite geometric series", obj: 4 },
+      {
+        t: "p",
+        text: "If `|r| < 1`, then `rⁿ → 0` as n grows, so the partial sums approach `a₁/(1 − r)`. If `|r| ≥ 1`, the terms don't shrink and the series has no sum.",
+      },
+      { t: "visual", v: "series-sum", caption: "Stack the terms end to end and watch the total approach its limit." },
+      {
+        t: "notice",
+        items: [
+          "With a = {{=a}} and r = {{=r}}, {{=N}} terms total {{=S}}; the infinite sum is {{=lim}}.",
+          "Raise N: each new block is smaller, and the gap to the limit shrinks by a factor r each time.",
+          "Push r to 1 or beyond: the blocks stop shrinking and there's no limit at all.",
+        ],
+      },
+      {
+        t: "predict",
+        id: "at134-nines",
+        q: "`0.999… = 0.9 + 0.09 + 0.009 + …`. What is its value?",
+        options: ["Just below 1", "Exactly 1", "0.9", "It has no value"],
+        answer: 1,
+        explain: "A geometric series with `a = 0.9`, `r = 0.1`: `0.9/(1 − 0.1) = 1`, exactly.",
+      },
+      {
+        t: "exercise",
+        id: "at134-e4",
+        obj: 4,
+        q: "Find `12 + 6 + 3 + 1.5 + …`.",
+        answer: { kind: "number", value: 24 },
+        solution: "`12/(1 − 1/2) = 24`.",
+      },
+      {
+        t: "exercise",
+        id: "at134-e5",
+        obj: 4,
+        q: "Write `0.999…` as a series and sum it.",
+        answer: { kind: "number", value: 1 },
+        solution: "`0.9/(1 − 0.1) = 1`.",
+      },
+      { t: "h", text: "Annuities", obj: 5 },
+      {
+        t: "p",
+        text: "Deposit d at the end of each period at rate i per period. The last deposit earns nothing, the one before earns one period, … so the value after n deposits is a geometric series: `d((1 + i)ⁿ − 1)/i`.",
+      },
+      {
+        t: "exercise",
+        id: "at134-e6",
+        obj: 5,
+        q: "`$100` is deposited at the end of every month for 10 years at 6% a year compounded monthly. What is it worth? (Nearest cent.)",
+        answer: { kind: "number", value: 100 * ((1.005 ** 120 - 1) / 0.005), tol: 0.006 },
+        solution: "`i = 0.005`, `n = 120`: `100(1.005¹²⁰ − 1)/0.005 ≈ $16 387.93`.",
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Pensions", text: "Retirement savings and mortgage payments are annuities: geometric series in disguise." },
+          { title: "Economics", text: "The money multiplier sums an infinite geometric series of re-spending." },
+          { title: "Computing", text: "Doubling an array's capacity when full costs, on average, a geometric series' worth of copies: about two per item." },
+        ],
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- 13.5 */
+  "at-13-5": {
+    minutes: 40,
+    palette: { perm: "amber", comb: "sky", subsets: "lime" },
+    terms: [
+      { term: "Addition Principle", def: "If a choice can be made in m ways or (separately) in n ways, there are m + n ways." },
+      { term: "Multiplication Principle", def: "If one choice has m options and the next n, together there are m·n." },
+      { term: "Permutations P(n, r)", def: "Ordered arrangements of r of n objects: n!/(n − r)!." },
+      { term: "Combinations C(n, r)", def: "Unordered selections of r of n: n!/(r!(n − r)!)." },
+      { term: "Subsets", def: "A set of n elements has 2ⁿ subsets." },
+    ],
+    blocks: [
+      {
+        t: "wonder",
+        text: "A 4-digit PIN has 10 000 possibilities. A lottery choosing 6 numbers from 49 has nearly 14 million. Counting those without listing them all depends on one question: does order matter?",
+      },
+      { t: "h", text: "The Addition Principle", obj: 1 },
+      {
+        t: "p",
+        text: "When you choose **one** thing from separate, non-overlapping groups, add the group sizes: 4 sandwiches **or** 3 salads is 7 choices.",
+      },
+      {
+        t: "exercise",
+        id: "at135-e1",
+        obj: 1,
+        q: "A menu has 4 sandwiches and 3 salads. You order one item. How many choices?",
+        answer: { kind: "number", value: 7 },
+        solution: "`4 + 3 = 7`.",
+      },
+      { t: "h", text: "The Multiplication Principle", obj: 2 },
+      {
+        t: "p",
+        text: "When you make a sequence of choices, one **and** then another, multiply: every first choice pairs with every second.",
+      },
+      {
+        t: "exercise",
+        id: "at135-e2",
+        obj: 2,
+        q: "3 shirts, 4 pairs of trousers and 2 pairs of shoes: how many outfits?",
+        answer: { kind: "number", value: 24 },
+        solution: "`3 × 4 × 2 = 24`.",
+      },
+      { t: "h", text: "Permutations", obj: 3 },
+      {
+        t: "p",
+        text: "Arranging r of n distinct objects **in order**: n choices for the first slot, n − 1 for the next, …, r slots in all. That's `P(n, r) = n!/(n − r)!`.",
+      },
+      { t: "visual", v: "counting", caption: "Choose n and r. Compare ordered and unordered counts." },
+      {
+        t: "notice",
+        items: [
+          "From {{=n}} objects choosing {{=r}}: {{=P}} ordered arrangements but only {{=C}} groups. The ratio is {{=ratio}}.",
+          "Set r = n: one group, but n! arrangements of it.",
+          "A set of {{=n}} has {{=subsets}} subsets: each element is in or out.",
+        ],
+      },
+      {
+        t: "exercise",
+        id: "at135-e3",
+        obj: 3,
+        q: "How many ways can gold, silver and bronze be awarded among 8 runners?",
+        answer: { kind: "number", value: 336 },
+        solution: "Order matters: `P(8, 3) = 8 × 7 × 6 = 336`.",
+      },
+      { t: "h", text: "Combinations", obj: 4 },
+      {
+        t: "p",
+        text: "If order doesn't matter, each group of r was counted r! times among the permutations. Divide it out: `C(n, r) = n!/(r!(n − r)!)`.",
+      },
+      {
+        t: "predict",
+        id: "at135-order",
+        q: "Choosing a committee of 3 from 8 people: more or fewer ways than awarding 3 medals among 8?",
+        options: ["More", "Fewer: 6 times fewer", "The same", "Twice as many"],
+        answer: 1,
+        explain: "A committee ignores order: `336/3! = 56`. Each committee matches 6 podium orders.",
+      },
+      {
+        t: "exercise",
+        id: "at135-e4",
+        obj: 4,
+        q: "How many ways can 4 people be chosen from 10?",
+        answer: { kind: "number", value: 210 },
+        solution: "`C(10, 4) = 210`.",
+      },
+      { t: "h", text: "Number of subsets", obj: 5 },
+      {
+        t: "exercise",
+        id: "at135-e5",
+        obj: 5,
+        q: "How many subsets does a 6-element set have (including the empty set and the set itself)?",
+        answer: { kind: "number", value: 64 },
+        solution: "`2⁶ = 64`.",
+      },
+      { t: "h", text: "Permutations with repeated objects", obj: 6 },
+      {
+        t: "p",
+        text: "If some objects are identical, swapping them makes no new arrangement. Divide by the factorial of each group of repeats: `n!/(n₁! n₂! …)`.",
+      },
+      {
+        t: "exercise",
+        id: "at135-e6",
+        obj: 6,
+        q: "How many distinct arrangements of the letters in BANANA are there?",
+        answer: { kind: "number", value: 60 },
+        solution: "6 letters with A×3 and N×2: `6!/(3!·2!) = 60`.",
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Security", text: "Password strength is a multiplication-principle count: each extra character multiplies the possibilities." },
+          { title: "Lotteries", text: "Choosing 6 from 49 is C(49, 6) ≈ 14 million: the odds of winning are 1 in that." },
+          { title: "Biology", text: "DNA's 4-letter alphabet gives 4ⁿ possible sequences of length n." },
+        ],
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- 13.6 */
+  "at-13-6": {
+    minutes: 30,
+    palette: { row: "sky", term: "amber" },
+    terms: [
+      { term: "Binomial coefficient", def: "C(n, k), also written (n choose k): the coefficient of xⁿ⁻ᵏyᵏ in (x + y)ⁿ." },
+      { term: "Binomial Theorem", def: "(x + y)ⁿ = Σₖ₌₀ⁿ C(n, k) xⁿ⁻ᵏ yᵏ." },
+      { term: "Pascal's triangle", def: "Rows of binomial coefficients; each entry is the sum of the two above." },
+    ],
+    blocks: [
+      {
+        t: "wonder",
+        text: "Expanding `(x + y)¹⁰` by hand takes nine rounds of multiplying out. But every coefficient can be read straight off a triangle of numbers that a child can build by adding pairs.",
+      },
+      { t: "h", text: "Applying the Binomial Theorem", obj: 1 },
+      {
+        t: "p",
+        text: "Multiplying out `(x + y)ⁿ` means choosing x or y from each of the n brackets. The term `xⁿ⁻ᵏyᵏ` arises once for every way of choosing which k brackets give y: `C(n, k)` ways. So `(x + y)ⁿ = Σ C(n, k) xⁿ⁻ᵏ yᵏ`. The (k + 1)th term uses `C(n, k)`.",
+      },
+      { t: "visual", v: "pascal", caption: "Choose the power and the term. The highlighted entry is its coefficient." },
+      {
+        t: "notice",
+        items: [
+          "(x + y)^{{=n}} = {{=expansion}}. The term picked has coefficient {{=coef}}.",
+          "Every row adds to 2ⁿ ({{=sum}} here): set x = y = 1 in the theorem.",
+          "Each entry is the sum of the two above it: choosing y from the last bracket or not.",
+        ],
+      },
+      {
+        t: "predict",
+        id: "at136-sum",
+        q: "What do the coefficients of `(x + y)⁸` add up to?",
+        options: ["8", "64", "256", "40 320"],
+        answer: 2,
+        explain: "Put `x = y = 1`: `(1 + 1)⁸ = 256`.",
+      },
+      {
+        t: "exercise",
+        id: "at136-e1",
+        obj: 1,
+        q: "Coefficient of `x³y²` in `(x + y)⁵`?",
+        answer: { kind: "number", value: 10 },
+        solution: "`C(5, 2) = 10`.",
+      },
+      {
+        t: "exercise",
+        id: "at136-e2",
+        obj: 1,
+        q: "Expand `(2x − 1)⁴`.",
+        answer: { kind: "expression", expr: "16x^4 - 32x^3 + 24x^2 - 8x + 1", variables: ["x"] },
+        form: "expanded",
+        solution: "Coefficients 1, 4, 6, 4, 1 with `(2x)ᵏ(−1)ʲ`: `16x⁴ − 32x³ + 24x² − 8x + 1`.",
+      },
+      {
+        t: "exercise",
+        id: "at136-e3",
+        obj: 1,
+        q: "In `(x + 2)⁷`, find the coefficient of the 4th term (the x⁴ term).",
+        answer: { kind: "number", value: 280 },
+        solution: "`k = 3`: `C(7, 3) · 2³ = 35 × 8 = 280`.",
+      },
+      {
+        t: "exercise",
+        id: "at136-e4",
+        obj: 1,
+        q: "Sum of the coefficients of `(x + y)⁸`?",
+        answer: { kind: "number", value: 256 },
+        solution: "`2⁸ = 256`.",
+      },
+      {
+        t: "exercise",
+        id: "at136-e5",
+        obj: 1,
+        q: "Coefficient of x² in `(1 + 3x)⁶`?",
+        answer: { kind: "number", value: 135 },
+        solution: "`C(6, 2) · 3² = 15 × 9 = 135`.",
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Probability", text: "The binomial distribution, the chance of k successes in n trials, is built from C(n, k)." },
+          { title: "Approximations", text: "`(1 + x)ⁿ ≈ 1 + nx` for small x, the first two terms of the theorem, is used throughout physics." },
+          { title: "Genetics", text: "Counting how traits combine across n offspring uses binomial coefficients." },
+        ],
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------- 13.7 */
+  "at-13-7": {
+    minutes: 40,
+    palette: { hit: "lime", sim: "amber" },
+    terms: [
+      { term: "Sample space", def: "The set of all possible outcomes." },
+      { term: "Probability model", def: "A sample space with a probability for each outcome; they're between 0 and 1 and add to 1." },
+      { term: "Union rule", def: "P(E ∪ F) = P(E) + P(F) − P(E ∩ F)." },
+      { term: "Complement rule", def: "P(not E) = 1 − P(E)." },
+    ],
+    blocks: [
+      {
+        t: "wonder",
+        text: "In the 17th century a gambler asked why betting on at least one six in 4 rolls of a die paid off, but at least one double six in 24 rolls of two dice didn't. Answering him helped create probability theory, and the answer is a counting problem.",
+      },
+      { t: "h", text: "Probability models", obj: 1 },
+      {
+        t: "p",
+        text: "List the **sample space** (all outcomes) and give each a probability between 0 and 1, adding up to 1. For a fair die, each face gets 1/6.",
+      },
+      {
+        t: "exercise",
+        id: "at137-e1",
+        obj: 1,
+        q: "In the model for a fair six-sided die, what probability is assigned to each face?",
+        answer: { kind: "number", value: 1 / 6 },
+        canonical: "1/6",
+        solution: "Six equally likely outcomes adding to 1: `1/6` each.",
+      },
+      { t: "h", text: "Equally likely outcomes", obj: 2 },
+      {
+        t: "p",
+        text: "When all outcomes are equally likely, `P(E) = (number of outcomes in E) / (total outcomes)`. Two dice have 36 equally likely ordered outcomes: (1, 2) and (2, 1) count separately.",
+      },
+      { t: "visual", v: "dice-grid", caption: "Pick an event; its outcomes light up. Then roll to compare." },
+      {
+        t: "notice",
+        items: [
+          "P({{=event}}) = {{=p}} ≈ {{=pdec}}. After {{=n}} simulated rolls the frequency is {{=sim}}.",
+          "Roll 1000 several times: the frequency settles near the exact probability, but never exactly. That's the law of large numbers.",
+          "Compare 'at least one 6' with 'no 6 at all': together they cover every cell exactly once.",
+        ],
+      },
+      {
+        t: "exercise",
+        id: "at137-e2",
+        obj: 2,
+        q: "Two fair dice: P(sum = 7)?",
+        answer: { kind: "number", value: 1 / 6 },
+        canonical: "6/36",
+        solution: "`(1,6), (2,5), …, (6,1)`: 6 of 36, so `1/6`.",
+      },
+      { t: "h", text: "Unions of events", obj: 3 },
+      {
+        t: "p",
+        text: "`P(E or F) = P(E) + P(F) − P(E and F)`: outcomes in both would otherwise be counted twice. If E and F can't happen together (mutually exclusive), the last term is 0.",
+      },
+      {
+        t: "exercise",
+        id: "at137-e3",
+        obj: 3,
+        q: "Two dice: P(even sum or sum > 9)?",
+        answer: { kind: "number", value: 5 / 9 },
+        canonical: "20/36",
+        hint: "Sums 10 and 12 are in both events.",
+        solution: "Even: 18. Sum > 9: 6 (sums 10, 11, 12). Both: 4 (sums 10 and 12). `(18 + 6 − 4)/36 = 20/36 = 5/9`.",
+      },
+      { t: "h", text: "The complement rule", obj: 4 },
+      {
+        t: "p",
+        text: "\"At least one\" questions are easiest backwards: `P(at least one) = 1 − P(none)`.",
+      },
+      {
+        t: "predict",
+        id: "at137-atleast",
+        q: "P(at least one 6 in two rolls): which is the quickest route?",
+        options: ["Add P(first is 6) and P(second is 6)", "1 − P(no 6 in either roll)", "Multiply 1/6 by 1/6", "It's 2/6"],
+        answer: 1,
+        explain: "Adding double-counts (6, 6). The complement is clean: `1 − (5/6)² = 11/36`.",
+      },
+      {
+        t: "exercise",
+        id: "at137-e4",
+        obj: 4,
+        q: "Two dice: P(at least one 6)?",
+        answer: { kind: "number", value: 11 / 36 },
+        canonical: "11/36",
+        solution: "`1 − 25/36 = 11/36`.",
+      },
+      { t: "h", text: "Probability with counting", obj: 5 },
+      {
+        t: "p",
+        text: "When outcomes are selections, count them with combinations: favourable selections over total selections.",
+      },
+      {
+        t: "exercise",
+        id: "at137-e5",
+        obj: 5,
+        q: "A lottery draws 5 numbers from 30. With one ticket, what is the probability of matching all 5? (As a fraction.)",
+        answer: { kind: "number", value: 1 / 142506, tol: 1e-10 },
+        canonical: "1/142506",
+        solution: "`C(30, 5) = 142 506` equally likely draws, one of them yours: `1/142 506`.",
+      },
+      {
+        t: "life",
+        items: [
+          { title: "Insurance", text: "Premiums are set from probabilities of claims, estimated from huge samples." },
+          { title: "Medicine", text: "Test accuracy, false positives and the complement rule decide how to read a screening result." },
+          { title: "Machine learning", text: "Every classifier outputs probabilities; MML chapter 6 builds the theory from these rules." },
+        ],
+      },
+    ],
+  },
+};

@@ -15,6 +15,7 @@ import { looksIdentical, solveTrig } from "./visuals/ch9";
 import { complexRoots, triangle } from "./visuals/ch10";
 import { SYSTEMS, det, inverse2, matMul, rowReduce } from "./visuals/ch11";
 import { classifyConic, rotationAngle } from "./visuals/ch12";
+import { EVENTS, SEQS, nCr, nPr, pascalRow, terms } from "./visuals/ch13";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -324,6 +325,22 @@ describe("instrument maths", () => {
     expect(classifyConic(1, 2, 1)).toBe("parabola");
     expect((rotationAngle(1, 2 * Math.sqrt(3), 3) * 180) / Math.PI).toBeCloseTo(60);
     expect((rotationAngle(1, 1, 1) * 180) / Math.PI).toBeCloseTo(45);
+  });
+  it("counts, sequences and dice", () => {
+    expect(nPr(8, 3)).toBe(336);
+    expect(nCr(10, 4)).toBe(210);
+    expect(pascalRow(5)).toEqual([1, 5, 10, 10, 5, 1]);
+    expect(terms(SEQS[4].rule, 8)).toEqual([1, 1, 2, 3, 5, 8, 13, 21]);
+    expect(terms(SEQS[3].rule, 4)).toEqual([2, 5, 14, 41]);
+    const count = (name: string) => {
+      const e = EVENTS.find((x) => x.name === name)!;
+      let c = 0;
+      for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (e.test(a, b)) c++;
+      return c;
+    };
+    expect(count("sum = 7")).toBe(6);
+    expect(count("even sum or sum > 9")).toBe(20);
+    expect(count("at least one 6") + count("no 6 at all")).toBe(36);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

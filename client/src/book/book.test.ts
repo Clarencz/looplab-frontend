@@ -13,6 +13,7 @@ import { coterminal, piText, quadrant, referenceAngle } from "./visuals/ch7";
 import { trigAsymptotes } from "./visuals/ch8";
 import { looksIdentical, solveTrig } from "./visuals/ch9";
 import { complexRoots, triangle } from "./visuals/ch10";
+import { SYSTEMS, det, inverse2, matMul, rowReduce } from "./visuals/ch11";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -302,6 +303,17 @@ describe("instrument maths", () => {
       expect(re).toBeCloseTo(8);
       expect(im).toBeCloseTo(0);
     }
+  });
+  it("multiplies, inverts and row-reduces matrices", () => {
+    expect(matMul([[1, 2], [3, 4]], [[2, 0], [1, 1]])).toEqual([[4, 2], [10, 4]]);
+    expect(det([[1, 2, 3], [0, 1, 4], [5, 6, 0]])).toBe(1);
+    expect(det([[1, 1, 1], [2, -1, 1], [1, 2, -1]])).toBe(7);
+    expect(inverse2([[2, 1], [5, 3]])).toEqual([[3, -1], [-5, 2]]);
+    expect(inverse2([[2, 4], [1, 2]])).toBeNull();
+    const kinds = SYSTEMS.map((s) => rowReduce(s.aug).kind);
+    expect(kinds).toEqual(["unique", "none", "infinite", "unique"]);
+    const last = rowReduce(SYSTEMS[0].aug).steps.at(-1)!.M;
+    expect(last.map((r) => +r[3].toFixed(9))).toEqual([1, 2, 3]);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

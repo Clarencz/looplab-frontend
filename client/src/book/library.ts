@@ -16,6 +16,7 @@ import { AT7 } from "./lessons/at7";
 import { AT8 } from "./lessons/at8";
 import { AT9 } from "./lessons/at9";
 import { AT10 } from "./lessons/at10";
+import { AT11 } from "./lessons/at11";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -624,11 +625,83 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
+      {
+        n: 11,
+        title: "Systems of Equations and Inequalities",
+        sections: sections("at", 11, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "11-1-systems-of-linear-equations-two-variables",
+            "Systems of Linear Equations: Two Variables",
+            [
+              "Solve systems of equations by graphing",
+              "Solve systems of equations by substitution",
+              "Solve systems of equations by addition",
+              "Identify inconsistent systems of equations containing two variables",
+              "Express the solution of a system of dependent equations containing two variables",
+            ],
+          ],
+          [
+            "11-2-systems-of-linear-equations-three-variables",
+            "Systems of Linear Equations: Three Variables",
+            [
+              "Solve systems of three equations in three variables",
+              "Identify inconsistent systems of equations containing three variables",
+              "Express the solution of a system of dependent equations containing three variables",
+            ],
+          ],
+          [
+            "11-3-systems-of-nonlinear-equations-and-inequalities-two-variables",
+            "Systems of Nonlinear Equations and Inequalities: Two Variables",
+            [
+              "Solve a system of nonlinear equations using substitution",
+              "Solve a system of nonlinear equations using elimination",
+              "Graph a nonlinear inequality",
+              "Graph a system of nonlinear inequalities",
+            ],
+          ],
+          [
+            "11-4-partial-fractions",
+            "Partial Fractions",
+            [
+              "Decompose P(x)/Q(x), where Q(x) has only nonrepeated linear factors",
+              "Decompose P(x)/Q(x), where Q(x) has repeated linear factors",
+              "Decompose P(x)/Q(x), where Q(x) has a nonrepeated irreducible quadratic factor",
+              "Decompose P(x)/Q(x), where Q(x) has a repeated irreducible quadratic factor",
+            ],
+          ],
+          [
+            "11-5-matrices-and-matrix-operations",
+            "Matrices and Matrix Operations",
+            ["Find the sum and difference of two matrices", "Find scalar multiples of a matrix", "Find the product of two matrices"],
+          ],
+          [
+            "11-6-solving-systems-with-gaussian-elimination",
+            "Solving Systems with Gaussian Elimination",
+            [
+              "Write the augmented matrix of a system of equations",
+              "Write the system of equations from an augmented matrix",
+              "Perform row operations on a matrix",
+              "Solve a system of linear equations using matrices",
+            ],
+          ],
+          ["11-7-solving-systems-with-inverses", "Solving Systems with Inverses", ["Find the inverse of a matrix", "Solve a system of linear equations using an inverse matrix"]],
+          [
+            "11-8-solving-systems-with-cramers-rule",
+            "Solving Systems with Cramer's Rule",
+            [
+              "Evaluate 2 × 2 determinants",
+              "Use Cramer's Rule to solve a system of equations in two variables",
+              "Evaluate 3 × 3 determinants",
+              "Use Cramer's Rule to solve a system of three equations in three variables",
+              "Know the properties of determinants",
+            ],
+          ],
+        ]),
+      },
       ...chapters([
-        "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 10 })),
+      ]).map((c) => ({ ...c, n: c.n + 11 })),
     ],
   },
   {
@@ -733,7 +806,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11 };
 
 export interface SectionRef {
   book: Book;

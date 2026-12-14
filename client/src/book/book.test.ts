@@ -14,6 +14,7 @@ import { trigAsymptotes } from "./visuals/ch8";
 import { looksIdentical, solveTrig } from "./visuals/ch9";
 import { complexRoots, triangle } from "./visuals/ch10";
 import { SYSTEMS, det, inverse2, matMul, rowReduce } from "./visuals/ch11";
+import { classifyConic, rotationAngle } from "./visuals/ch12";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -314,6 +315,15 @@ describe("instrument maths", () => {
     expect(kinds).toEqual(["unique", "none", "infinite", "unique"]);
     const last = rowReduce(SYSTEMS[0].aug).steps.at(-1)!.M;
     expect(last.map((r) => +r[3].toFixed(9))).toEqual([1, 2, 3]);
+  });
+  it("classifies and rotates conics", () => {
+    expect(classifyConic(4, 0, 9)).toBe("ellipse");
+    expect(classifyConic(1, 0, 1)).toBe("circle");
+    expect(classifyConic(1, 0, -4)).toBe("hyperbola");
+    expect(classifyConic(0, 1, 0)).toBe("hyperbola");
+    expect(classifyConic(1, 2, 1)).toBe("parabola");
+    expect((rotationAngle(1, 2 * Math.sqrt(3), 3) * 180) / Math.PI).toBeCloseTo(60);
+    expect((rotationAngle(1, 1, 1) * 180) / Math.PI).toBeCloseTo(45);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

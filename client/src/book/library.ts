@@ -17,6 +17,7 @@ import { AT8 } from "./lessons/at8";
 import { AT9 } from "./lessons/at9";
 import { AT10 } from "./lessons/at10";
 import { AT11 } from "./lessons/at11";
+import { AT12 } from "./lessons/at12";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -698,10 +699,49 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
-      ...chapters([
-        "Analytic Geometry",
-        "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 11 })),
+      {
+        n: 12,
+        title: "Analytic Geometry",
+        sections: sections("at", 12, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "12-1-the-ellipse",
+            "The Ellipse",
+            ["Write equations of ellipses in standard form", "Graph ellipses centered at the origin", "Graph ellipses not centered at the origin", "Solve applied problems involving ellipses"],
+          ],
+          [
+            "12-2-the-hyperbola",
+            "The Hyperbola",
+            [
+              "Locate a hyperbola's vertices and foci",
+              "Write equations of hyperbolas in standard form",
+              "Graph hyperbolas centered at the origin",
+              "Graph hyperbolas not centered at the origin",
+              "Solve applied problems involving hyperbolas",
+            ],
+          ],
+          [
+            "12-3-the-parabola",
+            "The Parabola",
+            ["Graph parabolas with vertices at the origin", "Write equations of parabolas in standard form", "Graph parabolas with vertices not at the origin", "Solve applied problems involving parabolas"],
+          ],
+          [
+            "12-4-rotation-of-axes",
+            "Rotation of Axes",
+            [
+              "Identify nondegenerate conic sections given their general form equations",
+              "Use rotation of axes formulas",
+              "Write equations of rotated conics in standard form",
+              "Identify conics without rotating axes",
+            ],
+          ],
+          [
+            "12-5-conic-sections-in-polar-coordinates",
+            "Conic Sections in Polar Coordinates",
+            ["Identify a conic in polar form", "Graph the polar equations of conics", "Define conics in terms of a focus and a directrix"],
+          ],
+        ]),
+      },
+      ...chapters(["Sequences, Probability, and Counting Theory"]).map((c) => ({ ...c, n: c.n + 12 })),
     ],
   },
   {
@@ -806,7 +846,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12 };
 
 export interface SectionRef {
   book: Book;

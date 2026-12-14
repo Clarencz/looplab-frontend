@@ -22,6 +22,7 @@ import { InverseTrig, Sinusoid, TrigGraphs } from "@/book/visuals/ch8";
 import { AngleSum, Beats, DoubleAngle, IdentityCheck, TrigSolve } from "@/book/visuals/ch9";
 import { ComplexPolar, LawOfCosines, LawOfSines, Parametric, PolarGraph, PolarPoint, Vectors } from "@/book/visuals/ch10";
 import { MatrixGrid, NonlinearSystem, PartialFractions, RowReduce, System2 } from "@/book/visuals/ch11";
+import { Ellipse, Hyperbola, ParabolaFocus, PolarConic, RotatedConic } from "@/book/visuals/ch12";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -125,4 +126,9 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "nonlinear-system": { component: NonlinearSystem },
   "partial-fractions": { component: PartialFractions },
   "matrix-grid": { component: MatrixGrid },
+  "ellipse": { component: Ellipse },
+  "hyperbola": { component: Hyperbola },
+  "parabola-focus": { component: ParabolaFocus },
+  "rotated-conic": { component: RotatedConic },
+  "polar-conic": { component: PolarConic },
 };

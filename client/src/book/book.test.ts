@@ -20,6 +20,7 @@ import { crossover } from "./visuals/ca1-1";
 import { PROBES, largestDelta, riemann } from "./visuals/ca1-2";
 import { DFUNCS, IMPLICIT, MOTIONS, deriv } from "./visuals/ca1-3";
 import { NEWTONS, newton, rootsOn } from "./visuals/ca1-4";
+import { simpson } from "./visuals/ca1-5";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -381,6 +382,13 @@ describe("instrument maths", () => {
     expect(xs[4]).toBeCloseTo(Math.SQRT2, 10);
     const cyc = newton(NEWTONS[2].f, NEWTONS[2].df, 0, 4);
     expect(cyc).toEqual([0, 1, 0, 1, 0]);
+  });
+  it("integrates numerically", () => {
+    expect(simpson((x) => x * x, 0, 3)).toBeCloseTo(9, 10);
+    expect(simpson(Math.sin, 0, Math.PI)).toBeCloseTo(2, 8);
+    expect(simpson((t) => 1 / t, 1, Math.E)).toBeCloseTo(1, 8);
+    expect(simpson((t) => 1 / (1 + t * t), 0, 1)).toBeCloseTo(Math.PI / 4, 8);
+    expect(simpson((t) => Math.abs(t * t - 4 * t + 3), 0, 4, 4000)).toBeCloseTo(4, 3);
   });
   it("finds where exponentials overtake powers", () => {
     expect(crossover(2, 10)).toBe(59);

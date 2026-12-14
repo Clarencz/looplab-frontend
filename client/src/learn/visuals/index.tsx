@@ -28,6 +28,7 @@ import { Hyperbolic, PowerRace } from "@/book/visuals/ca1-1";
 import { AreaRects, EpsilonDelta, LimitProbe, SecantTangent, Squeeze } from "@/book/visuals/ca1-2";
 import { ChainRule, DerivativeGraph, ESlope, ImplicitTangent, InverseSlope, Motion, ProductRule } from "@/book/visuals/ca1-3";
 import { AntiderivFamily, ExtremaInterval, LHopital, Linearization, MeanValue, Newton, OptimizeBox, SlidingLadder } from "@/book/visuals/ca1-4";
+import { Accumulation, ArctanArea, LnArea, NetArea, NetChange, Substitution } from "@/book/visuals/ca1-5";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -164,4 +165,10 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "lhopital": { component: LHopital },
   "newton": { component: Newton },
   "antideriv-family": { component: AntiderivFamily },
+  "net-area": { component: NetArea },
+  "accumulation": { component: Accumulation },
+  "net-change": { component: NetChange },
+  "substitution": { component: Substitution },
+  "ln-area": { component: LnArea },
+  "arctan-area": { component: ArctanArea },
 };

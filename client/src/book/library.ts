@@ -23,6 +23,7 @@ import { CA1_1 } from "./lessons/ca1-1";
 import { CA1_2 } from "./lessons/ca1-2";
 import { CA1_3 } from "./lessons/ca1-3";
 import { CA1_4 } from "./lessons/ca1-4";
+import { CA1_5 } from "./lessons/ca1-5";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -1154,7 +1155,73 @@ export const BOOKS: Book[] = [
           "CA1",
         ),
       },
-      ...chapters(["Integration", "Applications of Integration"]).map((c) => ({ ...c, n: c.n + 4 })),
+      {
+        n: 5,
+        title: "Integration",
+        sections: sections(
+          "calc1",
+          5,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "5-1-approximating-areas",
+              "Approximating Areas",
+              [
+                "Use sigma (summation) notation to calculate sums and powers of integers",
+                "Use the sum of rectangular areas to approximate the area under a curve",
+                "Use Riemann sums to approximate area",
+              ],
+            ],
+            [
+              "5-2-the-definite-integral",
+              "The Definite Integral",
+              [
+                "State the definition of the definite integral",
+                "Explain the terms integrand, limits of integration, and variable of integration",
+                "Explain when a function is integrable",
+                "Describe the relationship between the definite integral and net area",
+                "Use geometry and the properties of definite integrals to evaluate them",
+                "Calculate the average value of a function",
+              ],
+            ],
+            [
+              "5-3-the-fundamental-theorem-of-calculus",
+              "The Fundamental Theorem of Calculus",
+              [
+                "Describe the meaning of the Mean Value Theorem for Integrals",
+                "State the meaning of the Fundamental Theorem of Calculus, Part 1",
+                "Use the Fundamental Theorem of Calculus, Part 1, to evaluate derivatives of integrals",
+                "State the meaning of the Fundamental Theorem of Calculus, Part 2",
+                "Use the Fundamental Theorem of Calculus, Part 2, to evaluate definite integrals",
+                "Explain the relationship between differentiation and integration",
+              ],
+            ],
+            [
+              "5-4-integration-formulas-and-the-net-change-theorem",
+              "Integration Formulas and the Net Change Theorem",
+              [
+                "Apply the basic integration formulas",
+                "Explain the significance of the net change theorem",
+                "Use the net change theorem to solve applied problems",
+                "Apply the integrals of odd and even functions",
+              ],
+            ],
+            ["5-5-substitution", "Substitution", ["Use substitution to evaluate indefinite integrals", "Use substitution to evaluate definite integrals"]],
+            [
+              "5-6-integrals-involving-exponential-and-logarithmic-functions",
+              "Integrals Involving Exponential and Logarithmic Functions",
+              ["Integrate functions involving exponential functions", "Integrate functions involving logarithmic functions"],
+            ],
+            [
+              "5-7-integrals-resulting-in-inverse-trigonometric-functions",
+              "Integrals Resulting in Inverse Trigonometric Functions",
+              ["Integrate functions resulting in inverse trigonometric functions"],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      ...chapters(["Applications of Integration"]).map((c) => ({ ...c, n: c.n + 5 })),
     ],
   },
   {
@@ -1248,7 +1315,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5 };
 
 export interface SectionRef {
   book: Book;

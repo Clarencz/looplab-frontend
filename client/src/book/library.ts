@@ -19,6 +19,7 @@ import { AT10 } from "./lessons/at10";
 import { AT11 } from "./lessons/at11";
 import { AT12 } from "./lessons/at12";
 import { AT13 } from "./lessons/at13";
+import { CA1_1 } from "./lessons/ca1-1";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -66,10 +67,10 @@ export interface BookLesson {
 const NC_SA = { name: "CC BY-NC-SA 4.0", url: "https://creativecommons.org/licenses/by-nc-sa/4.0/" };
 const OS = "https://openstax.org/books";
 
-function sections(book: string, ch: number, base: string, list: [string, string, string[]][]): BookSection[] {
+function sections(book: string, ch: number, base: string, list: [string, string, string[]][], codePrefix = book.toUpperCase()): BookSection[] {
   return list.map(([slug, title, objectives], i) => ({
     id: `${book}-${ch}-${i + 1}`,
-    code: `${book.toUpperCase()} ${ch}.${i + 1}`,
+    code: `${codePrefix} ${ch}.${i + 1}`,
     n: `${ch}.${i + 1}`,
     title,
     objectives,
@@ -819,7 +820,84 @@ export const BOOKS: Book[] = [
     url: `${OS}/calculus-volume-1`,
     licence: NC_SA,
     part: "foundations",
-    chapters: chapters(["Functions and Graphs", "Limits", "Derivatives", "Applications of Derivatives", "Integration", "Applications of Integration"]),
+    chapters: [
+      {
+        n: 1,
+        title: "Functions and Graphs",
+        sections: sections(
+          "calc1",
+          1,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "1-1-review-of-functions",
+              "Review of Functions",
+              [
+                "Use functional notation to evaluate a function",
+                "Determine the domain and range of a function",
+                "Draw the graph of a function",
+                "Find the zeros of a function",
+                "Recognize a function from a table of values",
+                "Make new functions from two or more given functions",
+                "Describe the symmetry properties of a function",
+              ],
+            ],
+            [
+              "1-2-basic-classes-of-functions",
+              "Basic Classes of Functions",
+              [
+                "Calculate the slope of a linear function and interpret its meaning",
+                "Recognize the degree of a polynomial",
+                "Find the roots of a quadratic polynomial",
+                "Describe the graphs of basic odd and even polynomial functions",
+                "Identify a rational function",
+                "Describe the graphs of power and root functions",
+                "Explain the difference between algebraic and transcendental functions",
+                "Graph a piecewise-defined function",
+                "Sketch the graph of a function that has been shifted, stretched, or reflected from its initial graph position",
+              ],
+            ],
+            [
+              "1-3-trigonometric-functions",
+              "Trigonometric Functions",
+              [
+                "Convert angle measures between degrees and radians",
+                "Recognize the triangular and circular definitions of the basic trigonometric functions",
+                "Write the basic trigonometric identities",
+                "Identify the graphs and periods of the trigonometric functions",
+                "Describe the shift of a sine or cosine graph from the equation of the function",
+              ],
+            ],
+            [
+              "1-4-inverse-functions",
+              "Inverse Functions",
+              [
+                "Determine the conditions for when a function has an inverse",
+                "Use the horizontal line test to recognize when a function is one-to-one",
+                "Find the inverse of a given function",
+                "Draw the graph of an inverse function",
+                "Evaluate inverse trigonometric functions",
+              ],
+            ],
+            [
+              "1-5-exponential-and-logarithmic-functions",
+              "Exponential and Logarithmic Functions",
+              [
+                "Identify the form of an exponential function",
+                "Explain the difference between the graphs of xᵇ and bˣ",
+                "Recognize the significance of the number e",
+                "Identify the form of a logarithmic function",
+                "Explain the relationship between exponential and logarithmic functions",
+                "Describe how to calculate a logarithm to a different base",
+                "Identify the hyperbolic functions, their graphs, and basic identities",
+              ],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      ...chapters(["Limits", "Derivatives", "Applications of Derivatives", "Integration", "Applications of Integration"]).map((c) => ({ ...c, n: c.n + 1 })),
+    ],
   },
   {
     id: "calc2",
@@ -912,7 +990,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1 };
 
 export interface SectionRef {
   book: Book;

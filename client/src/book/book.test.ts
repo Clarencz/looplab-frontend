@@ -16,6 +16,7 @@ import { complexRoots, triangle } from "./visuals/ch10";
 import { SYSTEMS, det, inverse2, matMul, rowReduce } from "./visuals/ch11";
 import { classifyConic, rotationAngle } from "./visuals/ch12";
 import { EVENTS, SEQS, nCr, nPr, pascalRow, terms } from "./visuals/ch13";
+import { crossover } from "./visuals/ca1-1";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -52,6 +53,8 @@ describe("library", () => {
     expect(findSectionByCode("AT 1.5")?.section.id).toBe("at-1-5");
     expect(findSectionByCode("at1.6")?.section.id).toBe("at-1-6");
     expect(findSectionByCode("2.4")?.section.id).toBe("at-2-4");
+    expect(findSectionByCode("CA1 1.5")?.section.id).toBe("calc1-1-5");
+    expect(findSectionByCode("calc1 1.2")?.section.id).toBe("calc1-1-2");
     expect(findSectionByCode("mml 1.1")).toBeUndefined();
   });
 });
@@ -341,6 +344,10 @@ describe("instrument maths", () => {
     expect(count("sum = 7")).toBe(6);
     expect(count("even sum or sum > 9")).toBe(20);
     expect(count("at least one 6") + count("no 6 at all")).toBe(36);
+  });
+  it("finds where exponentials overtake powers", () => {
+    expect(crossover(2, 10)).toBe(59);
+    expect(crossover(2, 4)).toBe(17);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

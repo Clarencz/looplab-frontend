@@ -12,6 +12,7 @@ import { AT3 } from "./lessons/at3";
 import { AT4 } from "./lessons/at4";
 import { AT5 } from "./lessons/at5";
 import { AT6 } from "./lessons/at6";
+import { AT7 } from "./lessons/at7";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -430,15 +431,63 @@ export const BOOKS: Book[] = [
           ["6-8-fitting-exponential-models-to-data", "Fitting Exponential Models to Data", ["Build an exponential model from data", "Build a logarithmic model from data", "Build a logistic model from data"]],
         ]),
       },
+      {
+        n: 7,
+        title: "The Unit Circle: Sine and Cosine Functions",
+        sections: sections("at", 7, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "7-1-angles",
+            "Angles",
+            [
+              "Draw angles in standard position",
+              "Convert between degrees and radians",
+              "Find coterminal angles",
+              "Find the length of a circular arc",
+              "Use linear and angular speed to describe motion on a circular path",
+            ],
+          ],
+          [
+            "7-2-right-triangle-trigonometry",
+            "Right Triangle Trigonometry",
+            [
+              "Use right triangles to evaluate trigonometric functions",
+              "Find function values for 30° (π/6), 45° (π/4), and 60° (π/3)",
+              "Use equal cofunctions of complementary angles",
+              "Use the definitions of trigonometric functions of any angle",
+              "Use right-triangle trigonometry to solve applied problems",
+            ],
+          ],
+          [
+            "7-3-unit-circle",
+            "Unit Circle",
+            [
+              "Find function values for the sine and cosine of 30° (π/6), 45° (π/4), and 60° (π/3)",
+              "Identify the domain and range of sine and cosine functions",
+              "Find reference angles",
+              "Use reference angles to evaluate trigonometric functions",
+            ],
+          ],
+          [
+            "7-4-the-other-trigonometric-functions",
+            "The Other Trigonometric Functions",
+            [
+              "Find exact values of the trigonometric functions secant, cosecant, tangent, and cotangent of π/3, π/4, and π/6",
+              "Use reference angles to evaluate the trigonometric functions secant, tangent, and cotangent",
+              "Use properties of even and odd trigonometric functions",
+              "Recognize and use fundamental identities",
+              "Evaluate trigonometric functions with a calculator",
+            ],
+          ],
+        ]),
+      },
       ...chapters([
-        "The Unit Circle: Sine and Cosine Functions",
         "Periodic Functions",
         "Trigonometric Identities and Equations",
         "Further Applications of Trigonometry",
         "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 6 })),
+      ]).map((c) => ({ ...c, n: c.n + 7 })),
     ],
   },
   {
@@ -543,7 +592,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7 };
 
 export interface SectionRef {
   book: Book;

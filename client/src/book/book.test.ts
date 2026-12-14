@@ -9,6 +9,7 @@ import { RELATIONS, PIECEWISE, absEquation, avgRate, piecewiseAt, transformText 
 import { DATASETS, SCENARIOS, constantDifferences, leastSquares, sse } from "./visuals/ch4";
 import { HUNTS, negateX, polyEval, polyText, rationalCandidates, signChanges, synth } from "./visuals/ch5";
 import { EXP_DATA, compound, fitExponential, fitLogarithmic, logb } from "./visuals/ch6";
+import { coterminal, piText, quadrant, referenceAngle } from "./visuals/ch7";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -128,6 +129,8 @@ describe("book lessons", () => {
     expect(checkExercise(ex("at37-e5"), "y = (x-5)/2").correct).toBe(true);
     refused("at51-e3", "x² − 4x + 7");
     refused("at63-e3", "log_3(81)");
+    refused("at72-e3", "sin(pi/3)");
+    expect(checkExercise(ex("at74-e10"), "cot(40pi/180)").correct).toBe(true);
     refused("at65-e4", "ln(x^2y/z)");
     refused("at65-e5", "3log(x) - log(y)");
     expect(checkExercise(ex("at62-e6"), "-2^x + 4").correct).toBe(true);
@@ -248,6 +251,15 @@ describe("instrument maths", () => {
     expect(l.b).toBeCloseTo(12);
     expect(fitExponential(EXP_DATA[0].pts).r).toBeGreaterThan(0.99);
     expect(fitLogarithmic(EXP_DATA[1].pts).r).toBeGreaterThan(0.99);
+  });
+  it("measures angles", () => {
+    expect(piText((5 * Math.PI) / 6)).toBe("5π/6");
+    expect(piText(Math.PI)).toBe("π");
+    expect(piText(-Math.PI / 3)).toBe("−π/3");
+    expect(coterminal(800)).toBe(80);
+    expect(coterminal(-60)).toBe(300);
+    expect([30, 150, 210, 330].map(referenceAngle)).toEqual([30, 30, 30, 30]);
+    expect([45, 135, 225, 315, 90].map(quadrant)).toEqual([1, 2, 3, 4, 0]);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

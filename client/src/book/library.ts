@@ -13,6 +13,7 @@ import { AT4 } from "./lessons/at4";
 import { AT5 } from "./lessons/at5";
 import { AT6 } from "./lessons/at6";
 import { AT7 } from "./lessons/at7";
+import { AT8 } from "./lessons/at8";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -480,14 +481,42 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
+      {
+        n: 8,
+        title: "Periodic Functions",
+        sections: sections("at", 8, `${OS}/algebra-and-trigonometry-2e`, [
+          ["8-1-graphs-of-the-sine-and-cosine-functions", "Graphs of the Sine and Cosine Functions", ["Graph variations of y = sin(x) and y = cos(x)", "Use phase shifts of sine and cosine curves"]],
+          [
+            "8-2-graphs-of-the-other-trigonometric-functions",
+            "Graphs of the Other Trigonometric Functions",
+            [
+              "Analyze the graph of y = tan x",
+              "Graph variations of y = tan x",
+              "Analyze the graphs of y = sec x and y = csc x",
+              "Graph variations of y = sec x and y = csc x",
+              "Analyze the graph of y = cot x",
+              "Graph variations of y = cot x",
+            ],
+          ],
+          [
+            "8-3-inverse-trigonometric-functions",
+            "Inverse Trigonometric Functions",
+            [
+              "Understand and use the inverse sine, cosine, and tangent functions",
+              "Find the exact value of expressions involving the inverse sine, cosine, and tangent functions",
+              "Use a calculator to evaluate inverse trigonometric functions",
+              "Find exact values of composite functions with inverse trigonometric functions",
+            ],
+          ],
+        ]),
+      },
       ...chapters([
-        "Periodic Functions",
         "Trigonometric Identities and Equations",
         "Further Applications of Trigonometry",
         "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 7 })),
+      ]).map((c) => ({ ...c, n: c.n + 8 })),
     ],
   },
   {
@@ -592,7 +621,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8 };
 
 export interface SectionRef {
   book: Book;

@@ -28,6 +28,9 @@ const FUNCTIONS: Record<string, (...args: number[]) => number> = {
   cosh: Math.cosh,
   tanh: Math.tanh,
   cbrt: Math.cbrt,
+  arcsin: Math.asin,
+  arccos: Math.acos,
+  arctan: Math.atan,
   sec: (x: number) => 1 / Math.cos(x),
   csc: (x: number) => 1 / Math.sin(x),
   cot: (x: number) => 1 / Math.tan(x),
@@ -75,6 +78,7 @@ export function normalizeMathInput(input: string): string {
     .replace(/[×·⋅]/g, "*")
     .replace(/÷/g, "/")
     .replace(/π/g, "pi")
+    .replace(/(sin|cos|tan)\s*(?:⁻¹|\^\s*\(\s*-1\s*\)|\^-1)/g, "a$1")
     .replace(/[₀-₉]/g, (d) => String(d.charCodeAt(0) - 0x2080))
     .replace(/log(?:_|(?=\d))(\d+(?:\.\d+)?|e)\s*\(/g, "logb($1,")
     .replace(/∛\s*(\d+(?:\.\d+)?|[a-zA-Z]\w*)/g, "cbrt($1)")

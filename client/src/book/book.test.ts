@@ -10,6 +10,7 @@ import { DATASETS, SCENARIOS, constantDifferences, leastSquares, sse } from "./v
 import { HUNTS, negateX, polyEval, polyText, rationalCandidates, signChanges, synth } from "./visuals/ch5";
 import { EXP_DATA, compound, fitExponential, fitLogarithmic, logb } from "./visuals/ch6";
 import { coterminal, piText, quadrant, referenceAngle } from "./visuals/ch7";
+import { trigAsymptotes } from "./visuals/ch8";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -130,6 +131,8 @@ describe("book lessons", () => {
     refused("at51-e3", "x² − 4x + 7");
     refused("at63-e3", "log_3(81)");
     refused("at72-e3", "sin(pi/3)");
+    refused("at83-e3", "sin^-1(1/2)");
+    expect(checkExercise(ex("at83-e6"), "arcsin(0.3)").correct).toBe(true);
     expect(checkExercise(ex("at74-e10"), "cot(40pi/180)").correct).toBe(true);
     refused("at65-e4", "ln(x^2y/z)");
     refused("at65-e5", "3log(x) - log(y)");
@@ -260,6 +263,11 @@ describe("instrument maths", () => {
     expect(coterminal(-60)).toBe(300);
     expect([30, 150, 210, 330].map(referenceAngle)).toEqual([30, 30, 30, 30]);
     expect([45, 135, 225, 315, 90].map(quadrant)).toEqual([1, 2, 3, 4, 0]);
+  });
+  it("places trig asymptotes", () => {
+    expect(trigAsymptotes("tan", 1, -Math.PI, Math.PI).map((x) => +x.toFixed(6))).toEqual([-Math.PI / 2, Math.PI / 2].map((x) => +x.toFixed(6)));
+    expect(trigAsymptotes("cot", 1, -0.1, 4).map((x) => +x.toFixed(6))).toEqual([0, +Math.PI.toFixed(6)]);
+    expect(trigAsymptotes("sec", 2, 0, Math.PI)).toHaveLength(2);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

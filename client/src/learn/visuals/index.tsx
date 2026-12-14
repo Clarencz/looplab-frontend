@@ -12,6 +12,11 @@ import { CirclePythagoras, PrimeEscape, TruthSwitches } from "./logicTrig";
 import { DotShadow, EigenSpin, VectorAdd } from "./space";
 import { AreaAccumulator, HillWalker, LinesMeet } from "./systemsCalc";
 import { OddSquares, PrimePattern, RadianWrap } from "./trigProof";
+import { ComplexPlane, DistanceMidpoint, ExtraneousRoot, InequalityLine, LinePair, PlanCompare, QuadRoots } from "@/book/visuals/ch2";
+import { AbsV, ComposeMachine, InverseMirror, LineTests, Piecewise, RateWindow, Transform } from "@/book/visuals/ch3";
+import { BestFit, ModelBuilder, SlopeRate } from "@/book/visuals/ch4";
+import { Asymptotes, EndBehavior, Multiplicity, SyntheticDivision, Variation, VertexForm, ZeroHunt } from "@/book/visuals/ch5";
+import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
 export const VISUALS: Record<string, { component: ComponentType; bench?: boolean }> = {
@@ -48,4 +53,38 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "arrangements": { component: Arrangements },
   "payoff-game": { component: PayoffGame },
   "interval-net": { component: IntervalNet },
+  // Book: Algebra & Trigonometry, chapter 1
+  "number-nest": { component: NumberNest },
+  "op-order": { component: OpOrder },
+  "exponent-tiles": { component: ExponentTiles },
+  "scale-dial": { component: ScaleDial },
+  "root-square": { component: RootSquare },
+  "area-model": { component: AreaModel },
+  "factor-hunt": { component: FactorHunt },
+  "square-cut": { component: SquareCut },
+  "hole-graph": { component: HoleGraph },
+  "distance-midpoint": { component: DistanceMidpoint },
+  "line-pair": { component: LinePair },
+  "plan-compare": { component: PlanCompare },
+  "complex-plane": { component: ComplexPlane },
+  "quad-roots": { component: QuadRoots },
+  "extraneous-root": { component: ExtraneousRoot },
+  "inequality-line": { component: InequalityLine },
+  "line-tests": { component: LineTests },
+  "piecewise": { component: Piecewise },
+  "rate-window": { component: RateWindow },
+  "compose-machine": { component: ComposeMachine },
+  "transform": { component: Transform },
+  "abs-v": { component: AbsV },
+  "inverse-mirror": { component: InverseMirror },
+  "slope-rate": { component: SlopeRate },
+  "model-builder": { component: ModelBuilder },
+  "best-fit": { component: BestFit },
+  "vertex-form": { component: VertexForm },
+  "end-behavior": { component: EndBehavior },
+  "multiplicity": { component: Multiplicity },
+  "synthetic-division": { component: SyntheticDivision },
+  "zero-hunt": { component: ZeroHunt },
+  "asymptotes": { component: Asymptotes },
+  "variation": { component: Variation },
 };

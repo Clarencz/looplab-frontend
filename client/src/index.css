@@ -524,3 +524,186 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===================================================================
+ * Lab variables: pictures read these, so they work on paper and on the terminal.
+ * =================================================================== */
+:root {
+  --lab-ink: #191b17;
+  --lab-paper: #fbfaf5;
+  --lab-soft: #efece3;
+  --lab-line: rgb(25 27 23 / 18%);
+  --lab-dim: #5c6055;
+}
+
+/* ===================================================================
+ * The terminal: a dense, keyboard-first workstation for reading the books.
+ * Unlayered on purpose, so these beat the utility classes inside lessons.
+ * =================================================================== */
+.term {
+  --t-bg: #0a0c09;
+  --t-panel: #10130e;
+  --t-bar: #161a13;
+  --t-line: #262c22;
+  --t-text: #e8e6dc;
+  --t-dim: #8d927f;
+  --t-amber: #ffb020;
+  --t-lime: #b7eb2d;
+  --t-red: #ff5f56;
+  --t-cyan: #5ccfe6;
+  --lab-ink: var(--t-text);
+  --lab-paper: #0d100b;
+  --lab-soft: #141811;
+  --lab-line: #2c3327;
+  --lab-dim: var(--t-dim);
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--t-bg);
+  color: var(--t-text);
+  color-scheme: dark;
+}
+.term .font-mono,
+.term .t-mono {
+  font-family: var(--font-mono);
+}
+.term ::selection {
+  background: color-mix(in srgb, var(--t-amber) 40%, transparent);
+}
+.term :focus-visible {
+  outline: 1px solid var(--t-amber);
+  outline-offset: 1px;
+}
+.term-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2c3327 transparent;
+}
+
+/* Panels */
+.t-panel {
+  background: var(--t-panel);
+  border: 1px solid var(--t-line);
+  min-width: 0;
+}
+.t-panel-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--t-bar);
+  border-bottom: 1px solid var(--t-line);
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-amber);
+}
+.t-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  padding: 0 0.3rem;
+  height: 1.2rem;
+  border: 1px solid #3a4233;
+  background: #1b2017;
+  color: var(--t-text);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+.t-up {
+  color: var(--t-lime);
+}
+.t-down {
+  color: var(--t-red);
+}
+
+/* Ticker */
+.t-ticker-track {
+  display: inline-flex;
+  animation: t-ticker 60s linear infinite;
+}
+.t-ticker:hover .t-ticker-track {
+  animation-play-state: paused;
+}
+@keyframes t-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-ticker-track {
+    animation: none;
+  }
+}
+
+/* Lesson markup and the picture kit, re-inked for the dark */
+.term .mk-code {
+  background: #1b2017;
+  color: #f3f0e2;
+}
+.term .mk-live {
+  border-color: var(--t-amber);
+  color: var(--t-amber);
+}
+.term .mk-link {
+  color: var(--t-lime);
+}
+.term .kit-stage {
+  background: var(--lab-paper) !important;
+}
+.term .kit-grid {
+  stroke: #1c2119;
+}
+.term .kit-axes line {
+  stroke: #59614f;
+}
+.term .kit-axes text {
+  fill: var(--t-dim);
+}
+.term .kit-handle {
+  fill: var(--lab-paper);
+}
+.term .kit-label {
+  stroke: var(--lab-paper);
+}
+.term [fill="#191b17"] {
+  fill: var(--t-text);
+}
+.term [stroke="#191b17"] {
+  stroke: var(--t-text);
+}
+.term [fill="#fbfaf5"] {
+  fill: var(--lab-paper);
+}
+.term .kit-panel {
+  border-color: var(--lab-line);
+}
+.term .kit-dt {
+  color: var(--t-dim);
+}
+.term .kit-btn {
+  border-color: #3a4233;
+  color: var(--t-text);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.74rem;
+}
+.term .kit-btn:hover {
+  border-color: var(--t-amber);
+}
+.term .kit-btn-on {
+  border-color: var(--t-amber);
+  background: color-mix(in srgb, var(--t-amber) 16%, transparent);
+  color: var(--t-amber);
+}
+.term .kit-slider > span {
+  font-family: var(--font-mono);
+}
+.term .kit-dd {
+  font-family: var(--font-mono);
+}

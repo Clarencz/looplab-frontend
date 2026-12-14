@@ -1,32 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { findModule } from "@shared/dojo/catalog";
 import { CONCEPTS, PATH, TRAILS, conceptById, isWritten } from "./content";
-import type { Block } from "./types";
+import { texts } from "./blockText";
 import { VISUALS } from "./visuals";
-
-/** Every piece of text in a block, for checking its markup. */
-function texts(b: Block): string[] {
-  switch (b.t) {
-    case "wonder":
-    case "h":
-    case "p":
-      return [b.text];
-    case "visual":
-      return b.caption ? [b.caption] : [];
-    case "notice":
-      return b.items;
-    case "predict":
-      return [b.q, b.explain, ...b.options];
-    case "define":
-      return [b.text];
-    case "formula":
-      return b.caption ? [b.caption] : [];
-    case "example":
-      return b.steps;
-    case "life":
-      return b.items.map((i) => i.text);
-  }
-}
 
 describe("concept map", () => {
   it("has unique ids, and every concept sits on exactly one trail", () => {

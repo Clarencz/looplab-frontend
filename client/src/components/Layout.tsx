@@ -19,6 +19,7 @@ export function RelayGlyph({ className = "" }: { className?: string }) {
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
+  { label: "Book", href: "/book" },
   { label: "Learn", href: "/learn" },
   { label: "Practice", href: "/dojo" },
   { label: "Workspace", href: "/workspace" },

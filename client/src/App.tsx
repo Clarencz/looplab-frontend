@@ -4,9 +4,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Redirect, Route, Switch, useSearch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { BookProgressProvider } from "./book/BookProgressContext";
 import { DojoProgressProvider } from "./contexts/DojoProgressContext";
 import { LearnProgressProvider } from "./contexts/LearnProgressContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import BookLibraryPage from "./pages/BookLibraryPage";
+import BookSectionPage from "./pages/BookSectionPage";
 import DojoDetailPage from "./pages/DojoDetailPage";
 import DojoModulePage from "./pages/DojoModulePage";
 import DojoPage from "./pages/DojoPage";
@@ -32,6 +35,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/book" component={BookLibraryPage} />
+      <Route path="/book/:sectionId" component={BookSectionPage} />
       <Route path="/learn" component={LearnMapPage} />
       <Route path="/learn/:conceptId" component={LessonPage} />
       <Route path="/dojo" component={DojoPage} />
@@ -60,12 +65,14 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <LearnProgressProvider>
-          <DojoProgressProvider>
-            <TooltipProvider>
-              <Toaster />
-              <Router />
-            </TooltipProvider>
-          </DojoProgressProvider>
+          <BookProgressProvider>
+            <DojoProgressProvider>
+              <TooltipProvider>
+                <Toaster />
+                <Router />
+              </TooltipProvider>
+            </DojoProgressProvider>
+          </BookProgressProvider>
         </LearnProgressProvider>
       </ThemeProvider>
     </ErrorBoundary>

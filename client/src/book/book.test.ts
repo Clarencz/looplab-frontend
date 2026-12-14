@@ -1,0 +1,261 @@
+import { describe, expect, it } from "vitest";
+import type { Exercise } from "@/learn/types";
+import { VISUALS } from "@/learn/visuals";
+import { texts } from "@/learn/blockText";
+import { checkExercise, formProblem, parseComplex, parseIntervals } from "./check";
+import { BOOKS, LESSONS, SECTIONS, exercisesOf, findSectionByCode, sectionById } from "./library";
+import { expandBinomials, factorPairs, largestSquareFactor, standardForm } from "./visuals/ch1";
+import { RELATIONS, PIECEWISE, absEquation, avgRate, piecewiseAt, transformText } from "./visuals/ch3";
+import { DATASETS, SCENARIOS, constantDifferences, leastSquares, sse } from "./visuals/ch4";
+import { HUNTS, negateX, polyEval, polyText, rationalCandidates, signChanges, synth } from "./visuals/ch5";
+import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
+
+function canonical(ex: Exercise): string {
+  if (ex.canonical) return ex.canonical;
+  switch (ex.answer.kind) {
+    case "number":
+      return String(ex.answer.value);
+    case "expression":
+      return ex.answer.expr;
+    case "set":
+    case "vector":
+      return ex.answer.values.join(", ");
+    case "choice":
+      return String(ex.answer.correct);
+    default:
+      throw new Error(`no canonical answer for ${ex.id}`);
+  }
+}
+
+describe("library", () => {
+  it("has unique section ids and codes, and every lesson belongs to a listed section", () => {
+    const ids = SECTIONS.map((r) => r.section.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(new Set(SECTIONS.map((r) => r.section.code)).size).toBe(ids.length);
+    for (const id of Object.keys(LESSONS)) expect(sectionById(id), id).toBeDefined();
+  });
+
+  it("numbers chapters 1..n in every book", () => {
+    for (const b of BOOKS) expect(b.chapters.map((c) => c.n), b.id).toEqual(b.chapters.map((_, i) => i + 1));
+  });
+
+  it("finds sections by code", () => {
+    expect(findSectionByCode("1.3")?.section.id).toBe("at-1-3");
+    expect(findSectionByCode("AT 1.5")?.section.id).toBe("at-1-5");
+    expect(findSectionByCode("at1.6")?.section.id).toBe("at-1-6");
+    expect(findSectionByCode("2.4")?.section.id).toBe("at-2-4");
+    expect(findSectionByCode("mml 1.1")).toBeUndefined();
+  });
+});
+
+describe("book lessons", () => {
+  const entries = Object.entries(LESSONS);
+
+  it("open with a question and include an instrument, a prediction and exercises", () => {
+    for (const [id, l] of entries) {
+      const kinds = l.blocks.map((b) => b.t);
+      expect(kinds[0], id).toBe("wonder");
+      expect(kinds, id).toContain("visual");
+      expect(kinds, id).toContain("predict");
+      expect(exercisesOf(id).length, id).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it("evidence every learning objective with a heading and at least one exercise", () => {
+    for (const [id, l] of entries) {
+      const objectives = sectionById(id)!.section.objectives;
+      const heads = new Set(l.blocks.flatMap((b) => (b.t === "h" && b.obj ? [b.obj] : [])));
+      const exObjs = new Set(exercisesOf(id).map((e) => e.obj));
+      objectives.forEach((_, i) => {
+        expect(heads.has(i + 1), `${id} heading for obj ${i + 1}`).toBe(true);
+        expect(exObjs.has(i + 1), `${id} exercise for obj ${i + 1}`).toBe(true);
+      });
+      for (const o of Array.from(exObjs)) expect(o, id).toBeLessThanOrEqual(objectives.length);
+    }
+  });
+
+  it("uses registered instruments, valid predictions, unique ids and defined colours", () => {
+    const ids = new Set<string>();
+    for (const [id, l] of entries) {
+      const palette = l.palette ?? {};
+      for (const b of l.blocks) {
+        if (b.t === "visual") expect(VISUALS[b.v], `${id}: ${b.v}`).toBeDefined();
+        if (b.t === "predict" || b.t === "exercise") {
+          expect(ids.has(b.id), b.id).toBe(false);
+          ids.add(b.id);
+        }
+        if (b.t === "predict") expect(b.answer).toBeLessThan(b.options.length);
+        if (b.t === "formula") for (const p of b.parts) if (Array.isArray(p)) expect(palette[p[1]], `${id} formula ${p[1]}`).toBeDefined();
+        for (const t of texts(b)) for (const m of Array.from(t.matchAll(/\{\{([^}=|][^}|]*)\|[^}]*\}\}/g))) expect(palette[m[1]], `${id}: ${m[1]}`).toBeDefined();
+      }
+    }
+  });
+
+  it("accepts every exercise's correct answer", () => {
+    for (const [id] of entries)
+      for (const ex of exercisesOf(id)) expect(checkExercise(ex, canonical(ex)), `${ex.id}: ${canonical(ex)}`).toEqual({ correct: true });
+  });
+
+  it("refuses the question typed back when a form is asked for", () => {
+    const ex = (id: string) => entries.flatMap(([s]) => exercisesOf(s)).find((e) => e.id === id)!;
+    const refused = (id: string, raw: string) => expect(checkExercise(ex(id), raw).correct, `${id} ← ${raw}`).toBe(false);
+    refused("at11-e9", "5(x + 3) − 2(4x − 1)");
+    refused("at14-e4", "(3x − 1)(x + 5)");
+    refused("at15-e2", "x² − 2x − 24");
+    refused("at15-e5", "x^2+10x+25");
+    refused("at13-e2", "√48");
+    refused("at13-e2", "2√12");
+    refused("at13-e5", "6/√3");
+    refused("at12-e6", "(3x²)² · x⁻³");
+    refused("at16-e1", "(x² − 9)/(x² + x − 6)");
+    refused("at16-e4", "1/x + 2/(x + 1)");
+    // …while equivalent answers in the right form pass.
+    expect(checkExercise(ex("at15-e2"), "(x+4)(x-6)").correct).toBe(true);
+    expect(checkExercise(ex("at13-e2"), "4sqrt(3)").correct).toBe(true);
+    expect(checkExercise(ex("at16-e4"), "(3x+1)/(x^2+x)").correct).toBe(true);
+    refused("at24-e1", "(3 + 2i) + (5 − 6i)");
+    refused("at24-e4", "(2 + 3i)(4 − i)");
+    refused("at24-e6", "(7 + i)/(1 − i)");
+    refused("at24-e7", "i^35");
+    refused("at26-e5", "1, 6");
+    refused("at22-e4", "0");
+    refused("at31-e4", "(a+1)^2+1");
+    refused("at34-e4", "(2x+1)^2");
+    expect(checkExercise(ex("at35-e10"), "-2|x+1|+3").correct).toBe(true);
+    expect(checkExercise(ex("at37-e6"), "∛(x+4)").correct).toBe(true);
+    expect(checkExercise(ex("at37-e6"), "(x+4)^(1/3)").correct).toBe(true);
+    expect(checkExercise(ex("at37-e5"), "y = (x-5)/2").correct).toBe(true);
+    refused("at51-e3", "x² − 4x + 7");
+    refused("at54-e3", "(x^3-7x-6)/(x-3)");
+    expect(checkExercise(ex("at55-e6"), "2x^3 - 4x^2 - 10x + 12").correct).toBe(true);
+    expect(checkExercise(ex("at57-e2"), "∛((5-x)/2)").correct).toBe(true);
+    expect(checkExercise(ex("at24-e4"), "10i + 11").correct).toBe(true);
+    expect(checkExercise(ex("at27-e3"), "[3, ∞) ∪ (−∞, 0)").correct).toBe(true);
+    expect(checkExercise(ex("at27-e1"), "x >= -2").correct).toBe(false);
+  });
+});
+
+describe("answer forms", () => {
+  it("tells expanded from factored", () => {
+    expect(formProblem("expanded", "2x^2-5x-12")).toBeNull();
+    expect(formProblem("expanded", "(2x+3)(x-4)")).not.toBeNull();
+    expect(formProblem("factored", "3x(x+2)")).toBeNull();
+    expect(formProblem("factored", "(x+5)^2")).toBeNull();
+    expect(formProblem("factored", "(x^2+5x+6)")).not.toBeNull();
+  });
+  it("knows simplest radical form", () => {
+    expect(formProblem("radical", "6√2")).toBeNull();
+    expect(formProblem("radical", "√72")).not.toBeNull();
+    expect(formProblem("radical", "√9")).not.toBeNull();
+    expect(formProblem("radical", "8.485")).not.toBeNull();
+  });
+});
+
+describe("complex and interval answers", () => {
+  it("reads a + bi", () => {
+    expect(parseComplex("3 - 2i")).toEqual({ re: 3, im: -2 });
+    expect(parseComplex("−i")).toEqual({ re: 0, im: -1 });
+    expect(parseComplex("4i")).toEqual({ re: 0, im: 4 });
+    expect(parseComplex("z = 5")).toEqual({ re: 5, im: 0 });
+    expect(() => parseComplex("2 + i^2")).toThrow(/a \+ bi/);
+    expect(() => parseComplex("√(-4)")).toThrow(/using i/);
+  });
+  it("reads interval notation and explains bracket mistakes", () => {
+    expect(parseIntervals("(-inf, 3] U [5, ∞)")).toEqual([
+      { lo: -Infinity, hi: 3, loClosed: false, hiClosed: true },
+      { lo: 5, hi: Infinity, loClosed: true, hiClosed: false },
+    ]);
+    expect(() => parseIntervals("[-2, inf]")).toThrow(/round bracket/);
+    expect(() => parseIntervals("(5, 1)")).toThrow(/smaller/);
+    const ex = exercisesOf("at-2-7").find((e) => e.id === "at27-e2")!;
+    expect(checkExercise(ex, "[-1, 4]").feedback).toMatch(/included/);
+    expect(checkExercise(ex, "(-1, 5]").feedback).toMatch(/endpoints/);
+  });
+});
+
+describe("instrument maths", () => {
+  it("writes lines and solves quadratics", () => {
+    expect(lineThrough(1, 2, 3, 8).text).toBe("y = 3x − 1");
+    expect(lineThrough(2, 0, 2, 5).text).toBe("x = 2");
+    expect(linear(-1, 0)).toBe("−x");
+    expect(linear(0, 4)).toBe("4");
+    expect(quadRoots(1, -2, -3)).toEqual([-1, 3]);
+    expect(quadRoots(1, 2, 1)).toEqual([-1]);
+    expect(quadRoots(1, 0, 4)).toEqual([]);
+  });
+  it("runs the line tests, piecewise rules and transformations", () => {
+    const circle = RELATIONS.find((r) => r.name.startsWith("x² + y²"))!;
+    expect(circle.ys(0)).toHaveLength(2);
+    expect(circle.ys(3)).toHaveLength(1);
+    const sq = RELATIONS[0];
+    expect(sq.xs(4)).toEqual([-2, 2]);
+    const three = PIECEWISE[0].pieces;
+    expect(piecewiseAt(three, -3).y).toBe(-1);
+    expect(piecewiseAt(three, 2)).toEqual({ y: 4, k: 1 });
+    expect(piecewiseAt(three, 5).y).toBe(1);
+    expect(Number.isNaN(piecewiseAt(PIECEWISE[1].pieces, -1).y)).toBe(true);
+    expect(avgRate((x) => x * x, 1, 4)).toBe(5);
+    expect(absEquation(2, 1, -2, 4)).toEqual([-2, 4]);
+    expect(absEquation(1, 1, 0, 0)).toEqual([1]);
+    expect(absEquation(-1, 0, 4, 5)).toEqual([]);
+    expect(transformText("x²", -2, 1, -1, 3)).toBe("−2(x + 1)² + 3");
+    expect(transformText("√x", 1, 1, 0, 0)).toBe("√x");
+    expect(transformText("|x|", 1, 2, 1, 0)).toBe("|2(x − 1)|");
+  });
+  it("fits least-squares lines and builds exact models", () => {
+    const fit = leastSquares([[1, 2], [2, 4], [3, 5], [4, 4], [5, 6]]);
+    expect(fit.m).toBeCloseTo(0.8);
+    expect(fit.b).toBeCloseTo(1.8);
+    expect(leastSquares([[0, 1], [1, 3], [2, 5]]).r).toBeCloseTo(1);
+    // No line beats least squares on any dataset.
+    for (const d of DATASETS) {
+      const f = leastSquares(d.pts);
+      for (const [dm, db] of [[0.01, 0], [-0.01, 0], [0, 0.5], [0, -0.5]]) expect(sse(d.pts, f.m + dm, f.b + db)).toBeGreaterThan(sse(d.pts, f.m, f.b));
+    }
+    expect(Math.abs(leastSquares(DATASETS[2].pts).r)).toBeLessThan(0.3);
+    // Each model-builder scenario is exactly linear, so a perfect fit exists.
+    for (const s of SCENARIOS) expect(sse(s.data, leastSquares(s.data).m, leastSquares(s.data).b)).toBeLessThan(1e-9);
+    expect(constantDifferences([2, 5, 8, 11])).toBe(true);
+    expect(constantDifferences([1, 3, 9, 27])).toBe(false);
+  });
+  it("divides, evaluates and hunts zeros of polynomials", () => {
+    expect(polyText([2, -3, 0, 5])).toBe("2x³ − 3x² + 5");
+    expect(polyText([-1, 0, 1])).toBe("−x² + 1");
+    expect(synth([1, 0, -7, -6], 3)).toEqual({ row: [1, 3, 2, 0], quotient: [1, 3, 2], remainder: 0 });
+    expect(synth([2, 0, 1, -4], -1).remainder).toBe(polyEval([2, 0, 1, -4], -1));
+    expect(rationalCandidates([2, 1, -7, -6])).toHaveLength(12);
+    expect(signChanges([1, -3, 2, -1, 5])).toBe(4);
+    expect(signChanges(negateX([1, -3, 2, -1, 5]))).toBe(0);
+    // Every hunt preset has at least one rational zero among its candidates.
+    for (const h of HUNTS) expect(rationalCandidates(h).some((c) => Math.abs(polyEval(h, c)) < 1e-9)).toBe(true);
+  });
+  it("finds extraneous roots and absolute-value solution sets", () => {
+    expect(radicalCandidates(3, 3)).toEqual([
+      { x: 1, keep: false },
+      { x: 6, keep: true },
+    ]);
+    expect(absSolution(1, 4, "<")).toBe("(−3, 5)");
+    expect(absSolution(0, 2, "≥")).toBe("(−∞, −2] ∪ [2, ∞)");
+    expect(absSolution(0, -1, "<")).toMatch(/no solution/);
+  });
+  it("writes numbers out in standard form", () => {
+    expect(standardForm(1.7, 0).text).toBe("1.7");
+    expect(standardForm(4.2, -5).text).toBe("0.000042");
+    expect(standardForm(3, 8).text).toBe("300,000,000");
+    expect(standardForm(9.5, 3).text).toBe("9,500");
+  });
+  it("finds the largest square factor", () => {
+    expect(largestSquareFactor(72)).toBe(6);
+    expect(largestSquareFactor(48)).toBe(4);
+    expect(largestSquareFactor(30)).toBe(1);
+    expect(largestSquareFactor(144)).toBe(12);
+  });
+  it("lists factor pairs and expands binomials", () => {
+    expect(factorPairs(-12).every(([p, q]) => p * q === -12)).toBe(true);
+    expect(factorPairs(-12).some(([p, q]) => p + q === -1)).toBe(true);
+    expect(factorPairs(8).some(([p, q]) => p + q === 5)).toBe(false);
+    expect(expandBinomials(3, 2)).toBe("x² + 5x + 6");
+    expect(expandBinomials(5, -5)).toBe("x² − 25");
+    expect(expandBinomials(-1, 0)).toBe("x² − x");
+  });
+});

@@ -1,11 +1,13 @@
 import { ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import type { ColorKey } from "./palette";
+import type { ColorKey, ColorSet } from "./palette";
 import { COLORS } from "./palette";
 
-type Values = Record<string, string | number>;
+export type Values = Record<string, string | number>;
 
 interface LessonState {
   palette: Record<string, ColorKey>;
+  /** The colour set meanings resolve to (light pages or the dark terminal). */
+  colors: ColorSet;
   values: Values;
   publish: (v: Values) => void;
   highlight: string | null;
@@ -14,13 +16,25 @@ interface LessonState {
 
 const Ctx = createContext<LessonState>({
   palette: {},
+  colors: COLORS,
   values: {},
   publish: () => {},
   highlight: null,
   setHighlight: () => {},
 });
 
-export function LessonProvider({ palette = {}, children }: { palette?: Record<string, ColorKey>; children: ReactNode }) {
+export function LessonProvider({
+  palette = {},
+  colors = COLORS,
+  onValues,
+  children,
+}: {
+  palette?: Record<string, ColorKey>;
+  colors?: ColorSet;
+  /** Called whenever a picture publishes new live values (the terminal's watch list). */
+  onValues?: (v: Values) => void;
+  children: ReactNode;
+}) {
   const [values, setValues] = useState<Values>({});
   const [highlight, setHighlight] = useState<string | null>(null);
   const publish = useCallback((v: Values) => {
@@ -29,7 +43,12 @@ export function LessonProvider({ palette = {}, children }: { palette?: Record<st
       return prev;
     });
   }, []);
-  const value = useMemo(() => ({ palette, values, publish, highlight, setHighlight }), [palette, values, publish, highlight]);
+  const onValuesRef = useRef(onValues);
+  onValuesRef.current = onValues;
+  useEffect(() => {
+    onValuesRef.current?.(values);
+  }, [values]);
+  const value = useMemo(() => ({ palette, colors, values, publish, highlight, setHighlight }), [palette, colors, values, publish, highlight]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
@@ -39,8 +58,8 @@ export function useLesson() {
 
 /** Colour for a meaning in this lesson (falls back to ink). */
 export function useColor(key: string): string {
-  const { palette } = useLesson();
-  return COLORS[palette[key] ?? "ink"];
+  const { palette, colors } = useLesson();
+  return colors[palette[key] ?? "ink"];
 }
 
 /** Pictures call this to make their live numbers available to the text. */

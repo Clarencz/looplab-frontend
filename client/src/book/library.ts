@@ -1,0 +1,530 @@
+/**
+ * The library: the authored books MathematLab teaches from, in reading order.
+ * Chapter and section titles and learning objectives follow the books themselves
+ * (checked against openstax.org and mml-book.github.io). Lessons follow a section's
+ * structure and objectives; their explanations, pictures and exercises are our own.
+ */
+import type { ColorKey } from "@/learn/palette";
+import type { Block, Exercise } from "@/learn/types";
+import { AT1 } from "./lessons/at1";
+import { AT2 } from "./lessons/at2";
+import { AT3 } from "./lessons/at3";
+import { AT4 } from "./lessons/at4";
+import { AT5 } from "./lessons/at5";
+
+export interface BookSection {
+  /** e.g. "at-1-3" */
+  id: string;
+  /** e.g. "AT 1.3" */
+  code: string;
+  /** e.g. "1.3" */
+  n: string;
+  title: string;
+  /** The section's learning objectives, in the book's order. */
+  objectives: string[];
+  url: string;
+}
+
+export interface BookChapter {
+  n: number;
+  title: string;
+  /** Listed once the chapter's lessons are being written. */
+  sections?: BookSection[];
+  /** This chapter repeats another book's chapter (e.g. Calculus Vol 2 opens with Vol 1's integration). */
+  sameAs?: string;
+}
+
+export interface Book {
+  id: string;
+  /** Ticker code, e.g. "AT". */
+  code: string;
+  title: string;
+  authors: string;
+  publisher: string;
+  url: string;
+  licence: { name: string; url: string };
+  /** Foundations (OpenStax) or the machine-learning stretch. */
+  part: "foundations" | "ml";
+  chapters: BookChapter[];
+}
+
+export interface BookLesson {
+  minutes: number;
+  palette?: Record<string, ColorKey>;
+  blocks: Block[];
+  terms: { term: string; def: string }[];
+}
+
+const NC_SA = { name: "CC BY-NC-SA 4.0", url: "https://creativecommons.org/licenses/by-nc-sa/4.0/" };
+const OS = "https://openstax.org/books";
+
+function sections(book: string, ch: number, base: string, list: [string, string, string[]][]): BookSection[] {
+  return list.map(([slug, title, objectives], i) => ({
+    id: `${book}-${ch}-${i + 1}`,
+    code: `${book.toUpperCase()} ${ch}.${i + 1}`,
+    n: `${ch}.${i + 1}`,
+    title,
+    objectives,
+    url: `${base}/pages/${slug}`,
+  }));
+}
+
+const chapters = (titles: string[]): BookChapter[] => titles.map((title, i) => ({ n: i + 1, title }));
+
+export const BOOKS: Book[] = [
+  {
+    id: "at",
+    code: "AT",
+    title: "Algebra and Trigonometry 2e",
+    authors: "Jay Abramson et al.",
+    publisher: "OpenStax",
+    url: `${OS}/algebra-and-trigonometry-2e`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: [
+      {
+        n: 1,
+        title: "Prerequisites",
+        sections: sections("at", 1, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "1-1-real-numbers-algebra-essentials",
+            "Real Numbers: Algebra Essentials",
+            [
+              "Classify a real number as natural, whole, integer, rational or irrational",
+              "Perform calculations using the order of operations",
+              "Use the commutative, associative, distributive, inverse and identity properties",
+              "Evaluate algebraic expressions",
+              "Simplify algebraic expressions",
+            ],
+          ],
+          [
+            "1-2-exponents-and-scientific-notation",
+            "Exponents and Scientific Notation",
+            [
+              "Use the product, quotient and power rules of exponents",
+              "Use the zero and negative exponent rules",
+              "Find the power of a product and of a quotient",
+              "Simplify exponential expressions",
+              "Use scientific notation",
+            ],
+          ],
+          [
+            "1-3-radicals-and-rational-exponents",
+            "Radicals and Rational Exponents",
+            [
+              "Evaluate square roots",
+              "Use the product and quotient rules to simplify square roots",
+              "Add and subtract square roots",
+              "Rationalize denominators",
+              "Use rational roots and rational exponents",
+            ],
+          ],
+          [
+            "1-4-polynomials",
+            "Polynomials",
+            [
+              "Identify the degree and leading coefficient of a polynomial",
+              "Add and subtract polynomials",
+              "Multiply polynomials, including binomials with FOIL",
+              "Recognise perfect square trinomials and differences of squares",
+              "Perform operations with polynomials of several variables",
+            ],
+          ],
+          [
+            "1-5-factoring-polynomials",
+            "Factoring Polynomials",
+            [
+              "Factor out the greatest common factor",
+              "Factor a trinomial, including by grouping",
+              "Factor perfect square trinomials and differences of squares",
+              "Factor sums and differences of cubes",
+              "Factor expressions with fractional or negative exponents",
+            ],
+          ],
+          [
+            "1-6-rational-expressions",
+            "Rational Expressions",
+            [
+              "Simplify rational expressions",
+              "Multiply and divide rational expressions",
+              "Add and subtract rational expressions",
+              "Simplify complex rational expressions",
+            ],
+          ],
+        ]),
+      },
+      {
+        n: 2,
+        title: "Equations and Inequalities",
+        sections: sections("at", 2, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "2-1-the-rectangular-coordinate-systems-and-graphs",
+            "The Rectangular Coordinate Systems and Graphs",
+            [
+              "Plot ordered pairs in a Cartesian coordinate system",
+              "Graph equations by plotting points",
+              "Graph equations with a graphing utility",
+              "Find x-intercepts and y-intercepts",
+              "Use the distance formula",
+              "Use the midpoint formula",
+            ],
+          ],
+          [
+            "2-2-linear-equations-in-one-variable",
+            "Linear Equations in One Variable",
+            [
+              "Solve equations in one variable algebraically",
+              "Solve a rational equation",
+              "Find a linear equation",
+              "Given the equations of two lines, determine whether their graphs are parallel or perpendicular",
+              "Write the equation of a line parallel or perpendicular to a given line",
+            ],
+          ],
+          [
+            "2-3-models-and-applications",
+            "Models and Applications",
+            ["Set up a linear equation to solve a real-world application", "Use a formula to solve a real-world application"],
+          ],
+          ["2-4-complex-numbers", "Complex Numbers", ["Add and subtract complex numbers", "Multiply and divide complex numbers", "Simplify powers of i"]],
+          [
+            "2-5-quadratic-equations",
+            "Quadratic Equations",
+            [
+              "Solve quadratic equations by factoring",
+              "Solve quadratic equations by the square root property",
+              "Solve quadratic equations by completing the square",
+              "Solve quadratic equations by using the quadratic formula",
+            ],
+          ],
+          [
+            "2-6-other-types-of-equations",
+            "Other Types of Equations",
+            [
+              "Solve equations involving rational exponents",
+              "Solve equations using factoring",
+              "Solve radical equations",
+              "Solve absolute value equations",
+              "Solve other types of equations",
+            ],
+          ],
+          [
+            "2-7-linear-inequalities-and-absolute-value-inequalities",
+            "Linear Inequalities and Absolute Value Inequalities",
+            [
+              "Use interval notation",
+              "Use properties of inequalities",
+              "Solve inequalities in one variable algebraically",
+              "Solve absolute value inequalities",
+            ],
+          ],
+        ]),
+      },
+      {
+        n: 3,
+        title: "Functions",
+        sections: sections("at", 3, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "3-1-functions-and-function-notation",
+            "Functions and Function Notation",
+            [
+              "Determine whether a relation represents a function",
+              "Find the value of a function",
+              "Determine whether a function is one-to-one",
+              "Use the vertical line test to identify functions",
+              "Graph the functions listed in the library of functions",
+            ],
+          ],
+          ["3-2-domain-and-range", "Domain and Range", ["Find the domain of a function defined by an equation", "Graph piecewise-defined functions"]],
+          [
+            "3-3-rates-of-change-and-behavior-of-graphs",
+            "Rates of Change and Behavior of Graphs",
+            [
+              "Find the average rate of change of a function",
+              "Use a graph to determine where a function is increasing, decreasing, or constant",
+              "Use a graph to locate local maxima and local minima",
+              "Use a graph to locate the absolute maximum and absolute minimum",
+            ],
+          ],
+          [
+            "3-4-composition-of-functions",
+            "Composition of Functions",
+            [
+              "Combine functions using algebraic operations",
+              "Create a new function by composition of functions",
+              "Evaluate composite functions",
+              "Find the domain of a composite function",
+              "Decompose a composite function into its component functions",
+            ],
+          ],
+          [
+            "3-5-transformation-of-functions",
+            "Transformation of Functions",
+            [
+              "Graph functions using vertical and horizontal shifts",
+              "Graph functions using reflections about the x-axis and the y-axis",
+              "Determine whether a function is even, odd, or neither from its graph",
+              "Graph functions using compressions and stretches",
+              "Combine transformations",
+            ],
+          ],
+          ["3-6-absolute-value-functions", "Absolute Value Functions", ["Graph an absolute value function", "Solve an absolute value equation"]],
+          [
+            "3-7-inverse-functions",
+            "Inverse Functions",
+            [
+              "Verify inverse functions",
+              "Determine the domain and range of an inverse function, and restrict the domain of a function to make it one-to-one",
+              "Find or evaluate the inverse of a function",
+              "Use the graph of a one-to-one function to graph its inverse function on the same axes",
+            ],
+          ],
+        ]),
+      },
+      {
+        n: 4,
+        title: "Linear Functions",
+        sections: sections("at", 4, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "4-1-linear-functions",
+            "Linear Functions",
+            [
+              "Represent a linear function",
+              "Determine whether a linear function is increasing, decreasing, or constant",
+              "Interpret slope as a rate of change",
+              "Write and interpret an equation for a linear function",
+              "Graph linear functions",
+              "Determine whether lines are parallel or perpendicular",
+              "Write the equation of a line parallel or perpendicular to a given line",
+            ],
+          ],
+          ["4-2-modeling-with-linear-functions", "Modeling with Linear Functions", ["Build linear models from verbal descriptions", "Model a set of data with a linear function"]],
+          [
+            "4-3-fitting-linear-models-to-data",
+            "Fitting Linear Models to Data",
+            [
+              "Draw and interpret scatter diagrams",
+              "Use a graphing utility to find the line of best fit",
+              "Distinguish between linear and nonlinear relations",
+              "Fit a regression line to a set of data and use the linear model to make predictions",
+            ],
+          ],
+        ]),
+      },
+      {
+        n: 5,
+        title: "Polynomial and Rational Functions",
+        sections: sections("at", 5, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "5-1-quadratic-functions",
+            "Quadratic Functions",
+            [
+              "Recognize characteristics of parabolas",
+              "Understand how the graph of a parabola is related to its quadratic function",
+              "Determine a quadratic function's minimum or maximum value",
+              "Solve problems involving a quadratic function's minimum or maximum value",
+            ],
+          ],
+          [
+            "5-2-power-functions-and-polynomial-functions",
+            "Power Functions and Polynomial Functions",
+            ["Identify power functions", "Identify end behavior of power functions", "Identify polynomial functions", "Identify the degree and leading coefficient of polynomial functions"],
+          ],
+          [
+            "5-3-graphs-of-polynomial-functions",
+            "Graphs of Polynomial Functions",
+            [
+              "Recognize characteristics of graphs of polynomial functions",
+              "Use factoring to find zeros of polynomial functions",
+              "Identify zeros and their multiplicities",
+              "Determine end behavior",
+              "Understand the relationship between degree and turning points",
+              "Graph polynomial functions",
+              "Use the Intermediate Value Theorem",
+            ],
+          ],
+          ["5-4-dividing-polynomials", "Dividing Polynomials", ["Use long division to divide polynomials", "Use synthetic division to divide polynomials"]],
+          [
+            "5-5-zeros-of-polynomial-functions",
+            "Zeros of Polynomial Functions",
+            [
+              "Evaluate a polynomial using the Remainder Theorem",
+              "Use the Factor Theorem to solve a polynomial equation",
+              "Use the Rational Zero Theorem to find rational zeros",
+              "Find zeros of a polynomial function",
+              "Use the Linear Factorization Theorem to find polynomials with given zeros",
+              "Use Descartes' Rule of Signs",
+              "Solve real-world applications of polynomial equations",
+            ],
+          ],
+          [
+            "5-6-rational-functions",
+            "Rational Functions",
+            [
+              "Use arrow notation",
+              "Solve applied problems involving rational functions",
+              "Find the domains of rational functions",
+              "Identify vertical asymptotes",
+              "Identify horizontal asymptotes",
+              "Graph rational functions",
+            ],
+          ],
+          [
+            "5-7-inverses-and-radical-functions",
+            "Inverses and Radical Functions",
+            ["Find the inverse of an invertible polynomial function", "Restrict the domain to find the inverse of a polynomial function"],
+          ],
+          ["5-8-modeling-using-variation", "Modeling Using Variation", ["Solve direct variation problems", "Solve inverse variation problems", "Solve problems involving joint variation"]],
+        ]),
+      },
+      ...chapters([
+        "Exponential and Logarithm Functions",
+        "The Unit Circle: Sine and Cosine Functions",
+        "Periodic Functions",
+        "Trigonometric Identities and Equations",
+        "Further Applications of Trigonometry",
+        "Systems of Equations and Inequalities",
+        "Analytic Geometry",
+        "Sequences, Probability, and Counting Theory",
+      ]).map((c) => ({ ...c, n: c.n + 5 })),
+    ],
+  },
+  {
+    id: "calc1",
+    code: "CA1",
+    title: "Calculus Volume 1",
+    authors: "Gilbert Strang, Edwin Herman et al.",
+    publisher: "OpenStax",
+    url: `${OS}/calculus-volume-1`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: chapters(["Functions and Graphs", "Limits", "Derivatives", "Applications of Derivatives", "Integration", "Applications of Integration"]),
+  },
+  {
+    id: "calc2",
+    code: "CA2",
+    title: "Calculus Volume 2",
+    authors: "Gilbert Strang, Edwin Herman et al.",
+    publisher: "OpenStax",
+    url: `${OS}/calculus-volume-2`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: [
+      { n: 1, title: "Integration", sameAs: "CA1 ch. 5" },
+      { n: 2, title: "Applications of Integration", sameAs: "CA1 ch. 6" },
+      ...chapters(["Techniques of Integration", "Introduction to Differential Equations", "Sequences and Series", "Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
+        ...c,
+        n: c.n + 2,
+      })),
+    ],
+  },
+  {
+    id: "calc3",
+    code: "CA3",
+    title: "Calculus Volume 3",
+    authors: "Gilbert Strang, Edwin Herman et al.",
+    publisher: "OpenStax",
+    url: `${OS}/calculus-volume-3`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: [
+      { n: 1, title: "Parametric Equations and Polar Coordinates", sameAs: "CA2 ch. 7" },
+      ...chapters([
+        "Vectors in Space",
+        "Vector-Valued Functions",
+        "Differentiation of Functions of Several Variables",
+        "Multiple Integration",
+        "Vector Calculus",
+        "Second-Order Differential Equations",
+      ]).map((c) => ({ ...c, n: c.n + 1 })),
+    ],
+  },
+  {
+    id: "stats",
+    code: "STA",
+    title: "Introductory Statistics 2e",
+    authors: "Barbara Illowsky, Susan Dean et al.",
+    publisher: "OpenStax",
+    url: `${OS}/introductory-statistics-2e`,
+    licence: NC_SA,
+    part: "foundations",
+    chapters: chapters([
+      "Sampling and Data",
+      "Descriptive Statistics",
+      "Probability Topics",
+      "Discrete Random Variables",
+      "Continuous Random Variables",
+      "The Normal Distribution",
+      "The Central Limit Theorem",
+      "Confidence Intervals",
+      "Hypothesis Testing with One Sample",
+      "Hypothesis Testing with Two Samples",
+      "The Chi-Square Distribution",
+      "Linear Regression and Correlation",
+      "F Distribution and One-Way ANOVA",
+    ]),
+  },
+  {
+    id: "mml",
+    code: "MML",
+    title: "Mathematics for Machine Learning",
+    authors: "Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong",
+    publisher: "Cambridge University Press",
+    url: "https://mml-book.github.io/",
+    licence: { name: "© the authors; free PDF, structure followed only", url: "https://mml-book.github.io/" },
+    part: "ml",
+    chapters: chapters([
+      "Introduction and Motivation",
+      "Linear Algebra",
+      "Analytic Geometry",
+      "Matrix Decompositions",
+      "Vector Calculus",
+      "Probability and Distributions",
+      "Continuous Optimization",
+      "When Models Meet Data",
+      "Linear Regression",
+      "Dimensionality Reduction with Principal Component Analysis",
+      "Density Estimation with Gaussian Mixture Models",
+      "Classification with Support Vector Machines",
+    ]),
+  },
+];
+
+/** Written lessons by section id. */
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5 };
+
+export interface SectionRef {
+  book: Book;
+  chapter: BookChapter;
+  section: BookSection;
+}
+
+/** Every listed section in reading order. */
+export const SECTIONS: SectionRef[] = BOOKS.flatMap((book) =>
+  book.chapters.flatMap((chapter) => (chapter.sections ?? []).map((section) => ({ book, chapter, section }))),
+);
+
+const byId = new Map(SECTIONS.map((r) => [r.section.id, r]));
+export const sectionById = (id: string) => byId.get(id);
+export const lessonFor = (id: string): BookLesson | undefined => LESSONS[id];
+export const isWrittenSection = (id: string) => Boolean(LESSONS[id]);
+
+export function exercisesOf(id: string): Exercise[] {
+  return (LESSONS[id]?.blocks ?? []).filter((b): b is Exercise => b.t === "exercise");
+}
+
+export function neighbours(id: string): { prev?: SectionRef; next?: SectionRef } {
+  const i = SECTIONS.findIndex((r) => r.section.id === id);
+  return { prev: SECTIONS[i - 1], next: SECTIONS[i + 1] };
+}
+
+/** "1.3", "at 1.3", "AT1.3" → section. */
+export function findSectionByCode(raw: string): SectionRef | undefined {
+  const m = raw.trim().toLowerCase().match(/^([a-z]+\d?)?\s*(\d+)\.(\d+)$/);
+  if (!m) return undefined;
+  const code = m[1];
+  return SECTIONS.find(
+    (r) => r.section.n === `${m[2]}.${m[3]}` && (!code || r.book.id === code || r.book.code.toLowerCase() === code),
+  );
+}
+
+export const FIRST_SECTION = SECTIONS[0];

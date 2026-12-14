@@ -27,6 +27,7 @@ const FUNCTIONS: Record<string, (...args: number[]) => number> = {
   sinh: Math.sinh,
   cosh: Math.cosh,
   tanh: Math.tanh,
+  cbrt: Math.cbrt,
   sqrt: Math.sqrt,
   abs: Math.abs,
   exp: Math.exp,
@@ -69,11 +70,15 @@ export function normalizeMathInput(input: string): string {
     .replace(/[×·⋅]/g, "*")
     .replace(/÷/g, "/")
     .replace(/π/g, "pi")
+    .replace(/∛\s*(\d+(?:\.\d+)?|[a-zA-Z]\w*)/g, "cbrt($1)")
+    .replace(/∛/g, "cbrt")
     .replace(/√\s*(\d+(?:\.\d+)?|[a-zA-Z]\w*)/g, "sqrt($1)")
     .replace(/√/g, "sqrt")
     .replace(/²/g, "^2")
     .replace(/³/g, "^3")
-    .replace(/\*\*/g, "^");
+    .replace(/\*\*/g, "^")
+    // |x − 1| → abs(x − 1). Bars do not nest: type abs() for that.
+    .replace(/\|([^|]*)\|/g, (_m, inner: string) => `abs(${inner})`);
 }
 
 export function isKnownFunction(name: string): boolean {

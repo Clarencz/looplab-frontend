@@ -57,6 +57,26 @@ client/src/pages/{LearnMapPage,LessonPage,WorkspacePage,Home}.tsx
 
 The backend plan below covers learning progress as well. Add `lesson_progress(user_id, concept_id, visited_at, understood_at)` and `predictions(user_id, predict_id, choice, at)`. Predictions also tell us which misconceptions are common.
 
+## 0b. The book terminal (`/book`)
+
+The curriculum now follows authored books instead of invented lessons. The reading order is OpenStax *Algebra and Trigonometry 2e* → *Calculus* Vol 1–3 → *Introductory Statistics 2e*, then the structure of Deisenroth, Faisal & Ong, *Mathematics for Machine Learning*. Chapter titles, section titles and learning objectives come from the books (checked against openstax.org and mml-book.github.io). The OpenStax titles are CC BY-NC-SA and MML is not openly licensed, so lesson text, instruments and exercises are original; each section links to its source.
+
+It's presented as a dark, keyboard-first terminal: a command line (section codes like `1.3`, search, verbs, arithmetic), a ticker of your own mastery per section with this session's movement, and a three-pane workstation (contents + objectives | lesson | live Watch readings with sparklines, event log, terms).
+
+```
+client/src/book/library.ts            BOOKS (all chapters), sections + objectives, LESSONS, lookups
+client/src/book/lessons/at1.ts        AT ch. 1, sections 1.1–1.6
+client/src/book/visuals/ch1.tsx       the chapter's instruments (theme via --lab-* CSS variables)
+client/src/book/check.ts              exercise checking = Dojo checker + answer-form rules
+client/src/book/BookProgressContext   solved / attempts / log, session baseline for the ticker
+client/src/terminal/*                 shell, command bar, terminal block renderer
+client/src/pages/Book{Library,Section}Page.tsx
+```
+
+Exercises carry the objective they evidence (`obj`). A section's mastery is the share of its exercises solved. `book.test.ts` checks that every objective has a heading and an exercise, that every canonical answer passes, and that typing the question back fails when a form (expanded, factored, simplest radical…) is asked for.
+
+**Adding a chapter:** list its sections and objectives in `library.ts` (from the book), write `lessons/<book><ch>.ts`, add instruments, then run `pnpm test`.
+
 ## 1. Inputs
 
 ### Roadmap A: "Learn maths from zero: the free resources"

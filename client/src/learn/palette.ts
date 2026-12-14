@@ -14,6 +14,18 @@ export const COLORS = {
 } as const;
 
 export type ColorKey = keyof typeof COLORS;
+export type ColorSet = Record<ColorKey, string>;
+
+/** The same meanings, tuned to read on the dark terminal. */
+export const TERM_COLORS: ColorSet = {
+  sky: "#5ccfe6",
+  amber: "#ffb020",
+  lime: "#b7eb2d",
+  rose: "#ff6b8b",
+  violet: "#b69cff",
+  teal: "#3ee0c5",
+  ink: "#e8e6dc",
+};
 
 export const INK = "#191b17";
 export const MUTED = "#8b8e83";

@@ -9,6 +9,7 @@ import type { Block, Exercise } from "@/learn/types";
 import { AT1 } from "./lessons/at1";
 import { AT2 } from "./lessons/at2";
 import { AT3 } from "./lessons/at3";
+import { AT4 } from "./lessons/at4";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -278,8 +279,37 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
+      {
+        n: 4,
+        title: "Linear Functions",
+        sections: sections("at", 4, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "4-1-linear-functions",
+            "Linear Functions",
+            [
+              "Represent a linear function",
+              "Determine whether a linear function is increasing, decreasing, or constant",
+              "Interpret slope as a rate of change",
+              "Write and interpret an equation for a linear function",
+              "Graph linear functions",
+              "Determine whether lines are parallel or perpendicular",
+              "Write the equation of a line parallel or perpendicular to a given line",
+            ],
+          ],
+          ["4-2-modeling-with-linear-functions", "Modeling with Linear Functions", ["Build linear models from verbal descriptions", "Model a set of data with a linear function"]],
+          [
+            "4-3-fitting-linear-models-to-data",
+            "Fitting Linear Models to Data",
+            [
+              "Draw and interpret scatter diagrams",
+              "Use a graphing utility to find the line of best fit",
+              "Distinguish between linear and nonlinear relations",
+              "Fit a regression line to a set of data and use the linear model to make predictions",
+            ],
+          ],
+        ]),
+      },
       ...chapters([
-        "Linear Functions",
         "Polynomial and Rational Functions",
         "Exponential and Logarithm Functions",
         "The Unit Circle: Sine and Cosine Functions",
@@ -289,7 +319,7 @@ export const BOOKS: Book[] = [
         "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 3 })),
+      ]).map((c) => ({ ...c, n: c.n + 4 })),
     ],
   },
   {
@@ -394,7 +424,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4 };
 
 export interface SectionRef {
   book: Book;

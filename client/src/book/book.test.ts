@@ -6,6 +6,7 @@ import { checkExercise, formProblem, parseComplex, parseIntervals } from "./chec
 import { BOOKS, LESSONS, SECTIONS, exercisesOf, findSectionByCode, sectionById } from "./library";
 import { expandBinomials, factorPairs, largestSquareFactor, standardForm } from "./visuals/ch1";
 import { RELATIONS, PIECEWISE, absEquation, avgRate, piecewiseAt, transformText } from "./visuals/ch3";
+import { DATASETS, SCENARIOS, constantDifferences, leastSquares, sse } from "./visuals/ch4";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -195,6 +196,22 @@ describe("instrument maths", () => {
     expect(transformText("x²", -2, 1, -1, 3)).toBe("−2(x + 1)² + 3");
     expect(transformText("√x", 1, 1, 0, 0)).toBe("√x");
     expect(transformText("|x|", 1, 2, 1, 0)).toBe("|2(x − 1)|");
+  });
+  it("fits least-squares lines and builds exact models", () => {
+    const fit = leastSquares([[1, 2], [2, 4], [3, 5], [4, 4], [5, 6]]);
+    expect(fit.m).toBeCloseTo(0.8);
+    expect(fit.b).toBeCloseTo(1.8);
+    expect(leastSquares([[0, 1], [1, 3], [2, 5]]).r).toBeCloseTo(1);
+    // No line beats least squares on any dataset.
+    for (const d of DATASETS) {
+      const f = leastSquares(d.pts);
+      for (const [dm, db] of [[0.01, 0], [-0.01, 0], [0, 0.5], [0, -0.5]]) expect(sse(d.pts, f.m + dm, f.b + db)).toBeGreaterThan(sse(d.pts, f.m, f.b));
+    }
+    expect(Math.abs(leastSquares(DATASETS[2].pts).r)).toBeLessThan(0.3);
+    // Each model-builder scenario is exactly linear, so a perfect fit exists.
+    for (const s of SCENARIOS) expect(sse(s.data, leastSquares(s.data).m, leastSquares(s.data).b)).toBeLessThan(1e-9);
+    expect(constantDifferences([2, 5, 8, 11])).toBe(true);
+    expect(constantDifferences([1, 3, 9, 27])).toBe(false);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

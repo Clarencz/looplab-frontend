@@ -14,6 +14,7 @@ import { AreaAccumulator, HillWalker, LinesMeet } from "./systemsCalc";
 import { OddSquares, PrimePattern, RadianWrap } from "./trigProof";
 import { ComplexPlane, DistanceMidpoint, ExtraneousRoot, InequalityLine, LinePair, PlanCompare, QuadRoots } from "@/book/visuals/ch2";
 import { AbsV, ComposeMachine, InverseMirror, LineTests, Piecewise, RateWindow, Transform } from "@/book/visuals/ch3";
+import { BestFit, ModelBuilder, SlopeRate } from "@/book/visuals/ch4";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -75,4 +76,7 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "transform": { component: Transform },
   "abs-v": { component: AbsV },
   "inverse-mirror": { component: InverseMirror },
+  "slope-rate": { component: SlopeRate },
+  "model-builder": { component: ModelBuilder },
+  "best-fit": { component: BestFit },
 };

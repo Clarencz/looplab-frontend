@@ -30,6 +30,7 @@ import { ChainRule, DerivativeGraph, ESlope, ImplicitTangent, InverseSlope, Moti
 import { AntiderivFamily, ExtremaInterval, LHopital, Linearization, MeanValue, Newton, OptimizeBox, SlidingLadder } from "@/book/visuals/ca1-4";
 import { Accumulation, ArctanArea, LnArea, NetArea, NetChange, Substitution } from "@/book/visuals/ca1-5";
 import { ArcLength, Balance, BetweenCurves, DiskWasher, Shells, WorkSpring } from "@/book/visuals/ca1-6";
+import { CoverUp, ImproperTail, NumericRules, PartsArea, TableCheck, TrigPowers, TrigSubTriangle } from "@/book/visuals/ca2-3";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -178,4 +179,11 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "arc-length": { component: ArcLength },
   "work-spring": { component: WorkSpring },
   "balance": { component: Balance },
+  "parts-area": { component: PartsArea },
+  "trig-powers": { component: TrigPowers },
+  "trig-sub": { component: TrigSubTriangle },
+  "cover-up": { component: CoverUp },
+  "table-check": { component: TableCheck },
+  "numeric-rules": { component: NumericRules },
+  "improper-tail": { component: ImproperTail },
 };

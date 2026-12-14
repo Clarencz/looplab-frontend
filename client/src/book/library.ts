@@ -25,6 +25,7 @@ import { CA1_3 } from "./lessons/ca1-3";
 import { CA1_4 } from "./lessons/ca1-4";
 import { CA1_5 } from "./lessons/ca1-5";
 import { CA1_6 } from "./lessons/ca1-6";
+import { CA2_3 } from "./lessons/ca2-3";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -1329,9 +1330,71 @@ export const BOOKS: Book[] = [
     chapters: [
       { n: 1, title: "Integration", sameAs: "CA1 ch. 5" },
       { n: 2, title: "Applications of Integration", sameAs: "CA1 ch. 6" },
-      ...chapters(["Techniques of Integration", "Introduction to Differential Equations", "Sequences and Series", "Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
+      {
+        n: 3,
+        title: "Techniques of Integration",
+        sections: sections(
+          "calc2",
+          3,
+          `${OS}/calculus-volume-2`,
+          [
+            [
+              "3-1-integration-by-parts",
+              "Integration by Parts",
+              ["Recognize when to use integration by parts", "Use the integration-by-parts formula to solve integration problems", "Use the integration-by-parts formula for definite integrals"],
+            ],
+            [
+              "3-2-trigonometric-integrals",
+              "Trigonometric Integrals",
+              [
+                "Solve integration problems involving products and powers of sin x and cos x",
+                "Solve integration problems involving products and powers of tan x and sec x",
+                "Use reduction formulas to solve trigonometric integrals",
+              ],
+            ],
+            ["3-3-trigonometric-substitution", "Trigonometric Substitution", ["Solve integration problems involving the square root of a sum or difference of two squares"]],
+            [
+              "3-4-partial-fractions",
+              "Partial Fractions",
+              [
+                "Integrate a rational function using the method of partial fractions",
+                "Recognize simple linear factors in a rational function",
+                "Recognize repeated linear factors in a rational function",
+                "Recognize quadratic factors in a rational function",
+              ],
+            ],
+            [
+              "3-5-other-strategies-for-integration",
+              "Other Strategies for Integration",
+              ["Use a table of integrals to solve integration problems", "Use a computer algebra system (CAS) to solve integration problems"],
+            ],
+            [
+              "3-6-numerical-integration",
+              "Numerical Integration",
+              [
+                "Approximate the value of a definite integral by using the midpoint and trapezoidal rules",
+                "Determine the absolute and relative error in using a numerical integration technique",
+                "Estimate the absolute and relative error using an error-bound formula",
+                "Recognize when the midpoint and trapezoidal rules over- or underestimate the true value of an integral",
+                "Use Simpson's rule to approximate the value of a definite integral to a given accuracy",
+              ],
+            ],
+            [
+              "3-7-improper-integrals",
+              "Improper Integrals",
+              [
+                "Evaluate an integral over an infinite interval",
+                "Evaluate an integral over a closed interval with an infinite discontinuity within the interval",
+                "Use the comparison theorem to determine whether a definite integral is convergent",
+              ],
+            ],
+          ],
+          "CA2",
+        ),
+      },
+      ...chapters(["Introduction to Differential Equations", "Sequences and Series", "Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
         ...c,
-        n: c.n + 2,
+        n: c.n + 3,
       })),
     ],
   },
@@ -1408,7 +1471,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5, ...CA1_6 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5, ...CA1_6, ...CA2_3 };
 
 export interface SectionRef {
   book: Book;

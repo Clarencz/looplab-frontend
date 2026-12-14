@@ -22,6 +22,7 @@ import { DFUNCS, IMPLICIT, MOTIONS, deriv } from "./visuals/ca1-3";
 import { NEWTONS, newton, rootsOn } from "./visuals/ca1-4";
 import { simpson } from "./visuals/ca1-5";
 import { chordLength } from "./visuals/ca1-6";
+import { COVERS, PARTS, RULEFUNCS, TABLE, midpointRule, partsAreas, simpsonRule, spikeArea, tailArea, trapezoidRule, trigStrategy } from "./visuals/ca2-3";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -427,5 +428,32 @@ describe("instrument maths", () => {
     expect(expandBinomials(3, 2)).toBe("x² + 5x + 6");
     expect(expandBinomials(5, -5)).toBe("x² − 25");
     expect(expandBinomials(-1, 0)).toBe("x² − x");
+  });
+  it("checks the integration-technique instruments", () => {
+    for (const q of PARTS) {
+      const { udv, vdu, uv } = partsAreas(q, q.b[1]);
+      expect(udv + vdu).toBeCloseTo(uv, 8);
+    }
+    expect(trigStrategy(2, 3)).toMatch(/cos power odd/);
+    expect(trigStrategy(3, 2)).toMatch(/sin power odd/);
+    expect(trigStrategy(2, 2)).toMatch(/both even/);
+    for (const c of COVERS) for (const { p, A } of c.poles) expect(c.f(p + 1e-7) * 1e-7).toBeCloseTo(A, 5);
+    for (const t of TABLE)
+      for (const a of [0.7, 2]) {
+        const x = (t.dom[0] + t.dom[1]) / 2 + 0.1;
+        if (Math.abs(x) >= a && t.entry.includes("√")) continue;
+        const d = (t.F(x + 1e-5, a) - t.F(x - 1e-5, a)) / 2e-5;
+        expect(d).toBeCloseTo(t.f(x, a), 5);
+      }
+    const sq = (x: number) => x * x;
+    expect(midpointRule(sq, 0, 2, 2)).toBe(2.5);
+    expect(trapezoidRule(sq, 0, 2, 2)).toBe(3);
+    expect(trapezoidRule(sq, 0, 2, 4) - 8 / 3).toBeCloseTo(1 / 12, 12);
+    expect(simpsonRule((x) => x ** 3, 0, 2, 2)).toBeCloseTo(4, 12);
+    expect(simpsonRule(Math.sin, 0, Math.PI, 2)).toBeCloseTo((2 * Math.PI) / 3, 12);
+    for (const r of RULEFUNCS) expect(simpsonRule(r.f, r.a, r.b, 400)).toBeCloseTo(r.exact, 9);
+    expect(tailArea(2, 1e9)).toBeCloseTo(1, 8);
+    expect(tailArea(1, Math.E)).toBeCloseTo(1, 12);
+    expect(spikeArea(0.5, 1e-12)).toBeCloseTo(2, 5);
   });
 });

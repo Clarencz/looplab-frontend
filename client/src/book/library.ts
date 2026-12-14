@@ -21,6 +21,7 @@ import { AT12 } from "./lessons/at12";
 import { AT13 } from "./lessons/at13";
 import { CA1_1 } from "./lessons/ca1-1";
 import { CA1_2 } from "./lessons/ca1-2";
+import { CA1_3 } from "./lessons/ca1-3";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -968,7 +969,97 @@ export const BOOKS: Book[] = [
           "CA1",
         ),
       },
-      ...chapters(["Derivatives", "Applications of Derivatives", "Integration", "Applications of Integration"]).map((c) => ({ ...c, n: c.n + 2 })),
+      {
+        n: 3,
+        title: "Derivatives",
+        sections: sections(
+          "calc1",
+          3,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "3-1-defining-the-derivative",
+              "Defining the Derivative",
+              [
+                "Recognize the meaning of the tangent to a curve at a point",
+                "Calculate the slope of a tangent line",
+                "Identify the derivative as the limit of a difference quotient",
+                "Calculate the derivative of a given function at a point",
+                "Describe the velocity as a rate of change",
+                "Explain the difference between average velocity and instantaneous velocity",
+                "Estimate the derivative from a table of values",
+              ],
+            ],
+            [
+              "3-2-the-derivative-as-a-function",
+              "The Derivative as a Function",
+              [
+                "Define the derivative function of a given function",
+                "Graph a derivative function from the graph of a given function",
+                "State the connection between derivatives and continuity",
+                "Describe three conditions for when a function does not have a derivative",
+                "Explain the meaning of a higher-order derivative",
+              ],
+            ],
+            [
+              "3-3-differentiation-rules",
+              "Differentiation Rules",
+              [
+                "State the constant, constant multiple, and power rules",
+                "Apply the sum and difference rules to combine derivatives",
+                "Use the product rule for finding the derivative of a product of functions",
+                "Use the quotient rule for finding the derivative of a quotient of functions",
+                "Extend the power rule to functions with negative exponents",
+                "Combine the differentiation rules to find the derivative of a polynomial or rational function",
+              ],
+            ],
+            [
+              "3-4-derivatives-as-rates-of-change",
+              "Derivatives as Rates of Change",
+              [
+                "Determine a new value of a quantity from the old value and the amount of change",
+                "Calculate the average rate of change and explain how it differs from the instantaneous rate of change",
+                "Apply rates of change to displacement, velocity, and acceleration of an object moving along a straight line",
+                "Predict the future population from the present value and the population growth rate",
+                "Use derivatives to calculate marginal cost and revenue in a business situation",
+              ],
+            ],
+            [
+              "3-5-derivatives-of-trigonometric-functions",
+              "Derivatives of Trigonometric Functions",
+              ["Find the derivatives of the sine and cosine function", "Find the derivatives of the standard trigonometric functions", "Calculate the higher-order derivatives of the sine and cosine"],
+            ],
+            [
+              "3-6-the-chain-rule",
+              "The Chain Rule",
+              [
+                "State the chain rule for the composition of two functions",
+                "Apply the chain rule together with the power rule",
+                "Apply the chain rule and the product/quotient rules correctly in combination when both are necessary",
+                "Recognize the chain rule for a composition of three or more functions",
+                "Describe the proof of the chain rule",
+              ],
+            ],
+            [
+              "3-7-derivatives-of-inverse-functions",
+              "Derivatives of Inverse Functions",
+              ["Calculate the derivative of an inverse function", "Recognize the derivatives of the standard inverse trigonometric functions"],
+            ],
+            [
+              "3-8-implicit-differentiation",
+              "Implicit Differentiation",
+              ["Find the derivative of a complicated function by using implicit differentiation", "Use implicit differentiation to determine the equation of a tangent line"],
+            ],
+            [
+              "3-9-derivatives-of-exponential-and-logarithmic-functions",
+              "Derivatives of Exponential and Logarithmic Functions",
+              ["Find the derivative of exponential functions", "Find the derivative of logarithmic functions", "Use logarithmic differentiation to determine the derivative of a function"],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      ...chapters(["Applications of Derivatives", "Integration", "Applications of Integration"]).map((c) => ({ ...c, n: c.n + 3 })),
     ],
   },
   {
@@ -1062,7 +1153,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3 };
 
 export interface SectionRef {
   book: Book;

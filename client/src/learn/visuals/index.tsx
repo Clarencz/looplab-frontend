@@ -26,6 +26,7 @@ import { Ellipse, Hyperbola, ParabolaFocus, PolarConic, RotatedConic } from "@/b
 import { ArithGeo, Counting, DiceGrid, Pascal, SequencePlot, SeriesSum } from "@/book/visuals/ch13";
 import { Hyperbolic, PowerRace } from "@/book/visuals/ca1-1";
 import { AreaRects, EpsilonDelta, LimitProbe, SecantTangent, Squeeze } from "@/book/visuals/ca1-2";
+import { ChainRule, DerivativeGraph, ESlope, ImplicitTangent, InverseSlope, Motion, ProductRule } from "@/book/visuals/ca1-3";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -147,4 +148,11 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "limit-probe": { component: LimitProbe },
   "squeeze": { component: Squeeze },
   "epsilon-delta": { component: EpsilonDelta },
+  "derivative-graph": { component: DerivativeGraph },
+  "product-rule": { component: ProductRule },
+  "motion": { component: Motion },
+  "chain-rule": { component: ChainRule },
+  "inverse-slope": { component: InverseSlope },
+  "implicit-tangent": { component: ImplicitTangent },
+  "e-slope": { component: ESlope },
 };

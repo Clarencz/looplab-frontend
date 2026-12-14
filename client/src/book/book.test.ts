@@ -18,6 +18,7 @@ import { classifyConic, rotationAngle } from "./visuals/ch12";
 import { EVENTS, SEQS, nCr, nPr, pascalRow, terms } from "./visuals/ch13";
 import { crossover } from "./visuals/ca1-1";
 import { PROBES, largestDelta, riemann } from "./visuals/ca1-2";
+import { DFUNCS, IMPLICIT, MOTIONS, deriv } from "./visuals/ca1-3";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -356,6 +357,19 @@ describe("instrument maths", () => {
     const jump = PROBES[2];
     expect(jump.f(-1e-6)).toBe(-1);
     expect(jump.f(1e-6)).toBe(1);
+  });
+  it("keeps every derivative instrument consistent with numerical differentiation", () => {
+    for (const q of DFUNCS.slice(0, 4)) for (const x of [-1.3, 0.4, 1.1]) expect(q.d(x)).toBeCloseTo(deriv(q.f, x), 5);
+    for (const m of MOTIONS) for (const t of [0.3, 1.7]) {
+      expect(m.v(t)).toBeCloseTo(deriv(m.s, t), 4);
+      expect(m.a(t)).toBeCloseTo(deriv(m.v, t), 4);
+    }
+    // Implicit slopes agree with the parametrised curves' dy/dx.
+    for (const c of IMPLICIT) for (const t of [0.7, 1.9]) {
+      const [x, y] = c.p(t);
+      const [dx, dy] = [deriv((u) => c.p(u)[0], t), deriv((u) => c.p(u)[1], t)];
+      expect(c.slope(x, y)).toBeCloseTo(dy / dx, 3);
+    }
   });
   it("finds where exponentials overtake powers", () => {
     expect(crossover(2, 10)).toBe(59);

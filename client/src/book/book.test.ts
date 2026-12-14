@@ -17,6 +17,7 @@ import { SYSTEMS, det, inverse2, matMul, rowReduce } from "./visuals/ch11";
 import { classifyConic, rotationAngle } from "./visuals/ch12";
 import { EVENTS, SEQS, nCr, nPr, pascalRow, terms } from "./visuals/ch13";
 import { crossover } from "./visuals/ca1-1";
+import { PROBES, largestDelta, riemann } from "./visuals/ca1-2";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -140,6 +141,7 @@ describe("book lessons", () => {
     refused("at63-e3", "log_3(81)");
     refused("at72-e3", "sin(pi/3)");
     refused("at83-e3", "sin^-1(1/2)");
+    expect(checkExercise(ex("ca125-e2"), "ε/4").correct).toBe(true);
     refused("at91-e1", "tan(x)cos(x)");
     expect(checkExercise(ex("at103-e4"), "3/sin(θ)").correct).toBe(true);
     expect(checkExercise(ex("at103-e4"), "3csc(theta)").correct).toBe(true);
@@ -344,6 +346,16 @@ describe("instrument maths", () => {
     expect(count("sum = 7")).toBe(6);
     expect(count("even sum or sum > 9")).toBe(20);
     expect(count("at least one 6") + count("no 6 at all")).toBe(36);
+  });
+  it("sums rectangles, probes limits and finds deltas", () => {
+    expect(riemann((x) => x * x, 0, 2, 4, "left")).toBeCloseTo(1.75);
+    expect(riemann((x) => x * x, 0, 2, 2000, "mid")).toBeCloseTo(8 / 3, 5);
+    expect(largestDelta((x) => 3 * x - 1, 2, 5, 0.3)).toBeCloseTo(0.1, 2);
+    const sinc = PROBES[0];
+    expect(sinc.f(1e-4)).toBeCloseTo(1, 6);
+    const jump = PROBES[2];
+    expect(jump.f(-1e-6)).toBe(-1);
+    expect(jump.f(1e-6)).toBe(1);
   });
   it("finds where exponentials overtake powers", () => {
     expect(crossover(2, 10)).toBe(59);

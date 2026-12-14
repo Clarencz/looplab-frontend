@@ -20,6 +20,7 @@ import { AT11 } from "./lessons/at11";
 import { AT12 } from "./lessons/at12";
 import { AT13 } from "./lessons/at13";
 import { CA1_1 } from "./lessons/ca1-1";
+import { CA1_2 } from "./lessons/ca1-2";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -896,7 +897,78 @@ export const BOOKS: Book[] = [
           "CA1",
         ),
       },
-      ...chapters(["Limits", "Derivatives", "Applications of Derivatives", "Integration", "Applications of Integration"]).map((c) => ({ ...c, n: c.n + 1 })),
+      {
+        n: 2,
+        title: "Limits",
+        sections: sections(
+          "calc1",
+          2,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "2-1-a-preview-of-calculus",
+              "A Preview of Calculus",
+              [
+                "Describe the tangent problem and how it led to the idea of a derivative",
+                "Explain how the idea of a limit is involved in solving the tangent problem",
+                "Recognize a tangent to a curve at a point as the limit of secant lines",
+                "Identify instantaneous velocity as the limit of average velocity over a small time interval",
+                "Describe the area problem and how it was solved by the integral",
+                "Explain how the idea of a limit is involved in solving the area problem",
+                "Recognize how the ideas of limit, derivative, and integral led to the studies of infinite series and multivariable calculus",
+              ],
+            ],
+            [
+              "2-2-the-limit-of-a-function",
+              "The Limit of a Function",
+              [
+                "Using correct notation, describe the limit of a function",
+                "Use a table of values to estimate the limit of a function or to identify when the limit does not exist",
+                "Use a graph to estimate the limit of a function or to identify when the limit does not exist",
+                "Define one-sided limits and provide examples",
+                "Explain the relationship between one-sided and two-sided limits",
+                "Using correct notation, describe an infinite limit",
+                "Define a vertical asymptote",
+              ],
+            ],
+            [
+              "2-3-the-limit-laws",
+              "The Limit Laws",
+              [
+                "Recognize the basic limit laws",
+                "Use the limit laws to evaluate the limit of a function",
+                "Evaluate the limit of a function by factoring",
+                "Use the limit laws to evaluate the limit of a polynomial or rational function",
+                "Evaluate the limit of a function by factoring or by using conjugates",
+                "Evaluate the limit of a function by using the squeeze theorem",
+              ],
+            ],
+            [
+              "2-4-continuity",
+              "Continuity",
+              [
+                "Explain the three conditions for continuity at a point",
+                "Describe three kinds of discontinuities",
+                "Define continuity on an interval",
+                "State the theorem for limits of composite functions",
+                "Provide an example of the intermediate value theorem",
+              ],
+            ],
+            [
+              "2-5-the-precise-definition-of-a-limit",
+              "The Precise Definition of a Limit",
+              [
+                "Describe the epsilon-delta definition of a limit",
+                "Apply the epsilon-delta definition to find the limit of a function",
+                "Describe the epsilon-delta definitions of one-sided limits and infinite limits",
+                "Use the epsilon-delta definition to prove the limit laws",
+              ],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      ...chapters(["Derivatives", "Applications of Derivatives", "Integration", "Applications of Integration"]).map((c) => ({ ...c, n: c.n + 2 })),
     ],
   },
   {
@@ -990,7 +1062,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2 };
 
 export interface SectionRef {
   book: Book;

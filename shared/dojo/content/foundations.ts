@@ -157,7 +157,7 @@ export const foundations: DojoDef = {
               ],
               solution: `${eq} = (x ${signed(-r1)})(x ${signed(-r2)}), so x = ${r1} or x = ${r2}.`,
               canonical: `${r1}, ${r2}`,
-              starter: `(${-b} + sqrt(${b}^2 - 4*${p(c)})) / 2`,
+              starter: `(${-b} + sqrt((${b})^2 - 4*${p(c)})) / 2`,
             };
           }
         ),

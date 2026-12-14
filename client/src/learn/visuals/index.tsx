@@ -16,6 +16,7 @@ import { ComplexPlane, DistanceMidpoint, ExtraneousRoot, InequalityLine, LinePai
 import { AbsV, ComposeMachine, InverseMirror, LineTests, Piecewise, RateWindow, Transform } from "@/book/visuals/ch3";
 import { BestFit, ModelBuilder, SlopeRate } from "@/book/visuals/ch4";
 import { Asymptotes, EndBehavior, Multiplicity, SyntheticDivision, Variation, VertexForm, ZeroHunt } from "@/book/visuals/ch5";
+import { CompoundInterest, ExpFit, ExpGraph, ExpSolve, GrowthModels, LogGraph, LogRuler, SlideRule } from "@/book/visuals/ch6";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -87,4 +88,12 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "zero-hunt": { component: ZeroHunt },
   "asymptotes": { component: Asymptotes },
   "variation": { component: Variation },
+  "compound-interest": { component: CompoundInterest },
+  "exp-graph": { component: ExpGraph },
+  "log-ruler": { component: LogRuler },
+  "log-graph": { component: LogGraph },
+  "slide-rule": { component: SlideRule },
+  "exp-solve": { component: ExpSolve },
+  "growth-models": { component: GrowthModels },
+  "exp-fit": { component: ExpFit },
 };

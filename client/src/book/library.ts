@@ -11,6 +11,7 @@ import { AT2 } from "./lessons/at2";
 import { AT3 } from "./lessons/at3";
 import { AT4 } from "./lessons/at4";
 import { AT5 } from "./lessons/at5";
+import { AT6 } from "./lessons/at6";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -376,8 +377,60 @@ export const BOOKS: Book[] = [
           ["5-8-modeling-using-variation", "Modeling Using Variation", ["Solve direct variation problems", "Solve inverse variation problems", "Solve problems involving joint variation"]],
         ]),
       },
+      {
+        n: 6,
+        title: "Exponential and Logarithm Functions",
+        sections: sections("at", 6, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "6-1-exponential-functions",
+            "Exponential Functions",
+            ["Evaluate exponential functions", "Find the equation of an exponential function", "Use compound interest formulas", "Evaluate exponential functions with base e"],
+          ],
+          ["6-2-graphs-of-exponential-functions", "Graphs of Exponential Functions", ["Graph exponential functions", "Graph exponential functions using transformations"]],
+          [
+            "6-3-logarithmic-functions",
+            "Logarithmic Functions",
+            ["Convert from logarithmic to exponential form", "Convert from exponential to logarithmic form", "Evaluate logarithms", "Use common logarithms", "Use natural logarithms"],
+          ],
+          ["6-4-graphs-of-logarithmic-functions", "Graphs of Logarithmic Functions", ["Identify the domain of a logarithmic function", "Graph logarithmic functions"]],
+          [
+            "6-5-logarithmic-properties",
+            "Logarithmic Properties",
+            [
+              "Use the product rule for logarithms",
+              "Use the quotient rule for logarithms",
+              "Use the power rule for logarithms",
+              "Expand logarithmic expressions",
+              "Condense logarithmic expressions",
+              "Use the change-of-base formula for logarithms",
+            ],
+          ],
+          [
+            "6-6-exponential-and-logarithmic-equations",
+            "Exponential and Logarithmic Equations",
+            [
+              "Use like bases to solve exponential equations",
+              "Use logarithms to solve exponential equations",
+              "Use the definition of a logarithm to solve logarithmic equations",
+              "Use the one-to-one property of logarithms to solve logarithmic equations",
+              "Solve applied problems involving exponential and logarithmic equations",
+            ],
+          ],
+          [
+            "6-7-exponential-and-logarithmic-models",
+            "Exponential and Logarithmic Models",
+            [
+              "Model exponential growth and decay",
+              "Use Newton's Law of Cooling",
+              "Use logistic-growth models",
+              "Choose an appropriate model for data",
+              "Express an exponential model in base e",
+            ],
+          ],
+          ["6-8-fitting-exponential-models-to-data", "Fitting Exponential Models to Data", ["Build an exponential model from data", "Build a logarithmic model from data", "Build a logistic model from data"]],
+        ]),
+      },
       ...chapters([
-        "Exponential and Logarithm Functions",
         "The Unit Circle: Sine and Cosine Functions",
         "Periodic Functions",
         "Trigonometric Identities and Equations",
@@ -385,7 +438,7 @@ export const BOOKS: Book[] = [
         "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 5 })),
+      ]).map((c) => ({ ...c, n: c.n + 6 })),
     ],
   },
   {
@@ -490,7 +543,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6 };
 
 export interface SectionRef {
   book: Book;

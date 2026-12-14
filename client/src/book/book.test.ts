@@ -8,6 +8,7 @@ import { expandBinomials, factorPairs, largestSquareFactor, standardForm } from 
 import { RELATIONS, PIECEWISE, absEquation, avgRate, piecewiseAt, transformText } from "./visuals/ch3";
 import { DATASETS, SCENARIOS, constantDifferences, leastSquares, sse } from "./visuals/ch4";
 import { HUNTS, negateX, polyEval, polyText, rationalCandidates, signChanges, synth } from "./visuals/ch5";
+import { EXP_DATA, compound, fitExponential, fitLogarithmic, logb } from "./visuals/ch6";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -126,6 +127,11 @@ describe("book lessons", () => {
     expect(checkExercise(ex("at37-e6"), "(x+4)^(1/3)").correct).toBe(true);
     expect(checkExercise(ex("at37-e5"), "y = (x-5)/2").correct).toBe(true);
     refused("at51-e3", "x² − 4x + 7");
+    refused("at63-e3", "log_3(81)");
+    refused("at65-e4", "ln(x^2y/z)");
+    refused("at65-e5", "3log(x) - log(y)");
+    expect(checkExercise(ex("at62-e6"), "-2^x + 4").correct).toBe(true);
+    expect(checkExercise(ex("at65-e6"), "log_5(30)").correct).toBe(true);
     refused("at54-e3", "(x^3-7x-6)/(x-3)");
     expect(checkExercise(ex("at55-e6"), "2x^3 - 4x^2 - 10x + 12").correct).toBe(true);
     expect(checkExercise(ex("at57-e2"), "∛((5-x)/2)").correct).toBe(true);
@@ -228,6 +234,20 @@ describe("instrument maths", () => {
     expect(signChanges(negateX([1, -3, 2, -1, 5]))).toBe(0);
     // Every hunt preset has at least one rational zero among its candidates.
     for (const h of HUNTS) expect(rationalCandidates(h).some((c) => Math.abs(polyEval(h, c)) < 1e-9)).toBe(true);
+  });
+  it("compounds interest and fits exponential and log models", () => {
+    expect(compound(1000, 1, 1, 1)).toBeCloseTo(2000);
+    expect(compound(1000, 1, Infinity, 1)).toBeCloseTo(1000 * Math.E);
+    expect(compound(1000, 1, 1e6, 1)).toBeLessThan(compound(1000, 1, Infinity, 1));
+    expect(logb(2, 32)).toBeCloseTo(5);
+    const e = fitExponential([[0, 5], [1, 7.5], [2, 11.25]]);
+    expect(e.a).toBeCloseTo(5);
+    expect(e.b).toBeCloseTo(1.5);
+    const l = fitLogarithmic([[1, 20], [Math.E, 32], [Math.E ** 2, 44]]);
+    expect(l.a).toBeCloseTo(20);
+    expect(l.b).toBeCloseTo(12);
+    expect(fitExponential(EXP_DATA[0].pts).r).toBeGreaterThan(0.99);
+    expect(fitLogarithmic(EXP_DATA[1].pts).r).toBeGreaterThan(0.99);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

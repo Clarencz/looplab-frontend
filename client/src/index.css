@@ -618,28 +618,6 @@
   color: var(--t-red);
 }
 
-/* Ticker */
-.t-ticker-track {
-  display: inline-flex;
-  animation: t-ticker 60s linear infinite;
-}
-.t-ticker:hover .t-ticker-track {
-  animation-play-state: paused;
-}
-@keyframes t-ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .t-ticker-track {
-    animation: none;
-  }
-}
-
 /* Lesson markup and the picture kit, re-inked for the dark */
 .term .mk-code {
   background: #1b2017;

@@ -1,12 +1,9 @@
 /**
- * The terminal shell: command line on top, a ticker of your own learning
- * (mastery per section, moving as you solve), the workspace, and a key bar.
+ * The terminal shell: command line on top, the workspace, and a key bar.
  */
-import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { useLearnProgress } from "@/contexts/LearnProgressContext";
-import { useBookProgress, sectionMastery } from "@/book/BookProgressContext";
-import { LESSONS, SECTIONS, isWrittenSection } from "@/book/library";
+import { useBookProgress } from "@/book/BookProgressContext";
 import { CommandBar } from "./CommandBar";
 
 export interface Hotkey {
@@ -15,55 +12,12 @@ export interface Hotkey {
   run: () => void;
 }
 
-const pct = (v: number) => `${Math.round(v * 100)}%`;
 const clock = (d: Date) => d.toTimeString().slice(0, 8);
 function since(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000));
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   return `${h ? `${h}:` : ""}${String(m).padStart(h ? 2 : 1, "0")}:${String(s % 60).padStart(2, "0")}`;
-}
-
-/** Predict ids in the books and their answers, for an honest accuracy figure. */
-const BOOK_PREDICTS = Object.values(LESSONS).flatMap((l) => l.blocks.flatMap((b) => (b.t === "predict" ? [[b.id, b.answer] as const] : [])));
-
-function Ticker() {
-  const { solved, baseline, solvedCount, totalExercises } = useBookProgress();
-  const { predictions } = useLearnProgress();
-  const items = useMemo(() => {
-    const out: { label: string; value: string; delta?: number }[] = [];
-    for (const r of SECTIONS) {
-      if (!isWrittenSection(r.section.id)) continue;
-      const m = sectionMastery(solved, r.section.id);
-      out.push({ label: r.section.code, value: pct(m), delta: m - (baseline.mastery[r.section.id] ?? 0) });
-    }
-    const made = BOOK_PREDICTS.filter(([id]) => id in predictions);
-    const right = made.filter(([id, a]) => predictions[id] === a).length;
-    out.push({ label: "SOLVED", value: `${solvedCount}/${totalExercises}` });
-    out.push({ label: "PREDICT HIT", value: made.length ? `${right}/${made.length}` : "—" });
-    return out;
-  }, [solved, baseline, predictions, solvedCount, totalExercises]);
-
-  const row = (dup: boolean) => (
-    <span className="inline-flex" aria-hidden={dup}>
-      {items.map((it) => (
-        <span key={it.label} className="inline-flex items-baseline gap-1.5 border-r border-[color:var(--t-line)] px-3">
-          <span className="font-semibold text-[color:var(--t-text)]">{it.label}</span>
-          <span className="text-[color:var(--t-amber)]">{it.value}</span>
-          {it.delta !== undefined &&
-            (it.delta > 0 ? <span className="t-up">▲{Math.round(it.delta * 100)}</span> : <span className="text-[color:var(--t-dim)]">■ 0</span>)}
-        </span>
-      ))}
-    </span>
-  );
-  return (
-    <div className="t-ticker t-mono h-6 overflow-hidden whitespace-nowrap border-b border-[color:var(--t-line)] bg-[#0d100b] text-[0.68rem] leading-6" aria-label="Your progress ticker">
-      <div className="t-ticker-track">
-        {row(false)}
-        {row(true)}
-      </div>
-    </div>
-  );
 }
 
 function Help({ onClose, hotkeys }: { onClose: () => void; hotkeys: Hotkey[] }) {
@@ -178,7 +132,6 @@ export function TerminalShell({ children, section, hotkeys = [], status }: { chi
           <span className="text-[color:var(--t-lime)]">{clock(now)}</span>
         </div>
       </header>
-      <Ticker />
       <main className="min-h-0 flex-1">{children}</main>
       <footer className="t-mono flex h-7 shrink-0 items-center gap-4 overflow-x-auto whitespace-nowrap border-t border-[color:var(--t-line)] bg-[color:var(--t-bar)] px-3 text-[0.66rem] text-[color:var(--t-dim)]">
         {[{ key: "/", label: "CMD" }, ...hotkeys, { key: "L", label: "LIBRARY" }, { key: "?", label: "HELP" }].map((h) => (

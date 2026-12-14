@@ -24,6 +24,15 @@ import { ComplexPolar, LawOfCosines, LawOfSines, Parametric, PolarGraph, PolarPo
 import { MatrixGrid, NonlinearSystem, PartialFractions, RowReduce, System2 } from "@/book/visuals/ch11";
 import { Ellipse, Hyperbola, ParabolaFocus, PolarConic, RotatedConic } from "@/book/visuals/ch12";
 import { ArithGeo, Counting, DiceGrid, Pascal, SequencePlot, SeriesSum } from "@/book/visuals/ch13";
+import { Hyperbolic, PowerRace } from "@/book/visuals/ca1-1";
+import { AreaRects, EpsilonDelta, LimitProbe, SecantTangent, Squeeze } from "@/book/visuals/ca1-2";
+import { ChainRule, DerivativeGraph, ESlope, ImplicitTangent, InverseSlope, Motion, ProductRule } from "@/book/visuals/ca1-3";
+import { AntiderivFamily, ExtremaInterval, LHopital, Linearization, MeanValue, Newton, OptimizeBox, SlidingLadder } from "@/book/visuals/ca1-4";
+import { Accumulation, ArctanArea, LnArea, NetArea, NetChange, Substitution } from "@/book/visuals/ca1-5";
+import { ArcLength, Balance, BetweenCurves, DiskWasher, Shells, WorkSpring } from "@/book/visuals/ca1-6";
+import { CoverUp, ImproperTail, NumericRules, PartsArea, TableCheck, TrigPowers, TrigSubTriangle } from "@/book/visuals/ca2-3";
+import { Cooling, IntegratingFactor, Logistic, SlopeField, SolutionCheck } from "@/book/visuals/ca2-4";
+import { AlternatingSums, CompareSeries, IntegralTest, PartialSums, RatioRoot, SeqLimit } from "@/book/visuals/ca2-5";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -138,4 +147,56 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "counting": { component: Counting },
   "pascal": { component: Pascal },
   "dice-grid": { component: DiceGrid },
+  "power-race": { component: PowerRace },
+  "hyperbolic": { component: Hyperbolic },
+  "secant-tangent": { component: SecantTangent },
+  "area-rects": { component: AreaRects },
+  "limit-probe": { component: LimitProbe },
+  "squeeze": { component: Squeeze },
+  "epsilon-delta": { component: EpsilonDelta },
+  "derivative-graph": { component: DerivativeGraph },
+  "product-rule": { component: ProductRule },
+  "motion": { component: Motion },
+  "chain-rule": { component: ChainRule },
+  "inverse-slope": { component: InverseSlope },
+  "implicit-tangent": { component: ImplicitTangent },
+  "e-slope": { component: ESlope },
+  "sliding-ladder": { component: SlidingLadder },
+  "linearization": { component: Linearization },
+  "extrema-interval": { component: ExtremaInterval },
+  "mean-value": { component: MeanValue },
+  "optimize-box": { component: OptimizeBox },
+  "lhopital": { component: LHopital },
+  "newton": { component: Newton },
+  "antideriv-family": { component: AntiderivFamily },
+  "net-area": { component: NetArea },
+  "accumulation": { component: Accumulation },
+  "net-change": { component: NetChange },
+  "substitution": { component: Substitution },
+  "ln-area": { component: LnArea },
+  "arctan-area": { component: ArctanArea },
+  "between-curves": { component: BetweenCurves },
+  "disk-washer": { component: DiskWasher },
+  "shells": { component: Shells },
+  "arc-length": { component: ArcLength },
+  "work-spring": { component: WorkSpring },
+  "balance": { component: Balance },
+  "parts-area": { component: PartsArea },
+  "trig-powers": { component: TrigPowers },
+  "trig-sub": { component: TrigSubTriangle },
+  "cover-up": { component: CoverUp },
+  "table-check": { component: TableCheck },
+  "numeric-rules": { component: NumericRules },
+  "improper-tail": { component: ImproperTail },
+  "solution-check": { component: SolutionCheck },
+  "slope-field": { component: SlopeField },
+  "cooling": { component: Cooling },
+  "logistic": { component: Logistic },
+  "integrating-factor": { component: IntegratingFactor },
+  "seq-limit": { component: SeqLimit },
+  "partial-sums": { component: PartialSums },
+  "integral-test": { component: IntegralTest },
+  "compare-series": { component: CompareSeries },
+  "alternating-sums": { component: AlternatingSums },
+  "ratio-root": { component: RatioRoot },
 };

@@ -16,6 +16,15 @@ import { complexRoots, triangle } from "./visuals/ch10";
 import { SYSTEMS, det, inverse2, matMul, rowReduce } from "./visuals/ch11";
 import { classifyConic, rotationAngle } from "./visuals/ch12";
 import { EVENTS, SEQS, nCr, nPr, pascalRow, terms } from "./visuals/ch13";
+import { crossover } from "./visuals/ca1-1";
+import { PROBES, largestDelta, riemann } from "./visuals/ca1-2";
+import { DFUNCS, IMPLICIT, MOTIONS, deriv } from "./visuals/ca1-3";
+import { NEWTONS, newton, rootsOn } from "./visuals/ca1-4";
+import { simpson } from "./visuals/ca1-5";
+import { chordLength } from "./visuals/ca1-6";
+import { COVERS, PARTS, RULEFUNCS, TABLE, midpointRule, partsAreas, simpsonRule, spikeArea, tailArea, trapezoidRule, trigStrategy } from "./visuals/ca2-3";
+import { LINEARS, ODES, coolTime, cooling, euler, logistic, residual, rk4 } from "./visuals/ca2-4";
+import { ALTS, COMPARES, RATIOS, SEQS as LIMIT_SEQS, partialSums, pSeriesSum, settleIndex } from "./visuals/ca2-5";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -52,6 +61,8 @@ describe("library", () => {
     expect(findSectionByCode("AT 1.5")?.section.id).toBe("at-1-5");
     expect(findSectionByCode("at1.6")?.section.id).toBe("at-1-6");
     expect(findSectionByCode("2.4")?.section.id).toBe("at-2-4");
+    expect(findSectionByCode("CA1 1.5")?.section.id).toBe("calc1-1-5");
+    expect(findSectionByCode("calc1 1.2")?.section.id).toBe("calc1-1-2");
     expect(findSectionByCode("mml 1.1")).toBeUndefined();
   });
 });
@@ -137,6 +148,9 @@ describe("book lessons", () => {
     refused("at63-e3", "log_3(81)");
     refused("at72-e3", "sin(pi/3)");
     refused("at83-e3", "sin^-1(1/2)");
+    expect(checkExercise(ex("ca125-e2"), "ε/4").correct).toBe(true);
+    expect(checkExercise(ex("ca1410-e4"), "x^4 - x^2 + x + 7").correct).toBe(true);
+    refused("ca1410-e5", "x^2 + x");
     refused("at91-e1", "tan(x)cos(x)");
     expect(checkExercise(ex("at103-e4"), "3/sin(θ)").correct).toBe(true);
     expect(checkExercise(ex("at103-e4"), "3csc(theta)").correct).toBe(true);
@@ -342,6 +356,52 @@ describe("instrument maths", () => {
     expect(count("even sum or sum > 9")).toBe(20);
     expect(count("at least one 6") + count("no 6 at all")).toBe(36);
   });
+  it("sums rectangles, probes limits and finds deltas", () => {
+    expect(riemann((x) => x * x, 0, 2, 4, "left")).toBeCloseTo(1.75);
+    expect(riemann((x) => x * x, 0, 2, 2000, "mid")).toBeCloseTo(8 / 3, 5);
+    expect(largestDelta((x) => 3 * x - 1, 2, 5, 0.3)).toBeCloseTo(0.1, 2);
+    const sinc = PROBES[0];
+    expect(sinc.f(1e-4)).toBeCloseTo(1, 6);
+    const jump = PROBES[2];
+    expect(jump.f(-1e-6)).toBe(-1);
+    expect(jump.f(1e-6)).toBe(1);
+  });
+  it("keeps every derivative instrument consistent with numerical differentiation", () => {
+    for (const q of DFUNCS.slice(0, 4)) for (const x of [-1.3, 0.4, 1.1]) expect(q.d(x)).toBeCloseTo(deriv(q.f, x), 5);
+    for (const m of MOTIONS) for (const t of [0.3, 1.7]) {
+      expect(m.v(t)).toBeCloseTo(deriv(m.s, t), 4);
+      expect(m.a(t)).toBeCloseTo(deriv(m.v, t), 4);
+    }
+    // Implicit slopes agree with the parametrised curves' dy/dx.
+    for (const c of IMPLICIT) for (const t of [0.7, 1.9]) {
+      const [x, y] = c.p(t);
+      const [dx, dy] = [deriv((u) => c.p(u)[0], t), deriv((u) => c.p(u)[1], t)];
+      expect(c.slope(x, y)).toBeCloseTo(dy / dx, 3);
+    }
+  });
+  it("finds roots and runs Newton's method", () => {
+    expect(rootsOn((x) => 3 * x * x - 6 * x, -1, 3).map((r) => +r.toFixed(6))).toEqual([0, 2]);
+    const xs = newton(NEWTONS[0].f, NEWTONS[0].df, 1, 4);
+    expect(xs[1]).toBe(1.5);
+    expect(xs[4]).toBeCloseTo(Math.SQRT2, 10);
+    const cyc = newton(NEWTONS[2].f, NEWTONS[2].df, 0, 4);
+    expect(cyc).toEqual([0, 1, 0, 1, 0]);
+  });
+  it("integrates numerically", () => {
+    expect(simpson((x) => x * x, 0, 3)).toBeCloseTo(9, 10);
+    expect(simpson(Math.sin, 0, Math.PI)).toBeCloseTo(2, 8);
+    expect(simpson((t) => 1 / t, 1, Math.E)).toBeCloseTo(1, 8);
+    expect(simpson((t) => 1 / (1 + t * t), 0, 1)).toBeCloseTo(Math.PI / 4, 8);
+    expect(simpson((t) => Math.abs(t * t - 4 * t + 3), 0, 4, 4000)).toBeCloseTo(4, 3);
+  });
+  it("approximates arc length by chords", () => {
+    expect(chordLength((x) => 2 * x, 0, 3, 1)).toBeCloseTo(3 * Math.sqrt(5), 10);
+    expect(chordLength((x) => (2 / 3) * x ** 1.5, 0, 3, 2000)).toBeCloseTo(14 / 3, 5);
+  });
+  it("finds where exponentials overtake powers", () => {
+    expect(crossover(2, 10)).toBe(59);
+    expect(crossover(2, 4)).toBe(17);
+  });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([
       { x: 1, keep: false },
@@ -370,5 +430,62 @@ describe("instrument maths", () => {
     expect(expandBinomials(3, 2)).toBe("x² + 5x + 6");
     expect(expandBinomials(5, -5)).toBe("x² − 25");
     expect(expandBinomials(-1, 0)).toBe("x² − x");
+  });
+  it("checks the integration-technique instruments", () => {
+    for (const q of PARTS) {
+      const { udv, vdu, uv } = partsAreas(q, q.b[1]);
+      expect(udv + vdu).toBeCloseTo(uv, 8);
+    }
+    expect(trigStrategy(2, 3)).toMatch(/cos power odd/);
+    expect(trigStrategy(3, 2)).toMatch(/sin power odd/);
+    expect(trigStrategy(2, 2)).toMatch(/both even/);
+    for (const c of COVERS) for (const { p, A } of c.poles) expect(c.f(p + 1e-7) * 1e-7).toBeCloseTo(A, 5);
+    for (const t of TABLE)
+      for (const a of [0.7, 2]) {
+        const x = (t.dom[0] + t.dom[1]) / 2 + 0.1;
+        if (Math.abs(x) >= a && t.entry.includes("√")) continue;
+        const d = (t.F(x + 1e-5, a) - t.F(x - 1e-5, a)) / 2e-5;
+        expect(d).toBeCloseTo(t.f(x, a), 5);
+      }
+    const sq = (x: number) => x * x;
+    expect(midpointRule(sq, 0, 2, 2)).toBe(2.5);
+    expect(trapezoidRule(sq, 0, 2, 2)).toBe(3);
+    expect(trapezoidRule(sq, 0, 2, 4) - 8 / 3).toBeCloseTo(1 / 12, 12);
+    expect(simpsonRule((x) => x ** 3, 0, 2, 2)).toBeCloseTo(4, 12);
+    expect(simpsonRule(Math.sin, 0, Math.PI, 2)).toBeCloseTo((2 * Math.PI) / 3, 12);
+    for (const r of RULEFUNCS) expect(simpsonRule(r.f, r.a, r.b, 400)).toBeCloseTo(r.exact, 9);
+    expect(tailArea(2, 1e9)).toBeCloseTo(1, 8);
+    expect(tailArea(1, Math.E)).toBeCloseTo(1, 12);
+    expect(spikeArea(0.5, 1e-12)).toBeCloseTo(2, 5);
+  });
+  it("checks the differential-equation instruments", () => {
+    for (const q of ODES) for (const c of q.cands) expect(residual(q, c, 1.7) < 0.01, `${q.eq} / ${c.name}`).toBe(c.ok);
+    const e = euler((_x, y) => y, 0, 1, 0.5, 1);
+    expect(e.at(-1)).toEqual([1, 2.25]);
+    expect(euler((x, y) => x - y, 0, 1, 0.5, 1).at(-1)![1]).toBeCloseTo(0.5, 12);
+    expect(rk4((_x, y) => y, 0, 1, 1).at(-1)![1]).toBeCloseTo(Math.E, 10);
+    expect(cooling(90, 20, 0.08, 10)).toBeCloseTo(51.45, 2);
+    expect(coolTime(90, 20, 0.08, 60)).toBeCloseTo(Math.log(1.75) / 0.08, 10);
+    expect(coolTime(90, 20, 0.08, 10)).toBeNaN();
+    expect(logistic(5, 0.5, 80, Math.log(15) / 0.5)).toBeCloseTo(40, 8);
+    const lg = rk4((_t, P) => 0.5 * P * (1 - P / 80), 0, 5, 10).at(-1)![1];
+    expect(lg).toBeCloseTo(logistic(5, 0.5, 80, 10), 6);
+    for (const l of LINEARS) {
+      const end = rk4((x, y) => l.Q(x) - l.P(x) * y, l.x0, 2.5, l.x0 + 2).at(-1)!;
+      expect(end[1]).toBeCloseTo(l.sol(end[0], 2.5), 6);
+    }
+  });
+  it("checks the sequence and series instruments", () => {
+    for (const q of LIMIT_SEQS) if (q.L !== null) expect(q.a(1e6)).toBeCloseTo(q.L, 4);
+    expect(settleIndex((n) => n / (n + 1), 1, 0.05)).toBe(20);
+    expect(partialSums((n) => 1 / (n * (n + 1)), 9).at(-1)).toBeCloseTo(0.9, 12);
+    expect(pSeriesSum(2)).toBeCloseTo((Math.PI * Math.PI) / 6, 8);
+    expect(pSeriesSum(4)).toBeCloseTo(Math.PI ** 4 / 90, 10);
+    for (const c of COMPARES) expect(c.fa(1000) / c.fb(1000)).toBeCloseTo(c.L, 2);
+    for (const a of ALTS) expect(partialSums((n) => (-1) ** (n + 1) * a.b(n), 200000).at(-1)).toBeCloseTo(a.S, 5);
+    for (const r of RATIOS) if (r.L < 2) expect(r.a(41) / r.a(40)).toBeCloseTo(r.L, 1);
+  });
+  it("never nests a live value inside a coloured span (the markup can't parse it)", () => {
+    for (const [id, l] of Object.entries(LESSONS)) expect(JSON.stringify(l.blocks), id).not.toMatch(/\{\{[A-Za-z]+\|[^}]*\{\{/);
   });
 });

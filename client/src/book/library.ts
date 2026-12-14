@@ -19,6 +19,15 @@ import { AT10 } from "./lessons/at10";
 import { AT11 } from "./lessons/at11";
 import { AT12 } from "./lessons/at12";
 import { AT13 } from "./lessons/at13";
+import { CA1_1 } from "./lessons/ca1-1";
+import { CA1_2 } from "./lessons/ca1-2";
+import { CA1_3 } from "./lessons/ca1-3";
+import { CA1_4 } from "./lessons/ca1-4";
+import { CA1_5 } from "./lessons/ca1-5";
+import { CA1_6 } from "./lessons/ca1-6";
+import { CA2_3 } from "./lessons/ca2-3";
+import { CA2_4 } from "./lessons/ca2-4";
+import { CA2_5 } from "./lessons/ca2-5";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -66,10 +75,10 @@ export interface BookLesson {
 const NC_SA = { name: "CC BY-NC-SA 4.0", url: "https://creativecommons.org/licenses/by-nc-sa/4.0/" };
 const OS = "https://openstax.org/books";
 
-function sections(book: string, ch: number, base: string, list: [string, string, string[]][]): BookSection[] {
+function sections(book: string, ch: number, base: string, list: [string, string, string[]][], codePrefix = book.toUpperCase()): BookSection[] {
   return list.map(([slug, title, objectives], i) => ({
     id: `${book}-${ch}-${i + 1}`,
-    code: `${book.toUpperCase()} ${ch}.${i + 1}`,
+    code: `${codePrefix} ${ch}.${i + 1}`,
     n: `${ch}.${i + 1}`,
     title,
     objectives,
@@ -819,7 +828,497 @@ export const BOOKS: Book[] = [
     url: `${OS}/calculus-volume-1`,
     licence: NC_SA,
     part: "foundations",
-    chapters: chapters(["Functions and Graphs", "Limits", "Derivatives", "Applications of Derivatives", "Integration", "Applications of Integration"]),
+    chapters: [
+      {
+        n: 1,
+        title: "Functions and Graphs",
+        sections: sections(
+          "calc1",
+          1,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "1-1-review-of-functions",
+              "Review of Functions",
+              [
+                "Use functional notation to evaluate a function",
+                "Determine the domain and range of a function",
+                "Draw the graph of a function",
+                "Find the zeros of a function",
+                "Recognize a function from a table of values",
+                "Make new functions from two or more given functions",
+                "Describe the symmetry properties of a function",
+              ],
+            ],
+            [
+              "1-2-basic-classes-of-functions",
+              "Basic Classes of Functions",
+              [
+                "Calculate the slope of a linear function and interpret its meaning",
+                "Recognize the degree of a polynomial",
+                "Find the roots of a quadratic polynomial",
+                "Describe the graphs of basic odd and even polynomial functions",
+                "Identify a rational function",
+                "Describe the graphs of power and root functions",
+                "Explain the difference between algebraic and transcendental functions",
+                "Graph a piecewise-defined function",
+                "Sketch the graph of a function that has been shifted, stretched, or reflected from its initial graph position",
+              ],
+            ],
+            [
+              "1-3-trigonometric-functions",
+              "Trigonometric Functions",
+              [
+                "Convert angle measures between degrees and radians",
+                "Recognize the triangular and circular definitions of the basic trigonometric functions",
+                "Write the basic trigonometric identities",
+                "Identify the graphs and periods of the trigonometric functions",
+                "Describe the shift of a sine or cosine graph from the equation of the function",
+              ],
+            ],
+            [
+              "1-4-inverse-functions",
+              "Inverse Functions",
+              [
+                "Determine the conditions for when a function has an inverse",
+                "Use the horizontal line test to recognize when a function is one-to-one",
+                "Find the inverse of a given function",
+                "Draw the graph of an inverse function",
+                "Evaluate inverse trigonometric functions",
+              ],
+            ],
+            [
+              "1-5-exponential-and-logarithmic-functions",
+              "Exponential and Logarithmic Functions",
+              [
+                "Identify the form of an exponential function",
+                "Explain the difference between the graphs of xᵇ and bˣ",
+                "Recognize the significance of the number e",
+                "Identify the form of a logarithmic function",
+                "Explain the relationship between exponential and logarithmic functions",
+                "Describe how to calculate a logarithm to a different base",
+                "Identify the hyperbolic functions, their graphs, and basic identities",
+              ],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      {
+        n: 2,
+        title: "Limits",
+        sections: sections(
+          "calc1",
+          2,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "2-1-a-preview-of-calculus",
+              "A Preview of Calculus",
+              [
+                "Describe the tangent problem and how it led to the idea of a derivative",
+                "Explain how the idea of a limit is involved in solving the tangent problem",
+                "Recognize a tangent to a curve at a point as the limit of secant lines",
+                "Identify instantaneous velocity as the limit of average velocity over a small time interval",
+                "Describe the area problem and how it was solved by the integral",
+                "Explain how the idea of a limit is involved in solving the area problem",
+                "Recognize how the ideas of limit, derivative, and integral led to the studies of infinite series and multivariable calculus",
+              ],
+            ],
+            [
+              "2-2-the-limit-of-a-function",
+              "The Limit of a Function",
+              [
+                "Using correct notation, describe the limit of a function",
+                "Use a table of values to estimate the limit of a function or to identify when the limit does not exist",
+                "Use a graph to estimate the limit of a function or to identify when the limit does not exist",
+                "Define one-sided limits and provide examples",
+                "Explain the relationship between one-sided and two-sided limits",
+                "Using correct notation, describe an infinite limit",
+                "Define a vertical asymptote",
+              ],
+            ],
+            [
+              "2-3-the-limit-laws",
+              "The Limit Laws",
+              [
+                "Recognize the basic limit laws",
+                "Use the limit laws to evaluate the limit of a function",
+                "Evaluate the limit of a function by factoring",
+                "Use the limit laws to evaluate the limit of a polynomial or rational function",
+                "Evaluate the limit of a function by factoring or by using conjugates",
+                "Evaluate the limit of a function by using the squeeze theorem",
+              ],
+            ],
+            [
+              "2-4-continuity",
+              "Continuity",
+              [
+                "Explain the three conditions for continuity at a point",
+                "Describe three kinds of discontinuities",
+                "Define continuity on an interval",
+                "State the theorem for limits of composite functions",
+                "Provide an example of the intermediate value theorem",
+              ],
+            ],
+            [
+              "2-5-the-precise-definition-of-a-limit",
+              "The Precise Definition of a Limit",
+              [
+                "Describe the epsilon-delta definition of a limit",
+                "Apply the epsilon-delta definition to find the limit of a function",
+                "Describe the epsilon-delta definitions of one-sided limits and infinite limits",
+                "Use the epsilon-delta definition to prove the limit laws",
+              ],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      {
+        n: 3,
+        title: "Derivatives",
+        sections: sections(
+          "calc1",
+          3,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "3-1-defining-the-derivative",
+              "Defining the Derivative",
+              [
+                "Recognize the meaning of the tangent to a curve at a point",
+                "Calculate the slope of a tangent line",
+                "Identify the derivative as the limit of a difference quotient",
+                "Calculate the derivative of a given function at a point",
+                "Describe the velocity as a rate of change",
+                "Explain the difference between average velocity and instantaneous velocity",
+                "Estimate the derivative from a table of values",
+              ],
+            ],
+            [
+              "3-2-the-derivative-as-a-function",
+              "The Derivative as a Function",
+              [
+                "Define the derivative function of a given function",
+                "Graph a derivative function from the graph of a given function",
+                "State the connection between derivatives and continuity",
+                "Describe three conditions for when a function does not have a derivative",
+                "Explain the meaning of a higher-order derivative",
+              ],
+            ],
+            [
+              "3-3-differentiation-rules",
+              "Differentiation Rules",
+              [
+                "State the constant, constant multiple, and power rules",
+                "Apply the sum and difference rules to combine derivatives",
+                "Use the product rule for finding the derivative of a product of functions",
+                "Use the quotient rule for finding the derivative of a quotient of functions",
+                "Extend the power rule to functions with negative exponents",
+                "Combine the differentiation rules to find the derivative of a polynomial or rational function",
+              ],
+            ],
+            [
+              "3-4-derivatives-as-rates-of-change",
+              "Derivatives as Rates of Change",
+              [
+                "Determine a new value of a quantity from the old value and the amount of change",
+                "Calculate the average rate of change and explain how it differs from the instantaneous rate of change",
+                "Apply rates of change to displacement, velocity, and acceleration of an object moving along a straight line",
+                "Predict the future population from the present value and the population growth rate",
+                "Use derivatives to calculate marginal cost and revenue in a business situation",
+              ],
+            ],
+            [
+              "3-5-derivatives-of-trigonometric-functions",
+              "Derivatives of Trigonometric Functions",
+              ["Find the derivatives of the sine and cosine function", "Find the derivatives of the standard trigonometric functions", "Calculate the higher-order derivatives of the sine and cosine"],
+            ],
+            [
+              "3-6-the-chain-rule",
+              "The Chain Rule",
+              [
+                "State the chain rule for the composition of two functions",
+                "Apply the chain rule together with the power rule",
+                "Apply the chain rule and the product/quotient rules correctly in combination when both are necessary",
+                "Recognize the chain rule for a composition of three or more functions",
+                "Describe the proof of the chain rule",
+              ],
+            ],
+            [
+              "3-7-derivatives-of-inverse-functions",
+              "Derivatives of Inverse Functions",
+              ["Calculate the derivative of an inverse function", "Recognize the derivatives of the standard inverse trigonometric functions"],
+            ],
+            [
+              "3-8-implicit-differentiation",
+              "Implicit Differentiation",
+              ["Find the derivative of a complicated function by using implicit differentiation", "Use implicit differentiation to determine the equation of a tangent line"],
+            ],
+            [
+              "3-9-derivatives-of-exponential-and-logarithmic-functions",
+              "Derivatives of Exponential and Logarithmic Functions",
+              ["Find the derivative of exponential functions", "Find the derivative of logarithmic functions", "Use logarithmic differentiation to determine the derivative of a function"],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      {
+        n: 4,
+        title: "Applications of Derivatives",
+        sections: sections(
+          "calc1",
+          4,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "4-1-related-rates",
+              "Related Rates",
+              [
+                "Express changing quantities in terms of derivatives",
+                "Find relationships among the derivatives in a given problem",
+                "Use the chain rule to find the rate of change of one quantity that depends on the rate of change of other quantities",
+              ],
+            ],
+            [
+              "4-2-linear-approximations-and-differentials",
+              "Linear Approximations and Differentials",
+              [
+                "Describe the linear approximation to a function at a point",
+                "Write the linearization of a given function",
+                "Draw a graph that illustrates the use of differentials to approximate the change in a quantity",
+                "Calculate the relative error and percentage error in using a differential approximation",
+              ],
+            ],
+            [
+              "4-3-maxima-and-minima",
+              "Maxima and Minima",
+              [
+                "Define absolute extrema",
+                "Define local extrema",
+                "Explain how to find the critical points of a function over a closed interval",
+                "Describe how to use critical points to locate absolute extrema over a closed interval",
+              ],
+            ],
+            [
+              "4-4-the-mean-value-theorem",
+              "The Mean Value Theorem",
+              ["Explain the meaning of Rolle's theorem", "Describe the significance of the Mean Value Theorem", "State three important consequences of the Mean Value Theorem"],
+            ],
+            [
+              "4-5-derivatives-and-the-shape-of-a-graph",
+              "Derivatives and the Shape of a Graph",
+              [
+                "Explain how the sign of the first derivative affects the shape of a function's graph",
+                "State the first derivative test for critical points",
+                "Use concavity and inflection points to explain how the sign of the second derivative affects the shape of a function's graph",
+                "Explain the concavity test for a function over an open interval",
+                "Explain the relationship between a function and its first and second derivatives",
+                "State the second derivative test for local extrema",
+              ],
+            ],
+            [
+              "4-6-limits-at-infinity-and-asymptotes",
+              "Limits at Infinity and Asymptotes",
+              [
+                "Calculate the limit of a function as x increases or decreases without bound",
+                "Recognize a horizontal asymptote on the graph of a function",
+                "Estimate the end behavior of a function as x increases or decreases without bound",
+                "Recognize an oblique asymptote on the graph of a function",
+                "Analyze a function and its derivatives to draw its graph",
+              ],
+            ],
+            ["4-7-applied-optimization-problems", "Applied Optimization Problems", ["Set up and solve optimization problems in several applied fields"]],
+            [
+              "4-8-lhopitals-rule",
+              "L'Hôpital's Rule",
+              [
+                "Recognize when to apply L'Hôpital's rule",
+                "Identify indeterminate forms produced by quotients, products, subtractions, and powers, and apply L'Hôpital's rule in each case",
+                "Describe the relative growth rates of functions",
+              ],
+            ],
+            [
+              "4-9-newtons-method",
+              "Newton's Method",
+              ["Describe the steps of Newton's method", "Explain what an iterative process means", "Recognize when Newton's method does not work", "Apply iterative processes to various situations"],
+            ],
+            [
+              "4-10-antiderivatives",
+              "Antiderivatives",
+              [
+                "Find the general antiderivative of a given function",
+                "Explain the terms and notation used for an indefinite integral",
+                "State the power rule for integrals",
+                "Use antidifferentiation to solve simple initial-value problems",
+              ],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      {
+        n: 5,
+        title: "Integration",
+        sections: sections(
+          "calc1",
+          5,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "5-1-approximating-areas",
+              "Approximating Areas",
+              [
+                "Use sigma (summation) notation to calculate sums and powers of integers",
+                "Use the sum of rectangular areas to approximate the area under a curve",
+                "Use Riemann sums to approximate area",
+              ],
+            ],
+            [
+              "5-2-the-definite-integral",
+              "The Definite Integral",
+              [
+                "State the definition of the definite integral",
+                "Explain the terms integrand, limits of integration, and variable of integration",
+                "Explain when a function is integrable",
+                "Describe the relationship between the definite integral and net area",
+                "Use geometry and the properties of definite integrals to evaluate them",
+                "Calculate the average value of a function",
+              ],
+            ],
+            [
+              "5-3-the-fundamental-theorem-of-calculus",
+              "The Fundamental Theorem of Calculus",
+              [
+                "Describe the meaning of the Mean Value Theorem for Integrals",
+                "State the meaning of the Fundamental Theorem of Calculus, Part 1",
+                "Use the Fundamental Theorem of Calculus, Part 1, to evaluate derivatives of integrals",
+                "State the meaning of the Fundamental Theorem of Calculus, Part 2",
+                "Use the Fundamental Theorem of Calculus, Part 2, to evaluate definite integrals",
+                "Explain the relationship between differentiation and integration",
+              ],
+            ],
+            [
+              "5-4-integration-formulas-and-the-net-change-theorem",
+              "Integration Formulas and the Net Change Theorem",
+              [
+                "Apply the basic integration formulas",
+                "Explain the significance of the net change theorem",
+                "Use the net change theorem to solve applied problems",
+                "Apply the integrals of odd and even functions",
+              ],
+            ],
+            ["5-5-substitution", "Substitution", ["Use substitution to evaluate indefinite integrals", "Use substitution to evaluate definite integrals"]],
+            [
+              "5-6-integrals-involving-exponential-and-logarithmic-functions",
+              "Integrals Involving Exponential and Logarithmic Functions",
+              ["Integrate functions involving exponential functions", "Integrate functions involving logarithmic functions"],
+            ],
+            [
+              "5-7-integrals-resulting-in-inverse-trigonometric-functions",
+              "Integrals Resulting in Inverse Trigonometric Functions",
+              ["Integrate functions resulting in inverse trigonometric functions"],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      {
+        n: 6,
+        title: "Applications of Integration",
+        sections: sections(
+          "calc1",
+          6,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "6-1-areas-between-curves",
+              "Areas between Curves",
+              [
+                "Determine the area of a region between two curves by integrating with respect to the independent variable",
+                "Find the area of a compound region",
+                "Determine the area of a region between two curves by integrating with respect to the dependent variable",
+              ],
+            ],
+            [
+              "6-2-determining-volumes-by-slicing",
+              "Determining Volumes by Slicing",
+              [
+                "Determine the volume of a solid by integrating a cross-section (the slicing method)",
+                "Find the volume of a solid of revolution using the disk method",
+                "Find the volume of a solid of revolution with a cavity using the washer method",
+              ],
+            ],
+            [
+              "6-3-volumes-of-revolution-cylindrical-shells",
+              "Volumes of Revolution: Cylindrical Shells",
+              ["Calculate the volume of a solid of revolution by using the method of cylindrical shells", "Compare the different methods for calculating a volume of revolution"],
+            ],
+            [
+              "6-4-arc-length-of-a-curve-and-surface-area",
+              "Arc Length of a Curve and Surface Area",
+              ["Determine the length of a curve, y = f(x), between two points", "Determine the length of a curve, x = g(y), between two points", "Find the surface area of a solid of revolution"],
+            ],
+            [
+              "6-5-physical-applications",
+              "Physical Applications",
+              [
+                "Determine the mass of a one-dimensional object from its linear density function",
+                "Determine the mass of a two-dimensional circular object from its radial density function",
+                "Calculate the work done by a variable force acting along a line",
+                "Calculate the work done in pumping a liquid from one height to another",
+                "Find the hydrostatic force against a submerged vertical plate",
+              ],
+            ],
+            [
+              "6-6-moments-and-centers-of-mass",
+              "Moments and Centers of Mass",
+              [
+                "Find the center of mass of objects distributed along a line",
+                "Locate the center of mass of a thin plate",
+                "Use symmetry to help locate the centroid of a thin plate",
+                "Apply the theorem of Pappus for volume",
+              ],
+            ],
+            [
+              "6-7-integrals-exponential-functions-and-logarithms",
+              "Integrals, Exponential Functions, and Logarithms",
+              [
+                "Write the definition of the natural logarithm as an integral",
+                "Recognize the derivative of the natural logarithm",
+                "Integrate functions involving the natural logarithmic function",
+                "Define the number e through an integral",
+                "Recognize the derivative and integral of the exponential function",
+                "Prove properties of logarithms and exponential functions using integrals",
+                "Express general logarithmic and exponential functions in terms of natural logarithms and exponentials",
+              ],
+            ],
+            [
+              "6-8-exponential-growth-and-decay",
+              "Exponential Growth and Decay",
+              [
+                "Use the exponential growth model in applications, including population growth and compound interest",
+                "Explain the concept of doubling time",
+                "Use the exponential decay model in applications, including radioactive decay and Newton's law of cooling",
+                "Explain the concept of half-life",
+              ],
+            ],
+            [
+              "6-9-calculus-of-the-hyperbolic-functions",
+              "Calculus of the Hyperbolic Functions",
+              [
+                "Apply the formulas for derivatives and integrals of the hyperbolic functions",
+                "Apply the formulas for the derivatives of the inverse hyperbolic functions and their associated integrals",
+                "Describe the common applied conditions of a catenary curve",
+              ],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+    ],
   },
   {
     id: "calc2",
@@ -833,9 +1332,168 @@ export const BOOKS: Book[] = [
     chapters: [
       { n: 1, title: "Integration", sameAs: "CA1 ch. 5" },
       { n: 2, title: "Applications of Integration", sameAs: "CA1 ch. 6" },
-      ...chapters(["Techniques of Integration", "Introduction to Differential Equations", "Sequences and Series", "Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
+      {
+        n: 3,
+        title: "Techniques of Integration",
+        sections: sections(
+          "calc2",
+          3,
+          `${OS}/calculus-volume-2`,
+          [
+            [
+              "3-1-integration-by-parts",
+              "Integration by Parts",
+              ["Recognize when to use integration by parts", "Use the integration-by-parts formula to solve integration problems", "Use the integration-by-parts formula for definite integrals"],
+            ],
+            [
+              "3-2-trigonometric-integrals",
+              "Trigonometric Integrals",
+              [
+                "Solve integration problems involving products and powers of sin x and cos x",
+                "Solve integration problems involving products and powers of tan x and sec x",
+                "Use reduction formulas to solve trigonometric integrals",
+              ],
+            ],
+            ["3-3-trigonometric-substitution", "Trigonometric Substitution", ["Solve integration problems involving the square root of a sum or difference of two squares"]],
+            [
+              "3-4-partial-fractions",
+              "Partial Fractions",
+              [
+                "Integrate a rational function using the method of partial fractions",
+                "Recognize simple linear factors in a rational function",
+                "Recognize repeated linear factors in a rational function",
+                "Recognize quadratic factors in a rational function",
+              ],
+            ],
+            [
+              "3-5-other-strategies-for-integration",
+              "Other Strategies for Integration",
+              ["Use a table of integrals to solve integration problems", "Use a computer algebra system (CAS) to solve integration problems"],
+            ],
+            [
+              "3-6-numerical-integration",
+              "Numerical Integration",
+              [
+                "Approximate the value of a definite integral by using the midpoint and trapezoidal rules",
+                "Determine the absolute and relative error in using a numerical integration technique",
+                "Estimate the absolute and relative error using an error-bound formula",
+                "Recognize when the midpoint and trapezoidal rules over- or underestimate the true value of an integral",
+                "Use Simpson's rule to approximate the value of a definite integral to a given accuracy",
+              ],
+            ],
+            [
+              "3-7-improper-integrals",
+              "Improper Integrals",
+              [
+                "Evaluate an integral over an infinite interval",
+                "Evaluate an integral over a closed interval with an infinite discontinuity within the interval",
+                "Use the comparison theorem to determine whether a definite integral is convergent",
+              ],
+            ],
+          ],
+          "CA2",
+        ),
+      },
+      {
+        n: 4,
+        title: "Introduction to Differential Equations",
+        sections: sections(
+          "calc2",
+          4,
+          `${OS}/calculus-volume-2`,
+          [
+            [
+              "4-1-basics-of-differential-equations",
+              "Basics of Differential Equations",
+              [
+                "Identify the order of a differential equation",
+                "Explain what is meant by a solution to a differential equation",
+                "Distinguish between the general solution and a particular solution of a differential equation",
+                "Identify an initial-value problem",
+                "Identify whether a given function is a solution to a differential equation or an initial-value problem",
+              ],
+            ],
+            [
+              "4-2-direction-fields-and-numerical-methods",
+              "Direction Fields and Numerical Methods",
+              [
+                "Draw the direction field for a given first-order differential equation",
+                "Use a direction field to draw a solution curve of a first-order differential equation",
+                "Use Euler's Method to approximate the solution to a first-order differential equation",
+              ],
+            ],
+            ["4-3-separable-equations", "Separable Equations", ["Use separation of variables to solve a differential equation", "Solve applications using separation of variables"]],
+            [
+              "4-4-the-logistic-equation",
+              "The Logistic Equation",
+              [
+                "Describe the concept of environmental carrying capacity in the logistic model of population growth",
+                "Draw a direction field for a logistic equation and interpret the solution curves",
+                "Solve a logistic equation and interpret the results",
+              ],
+            ],
+            [
+              "4-5-first-order-linear-equations",
+              "First-order Linear Equations",
+              [
+                "Write a first-order linear differential equation in standard form",
+                "Find an integrating factor and use it to solve a first-order linear differential equation",
+                "Solve applied problems involving first-order linear differential equations",
+              ],
+            ],
+          ],
+          "CA2",
+        ),
+      },
+      {
+        n: 5,
+        title: "Sequences and Series",
+        sections: sections(
+          "calc2",
+          5,
+          `${OS}/calculus-volume-2`,
+          [
+            [
+              "5-1-sequences",
+              "Sequences",
+              ["Find the formula for the general term of a sequence", "Calculate the limit of a sequence if it exists", "Determine the convergence or divergence of a given sequence"],
+            ],
+            ["5-2-infinite-series", "Infinite Series", ["Explain the meaning of the sum of an infinite series", "Calculate the sum of a geometric series", "Evaluate a telescoping series"]],
+            [
+              "5-3-the-divergence-and-integral-tests",
+              "The Divergence and Integral Tests",
+              [
+                "Use the divergence test to demonstrate that a series diverges",
+                "Use the integral test to determine the convergence of a series",
+                "Estimate the value of a series by finding bounds on its remainder term",
+              ],
+            ],
+            ["5-4-comparison-tests", "Comparison Tests", ["Use the comparison test to test a series for convergence", "Use the limit comparison test to determine convergence of a series"]],
+            [
+              "5-5-alternating-series",
+              "Alternating Series",
+              [
+                "Use the alternating series test to test an alternating series for convergence",
+                "Estimate the sum of an alternating series",
+                "Explain the meaning of absolute convergence and conditional convergence",
+              ],
+            ],
+            [
+              "5-6-ratio-and-root-tests",
+              "Ratio and Root Tests",
+              [
+                "Use the ratio test to determine absolute convergence of a series",
+                "Use the root test to determine absolute convergence of a series",
+                "Describe a strategy for testing the convergence of a given series",
+              ],
+            ],
+          ],
+          "CA2",
+        ),
+      },
+      ...chapters(["Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
         ...c,
-        n: c.n + 2,
+        n: c.n + 5,
       })),
     ],
   },
@@ -912,7 +1570,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5, ...CA1_6, ...CA2_3, ...CA2_4, ...CA2_5 };
 
 export interface SectionRef {
   book: Book;

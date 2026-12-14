@@ -10,6 +10,7 @@ import { AT1 } from "./lessons/at1";
 import { AT2 } from "./lessons/at2";
 import { AT3 } from "./lessons/at3";
 import { AT4 } from "./lessons/at4";
+import { AT5 } from "./lessons/at5";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -309,8 +310,73 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
+      {
+        n: 5,
+        title: "Polynomial and Rational Functions",
+        sections: sections("at", 5, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "5-1-quadratic-functions",
+            "Quadratic Functions",
+            [
+              "Recognize characteristics of parabolas",
+              "Understand how the graph of a parabola is related to its quadratic function",
+              "Determine a quadratic function's minimum or maximum value",
+              "Solve problems involving a quadratic function's minimum or maximum value",
+            ],
+          ],
+          [
+            "5-2-power-functions-and-polynomial-functions",
+            "Power Functions and Polynomial Functions",
+            ["Identify power functions", "Identify end behavior of power functions", "Identify polynomial functions", "Identify the degree and leading coefficient of polynomial functions"],
+          ],
+          [
+            "5-3-graphs-of-polynomial-functions",
+            "Graphs of Polynomial Functions",
+            [
+              "Recognize characteristics of graphs of polynomial functions",
+              "Use factoring to find zeros of polynomial functions",
+              "Identify zeros and their multiplicities",
+              "Determine end behavior",
+              "Understand the relationship between degree and turning points",
+              "Graph polynomial functions",
+              "Use the Intermediate Value Theorem",
+            ],
+          ],
+          ["5-4-dividing-polynomials", "Dividing Polynomials", ["Use long division to divide polynomials", "Use synthetic division to divide polynomials"]],
+          [
+            "5-5-zeros-of-polynomial-functions",
+            "Zeros of Polynomial Functions",
+            [
+              "Evaluate a polynomial using the Remainder Theorem",
+              "Use the Factor Theorem to solve a polynomial equation",
+              "Use the Rational Zero Theorem to find rational zeros",
+              "Find zeros of a polynomial function",
+              "Use the Linear Factorization Theorem to find polynomials with given zeros",
+              "Use Descartes' Rule of Signs",
+              "Solve real-world applications of polynomial equations",
+            ],
+          ],
+          [
+            "5-6-rational-functions",
+            "Rational Functions",
+            [
+              "Use arrow notation",
+              "Solve applied problems involving rational functions",
+              "Find the domains of rational functions",
+              "Identify vertical asymptotes",
+              "Identify horizontal asymptotes",
+              "Graph rational functions",
+            ],
+          ],
+          [
+            "5-7-inverses-and-radical-functions",
+            "Inverses and Radical Functions",
+            ["Find the inverse of an invertible polynomial function", "Restrict the domain to find the inverse of a polynomial function"],
+          ],
+          ["5-8-modeling-using-variation", "Modeling Using Variation", ["Solve direct variation problems", "Solve inverse variation problems", "Solve problems involving joint variation"]],
+        ]),
+      },
       ...chapters([
-        "Polynomial and Rational Functions",
         "Exponential and Logarithm Functions",
         "The Unit Circle: Sine and Cosine Functions",
         "Periodic Functions",
@@ -319,7 +385,7 @@ export const BOOKS: Book[] = [
         "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 4 })),
+      ]).map((c) => ({ ...c, n: c.n + 5 })),
     ],
   },
   {
@@ -424,7 +490,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5 };
 
 export interface SectionRef {
   book: Book;

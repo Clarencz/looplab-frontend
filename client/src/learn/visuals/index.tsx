@@ -15,6 +15,7 @@ import { OddSquares, PrimePattern, RadianWrap } from "./trigProof";
 import { ComplexPlane, DistanceMidpoint, ExtraneousRoot, InequalityLine, LinePair, PlanCompare, QuadRoots } from "@/book/visuals/ch2";
 import { AbsV, ComposeMachine, InverseMirror, LineTests, Piecewise, RateWindow, Transform } from "@/book/visuals/ch3";
 import { BestFit, ModelBuilder, SlopeRate } from "@/book/visuals/ch4";
+import { Asymptotes, EndBehavior, Multiplicity, SyntheticDivision, Variation, VertexForm, ZeroHunt } from "@/book/visuals/ch5";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -79,4 +80,11 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "slope-rate": { component: SlopeRate },
   "model-builder": { component: ModelBuilder },
   "best-fit": { component: BestFit },
+  "vertex-form": { component: VertexForm },
+  "end-behavior": { component: EndBehavior },
+  "multiplicity": { component: Multiplicity },
+  "synthetic-division": { component: SyntheticDivision },
+  "zero-hunt": { component: ZeroHunt },
+  "asymptotes": { component: Asymptotes },
+  "variation": { component: Variation },
 };

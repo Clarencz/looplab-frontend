@@ -7,6 +7,7 @@ import { BOOKS, LESSONS, SECTIONS, exercisesOf, findSectionByCode, sectionById }
 import { expandBinomials, factorPairs, largestSquareFactor, standardForm } from "./visuals/ch1";
 import { RELATIONS, PIECEWISE, absEquation, avgRate, piecewiseAt, transformText } from "./visuals/ch3";
 import { DATASETS, SCENARIOS, constantDifferences, leastSquares, sse } from "./visuals/ch4";
+import { HUNTS, negateX, polyEval, polyText, rationalCandidates, signChanges, synth } from "./visuals/ch5";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -124,6 +125,10 @@ describe("book lessons", () => {
     expect(checkExercise(ex("at37-e6"), "∛(x+4)").correct).toBe(true);
     expect(checkExercise(ex("at37-e6"), "(x+4)^(1/3)").correct).toBe(true);
     expect(checkExercise(ex("at37-e5"), "y = (x-5)/2").correct).toBe(true);
+    refused("at51-e3", "x² − 4x + 7");
+    refused("at54-e3", "(x^3-7x-6)/(x-3)");
+    expect(checkExercise(ex("at55-e6"), "2x^3 - 4x^2 - 10x + 12").correct).toBe(true);
+    expect(checkExercise(ex("at57-e2"), "∛((5-x)/2)").correct).toBe(true);
     expect(checkExercise(ex("at24-e4"), "10i + 11").correct).toBe(true);
     expect(checkExercise(ex("at27-e3"), "[3, ∞) ∪ (−∞, 0)").correct).toBe(true);
     expect(checkExercise(ex("at27-e1"), "x >= -2").correct).toBe(false);
@@ -212,6 +217,17 @@ describe("instrument maths", () => {
     for (const s of SCENARIOS) expect(sse(s.data, leastSquares(s.data).m, leastSquares(s.data).b)).toBeLessThan(1e-9);
     expect(constantDifferences([2, 5, 8, 11])).toBe(true);
     expect(constantDifferences([1, 3, 9, 27])).toBe(false);
+  });
+  it("divides, evaluates and hunts zeros of polynomials", () => {
+    expect(polyText([2, -3, 0, 5])).toBe("2x³ − 3x² + 5");
+    expect(polyText([-1, 0, 1])).toBe("−x² + 1");
+    expect(synth([1, 0, -7, -6], 3)).toEqual({ row: [1, 3, 2, 0], quotient: [1, 3, 2], remainder: 0 });
+    expect(synth([2, 0, 1, -4], -1).remainder).toBe(polyEval([2, 0, 1, -4], -1));
+    expect(rationalCandidates([2, 1, -7, -6])).toHaveLength(12);
+    expect(signChanges([1, -3, 2, -1, 5])).toBe(4);
+    expect(signChanges(negateX([1, -3, 2, -1, 5]))).toBe(0);
+    // Every hunt preset has at least one rational zero among its candidates.
+    for (const h of HUNTS) expect(rationalCandidates(h).some((c) => Math.abs(polyEval(h, c)) < 1e-9)).toBe(true);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

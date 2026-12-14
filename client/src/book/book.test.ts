@@ -24,6 +24,7 @@ import { simpson } from "./visuals/ca1-5";
 import { chordLength } from "./visuals/ca1-6";
 import { COVERS, PARTS, RULEFUNCS, TABLE, midpointRule, partsAreas, simpsonRule, spikeArea, tailArea, trapezoidRule, trigStrategy } from "./visuals/ca2-3";
 import { LINEARS, ODES, coolTime, cooling, euler, logistic, residual, rk4 } from "./visuals/ca2-4";
+import { ALTS, COMPARES, RATIOS, SEQS as LIMIT_SEQS, partialSums, pSeriesSum, settleIndex } from "./visuals/ca2-5";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -473,6 +474,16 @@ describe("instrument maths", () => {
       const end = rk4((x, y) => l.Q(x) - l.P(x) * y, l.x0, 2.5, l.x0 + 2).at(-1)!;
       expect(end[1]).toBeCloseTo(l.sol(end[0], 2.5), 6);
     }
+  });
+  it("checks the sequence and series instruments", () => {
+    for (const q of LIMIT_SEQS) if (q.L !== null) expect(q.a(1e6)).toBeCloseTo(q.L, 4);
+    expect(settleIndex((n) => n / (n + 1), 1, 0.05)).toBe(20);
+    expect(partialSums((n) => 1 / (n * (n + 1)), 9).at(-1)).toBeCloseTo(0.9, 12);
+    expect(pSeriesSum(2)).toBeCloseTo((Math.PI * Math.PI) / 6, 8);
+    expect(pSeriesSum(4)).toBeCloseTo(Math.PI ** 4 / 90, 10);
+    for (const c of COMPARES) expect(c.fa(1000) / c.fb(1000)).toBeCloseTo(c.L, 2);
+    for (const a of ALTS) expect(partialSums((n) => (-1) ** (n + 1) * a.b(n), 200000).at(-1)).toBeCloseTo(a.S, 5);
+    for (const r of RATIOS) if (r.L < 2) expect(r.a(41) / r.a(40)).toBeCloseTo(r.L, 1);
   });
   it("never nests a live value inside a coloured span (the markup can't parse it)", () => {
     for (const [id, l] of Object.entries(LESSONS)) expect(JSON.stringify(l.blocks), id).not.toMatch(/\{\{[A-Za-z]+\|[^}]*\{\{/);

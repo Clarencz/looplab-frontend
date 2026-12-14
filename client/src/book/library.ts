@@ -27,6 +27,7 @@ import { CA1_5 } from "./lessons/ca1-5";
 import { CA1_6 } from "./lessons/ca1-6";
 import { CA2_3 } from "./lessons/ca2-3";
 import { CA2_4 } from "./lessons/ca2-4";
+import { CA2_5 } from "./lessons/ca2-5";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -1444,9 +1445,55 @@ export const BOOKS: Book[] = [
           "CA2",
         ),
       },
-      ...chapters(["Sequences and Series", "Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
+      {
+        n: 5,
+        title: "Sequences and Series",
+        sections: sections(
+          "calc2",
+          5,
+          `${OS}/calculus-volume-2`,
+          [
+            [
+              "5-1-sequences",
+              "Sequences",
+              ["Find the formula for the general term of a sequence", "Calculate the limit of a sequence if it exists", "Determine the convergence or divergence of a given sequence"],
+            ],
+            ["5-2-infinite-series", "Infinite Series", ["Explain the meaning of the sum of an infinite series", "Calculate the sum of a geometric series", "Evaluate a telescoping series"]],
+            [
+              "5-3-the-divergence-and-integral-tests",
+              "The Divergence and Integral Tests",
+              [
+                "Use the divergence test to demonstrate that a series diverges",
+                "Use the integral test to determine the convergence of a series",
+                "Estimate the value of a series by finding bounds on its remainder term",
+              ],
+            ],
+            ["5-4-comparison-tests", "Comparison Tests", ["Use the comparison test to test a series for convergence", "Use the limit comparison test to determine convergence of a series"]],
+            [
+              "5-5-alternating-series",
+              "Alternating Series",
+              [
+                "Use the alternating series test to test an alternating series for convergence",
+                "Estimate the sum of an alternating series",
+                "Explain the meaning of absolute convergence and conditional convergence",
+              ],
+            ],
+            [
+              "5-6-ratio-and-root-tests",
+              "Ratio and Root Tests",
+              [
+                "Use the ratio test to determine absolute convergence of a series",
+                "Use the root test to determine absolute convergence of a series",
+                "Describe a strategy for testing the convergence of a given series",
+              ],
+            ],
+          ],
+          "CA2",
+        ),
+      },
+      ...chapters(["Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
         ...c,
-        n: c.n + 4,
+        n: c.n + 5,
       })),
     ],
   },
@@ -1523,7 +1570,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5, ...CA1_6, ...CA2_3, ...CA2_4 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5, ...CA1_6, ...CA2_3, ...CA2_4, ...CA2_5 };
 
 export interface SectionRef {
   book: Book;

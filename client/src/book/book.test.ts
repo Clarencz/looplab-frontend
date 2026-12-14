@@ -12,6 +12,7 @@ import { EXP_DATA, compound, fitExponential, fitLogarithmic, logb } from "./visu
 import { coterminal, piText, quadrant, referenceAngle } from "./visuals/ch7";
 import { trigAsymptotes } from "./visuals/ch8";
 import { looksIdentical, solveTrig } from "./visuals/ch9";
+import { complexRoots, triangle } from "./visuals/ch10";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -134,6 +135,8 @@ describe("book lessons", () => {
     refused("at72-e3", "sin(pi/3)");
     refused("at83-e3", "sin^-1(1/2)");
     refused("at91-e1", "tan(x)cos(x)");
+    expect(checkExercise(ex("at103-e4"), "3/sin(θ)").correct).toBe(true);
+    expect(checkExercise(ex("at103-e4"), "3csc(theta)").correct).toBe(true);
     refused("at94-e4", "sin(5x) + sin(x)");
     expect(checkExercise(ex("at91-e5"), "sin(x)/cos(x)").correct).toBe(true);
     expect(checkExercise(ex("at83-e6"), "arcsin(0.3)").correct).toBe(true);
@@ -282,6 +285,23 @@ describe("instrument maths", () => {
     expect(solveTrig("sin", 2, Math.sqrt(3) / 2)).toHaveLength(4);
     expect(solveTrig("cos", 1, 2)).toEqual([]);
     expect(near(solveTrig("cos", 1, 1), [0])).toBe(true);
+  });
+  it("solves triangles and finds complex roots", () => {
+    const t = triangle([0, 0], [4, 0], [0, 3]);
+    expect(t.c).toBeCloseTo(4);
+    expect((t.A * 180) / Math.PI).toBeCloseTo(90);
+    expect(t.area).toBeCloseTo(6);
+    expect(t.heron).toBeCloseTo(6);
+    expect(t.a / Math.sin(t.A)).toBeCloseTo(t.b / Math.sin(t.B));
+    const r = complexRoots(8, 0, 3);
+    expect(r).toHaveLength(3);
+    for (const [x, y] of r) {
+      // (x + iy)³ = 8
+      const re = x ** 3 - 3 * x * y * y;
+      const im = 3 * x * x * y - y ** 3;
+      expect(re).toBeCloseTo(8);
+      expect(im).toBeCloseTo(0);
+    }
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

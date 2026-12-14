@@ -15,6 +15,7 @@ import { AT6 } from "./lessons/at6";
 import { AT7 } from "./lessons/at7";
 import { AT8 } from "./lessons/at8";
 import { AT9 } from "./lessons/at9";
+import { AT10 } from "./lessons/at10";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -557,12 +558,77 @@ export const BOOKS: Book[] = [
           ],
         ]),
       },
+      {
+        n: 10,
+        title: "Further Applications of Trigonometry",
+        sections: sections("at", 10, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "10-1-non-right-triangles-law-of-sines",
+            "Non-right Triangles: Law of Sines",
+            ["Use the Law of Sines to solve oblique triangles", "Find the area of an oblique triangle using the sine function", "Solve applied problems using the Law of Sines"],
+          ],
+          [
+            "10-2-non-right-triangles-law-of-cosines",
+            "Non-right Triangles: Law of Cosines",
+            ["Use the Law of Cosines to solve oblique triangles", "Solve applied problems using the Law of Cosines", "Use Heron's formula to find the area of a triangle"],
+          ],
+          [
+            "10-3-polar-coordinates",
+            "Polar Coordinates",
+            [
+              "Plot points using polar coordinates",
+              "Convert from polar coordinates to rectangular coordinates",
+              "Convert from rectangular coordinates to polar coordinates",
+              "Transform equations between polar and rectangular forms",
+              "Identify and graph polar equations by converting to rectangular equations",
+            ],
+          ],
+          ["10-4-polar-coordinates-graphs", "Polar Coordinates: Graphs", ["Test polar equations for symmetry", "Graph polar equations by plotting points"]],
+          [
+            "10-5-polar-form-of-complex-numbers",
+            "Polar Form of Complex Numbers",
+            [
+              "Plot complex numbers in the complex plane",
+              "Find the absolute value of a complex number",
+              "Write complex numbers in polar form",
+              "Convert a complex number from polar to rectangular form",
+              "Find products of complex numbers in polar form",
+              "Find quotients of complex numbers in polar form",
+              "Find powers of complex numbers in polar form",
+              "Find roots of complex numbers in polar form",
+            ],
+          ],
+          [
+            "10-6-parametric-equations",
+            "Parametric Equations",
+            [
+              "Parameterize a curve",
+              "Eliminate the parameter",
+              "Find a rectangular equation for a curve defined parametrically",
+              "Find parametric equations for curves defined by rectangular equations",
+            ],
+          ],
+          ["10-7-parametric-equations-graphs", "Parametric Equations: Graphs", ["Graph plane curves described by parametric equations by plotting points", "Graph parametric equations"]],
+          [
+            "10-8-vectors",
+            "Vectors",
+            [
+              "View vectors geometrically",
+              "Find magnitude and direction",
+              "Perform vector addition and scalar multiplication",
+              "Find the component form of a vector",
+              "Find the unit vector in the direction of v",
+              "Perform operations with vectors in terms of i and j",
+              "Find the dot product of two vectors",
+            ],
+          ],
+        ]),
+      },
       ...chapters([
-        "Further Applications of Trigonometry",
         "Systems of Equations and Inequalities",
         "Analytic Geometry",
         "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 9 })),
+      ]).map((c) => ({ ...c, n: c.n + 10 })),
     ],
   },
   {
@@ -667,7 +733,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10 };
 
 export interface SectionRef {
   book: Book;

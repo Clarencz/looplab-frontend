@@ -20,6 +20,7 @@ import { CompoundInterest, ExpFit, ExpGraph, ExpSolve, GrowthModels, LogGraph, L
 import { AngleDial, RightTriangle, SixFunctions, UnitCircle } from "@/book/visuals/ch7";
 import { InverseTrig, Sinusoid, TrigGraphs } from "@/book/visuals/ch8";
 import { AngleSum, Beats, DoubleAngle, IdentityCheck, TrigSolve } from "@/book/visuals/ch9";
+import { ComplexPolar, LawOfCosines, LawOfSines, Parametric, PolarGraph, PolarPoint, Vectors } from "@/book/visuals/ch10";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -111,4 +112,11 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "double-angle": { component: DoubleAngle },
   "beats": { component: Beats },
   "trig-solve": { component: TrigSolve },
+  "law-of-sines": { component: LawOfSines },
+  "law-of-cosines": { component: LawOfCosines },
+  "polar-point": { component: PolarPoint },
+  "polar-graph": { component: PolarGraph },
+  "complex-polar": { component: ComplexPolar },
+  "parametric": { component: Parametric },
+  "vectors": { component: Vectors },
 };

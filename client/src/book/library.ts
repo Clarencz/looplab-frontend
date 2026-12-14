@@ -22,6 +22,7 @@ import { AT13 } from "./lessons/at13";
 import { CA1_1 } from "./lessons/ca1-1";
 import { CA1_2 } from "./lessons/ca1-2";
 import { CA1_3 } from "./lessons/ca1-3";
+import { CA1_4 } from "./lessons/ca1-4";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -1059,7 +1060,101 @@ export const BOOKS: Book[] = [
           "CA1",
         ),
       },
-      ...chapters(["Applications of Derivatives", "Integration", "Applications of Integration"]).map((c) => ({ ...c, n: c.n + 3 })),
+      {
+        n: 4,
+        title: "Applications of Derivatives",
+        sections: sections(
+          "calc1",
+          4,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "4-1-related-rates",
+              "Related Rates",
+              [
+                "Express changing quantities in terms of derivatives",
+                "Find relationships among the derivatives in a given problem",
+                "Use the chain rule to find the rate of change of one quantity that depends on the rate of change of other quantities",
+              ],
+            ],
+            [
+              "4-2-linear-approximations-and-differentials",
+              "Linear Approximations and Differentials",
+              [
+                "Describe the linear approximation to a function at a point",
+                "Write the linearization of a given function",
+                "Draw a graph that illustrates the use of differentials to approximate the change in a quantity",
+                "Calculate the relative error and percentage error in using a differential approximation",
+              ],
+            ],
+            [
+              "4-3-maxima-and-minima",
+              "Maxima and Minima",
+              [
+                "Define absolute extrema",
+                "Define local extrema",
+                "Explain how to find the critical points of a function over a closed interval",
+                "Describe how to use critical points to locate absolute extrema over a closed interval",
+              ],
+            ],
+            [
+              "4-4-the-mean-value-theorem",
+              "The Mean Value Theorem",
+              ["Explain the meaning of Rolle's theorem", "Describe the significance of the Mean Value Theorem", "State three important consequences of the Mean Value Theorem"],
+            ],
+            [
+              "4-5-derivatives-and-the-shape-of-a-graph",
+              "Derivatives and the Shape of a Graph",
+              [
+                "Explain how the sign of the first derivative affects the shape of a function's graph",
+                "State the first derivative test for critical points",
+                "Use concavity and inflection points to explain how the sign of the second derivative affects the shape of a function's graph",
+                "Explain the concavity test for a function over an open interval",
+                "Explain the relationship between a function and its first and second derivatives",
+                "State the second derivative test for local extrema",
+              ],
+            ],
+            [
+              "4-6-limits-at-infinity-and-asymptotes",
+              "Limits at Infinity and Asymptotes",
+              [
+                "Calculate the limit of a function as x increases or decreases without bound",
+                "Recognize a horizontal asymptote on the graph of a function",
+                "Estimate the end behavior of a function as x increases or decreases without bound",
+                "Recognize an oblique asymptote on the graph of a function",
+                "Analyze a function and its derivatives to draw its graph",
+              ],
+            ],
+            ["4-7-applied-optimization-problems", "Applied Optimization Problems", ["Set up and solve optimization problems in several applied fields"]],
+            [
+              "4-8-lhopitals-rule",
+              "L'Hôpital's Rule",
+              [
+                "Recognize when to apply L'Hôpital's rule",
+                "Identify indeterminate forms produced by quotients, products, subtractions, and powers, and apply L'Hôpital's rule in each case",
+                "Describe the relative growth rates of functions",
+              ],
+            ],
+            [
+              "4-9-newtons-method",
+              "Newton's Method",
+              ["Describe the steps of Newton's method", "Explain what an iterative process means", "Recognize when Newton's method does not work", "Apply iterative processes to various situations"],
+            ],
+            [
+              "4-10-antiderivatives",
+              "Antiderivatives",
+              [
+                "Find the general antiderivative of a given function",
+                "Explain the terms and notation used for an indefinite integral",
+                "State the power rule for integrals",
+                "Use antidifferentiation to solve simple initial-value problems",
+              ],
+            ],
+          ],
+          "CA1",
+        ),
+      },
+      ...chapters(["Integration", "Applications of Integration"]).map((c) => ({ ...c, n: c.n + 4 })),
     ],
   },
   {
@@ -1153,7 +1248,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4 };
 
 export interface SectionRef {
   book: Book;

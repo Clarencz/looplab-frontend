@@ -19,6 +19,7 @@ import { EVENTS, SEQS, nCr, nPr, pascalRow, terms } from "./visuals/ch13";
 import { crossover } from "./visuals/ca1-1";
 import { PROBES, largestDelta, riemann } from "./visuals/ca1-2";
 import { DFUNCS, IMPLICIT, MOTIONS, deriv } from "./visuals/ca1-3";
+import { NEWTONS, newton, rootsOn } from "./visuals/ca1-4";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -143,6 +144,8 @@ describe("book lessons", () => {
     refused("at72-e3", "sin(pi/3)");
     refused("at83-e3", "sin^-1(1/2)");
     expect(checkExercise(ex("ca125-e2"), "ε/4").correct).toBe(true);
+    expect(checkExercise(ex("ca1410-e4"), "x^4 - x^2 + x + 7").correct).toBe(true);
+    refused("ca1410-e5", "x^2 + x");
     refused("at91-e1", "tan(x)cos(x)");
     expect(checkExercise(ex("at103-e4"), "3/sin(θ)").correct).toBe(true);
     expect(checkExercise(ex("at103-e4"), "3csc(theta)").correct).toBe(true);
@@ -370,6 +373,14 @@ describe("instrument maths", () => {
       const [dx, dy] = [deriv((u) => c.p(u)[0], t), deriv((u) => c.p(u)[1], t)];
       expect(c.slope(x, y)).toBeCloseTo(dy / dx, 3);
     }
+  });
+  it("finds roots and runs Newton's method", () => {
+    expect(rootsOn((x) => 3 * x * x - 6 * x, -1, 3).map((r) => +r.toFixed(6))).toEqual([0, 2]);
+    const xs = newton(NEWTONS[0].f, NEWTONS[0].df, 1, 4);
+    expect(xs[1]).toBe(1.5);
+    expect(xs[4]).toBeCloseTo(Math.SQRT2, 10);
+    const cyc = newton(NEWTONS[2].f, NEWTONS[2].df, 0, 4);
+    expect(cyc).toEqual([0, 1, 0, 1, 0]);
   });
   it("finds where exponentials overtake powers", () => {
     expect(crossover(2, 10)).toBe(59);

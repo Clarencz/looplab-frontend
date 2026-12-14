@@ -27,6 +27,7 @@ import { ArithGeo, Counting, DiceGrid, Pascal, SequencePlot, SeriesSum } from "@
 import { Hyperbolic, PowerRace } from "@/book/visuals/ca1-1";
 import { AreaRects, EpsilonDelta, LimitProbe, SecantTangent, Squeeze } from "@/book/visuals/ca1-2";
 import { ChainRule, DerivativeGraph, ESlope, ImplicitTangent, InverseSlope, Motion, ProductRule } from "@/book/visuals/ca1-3";
+import { AntiderivFamily, ExtremaInterval, LHopital, Linearization, MeanValue, Newton, OptimizeBox, SlidingLadder } from "@/book/visuals/ca1-4";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -155,4 +156,12 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "inverse-slope": { component: InverseSlope },
   "implicit-tangent": { component: ImplicitTangent },
   "e-slope": { component: ESlope },
+  "sliding-ladder": { component: SlidingLadder },
+  "linearization": { component: Linearization },
+  "extrema-interval": { component: ExtremaInterval },
+  "mean-value": { component: MeanValue },
+  "optimize-box": { component: OptimizeBox },
+  "lhopital": { component: LHopital },
+  "newton": { component: Newton },
+  "antideriv-family": { component: AntiderivFamily },
 };

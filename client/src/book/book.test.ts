@@ -8,6 +8,14 @@ import { expandBinomials, factorPairs, largestSquareFactor, standardForm } from 
 import { RELATIONS, PIECEWISE, absEquation, avgRate, piecewiseAt, transformText } from "./visuals/ch3";
 import { DATASETS, SCENARIOS, constantDifferences, leastSquares, sse } from "./visuals/ch4";
 import { HUNTS, negateX, polyEval, polyText, rationalCandidates, signChanges, synth } from "./visuals/ch5";
+import { EXP_DATA, compound, fitExponential, fitLogarithmic, logb } from "./visuals/ch6";
+import { coterminal, piText, quadrant, referenceAngle } from "./visuals/ch7";
+import { trigAsymptotes } from "./visuals/ch8";
+import { looksIdentical, solveTrig } from "./visuals/ch9";
+import { complexRoots, triangle } from "./visuals/ch10";
+import { SYSTEMS, det, inverse2, matMul, rowReduce } from "./visuals/ch11";
+import { classifyConic, rotationAngle } from "./visuals/ch12";
+import { EVENTS, SEQS, nCr, nPr, pascalRow, terms } from "./visuals/ch13";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -126,6 +134,20 @@ describe("book lessons", () => {
     expect(checkExercise(ex("at37-e6"), "(x+4)^(1/3)").correct).toBe(true);
     expect(checkExercise(ex("at37-e5"), "y = (x-5)/2").correct).toBe(true);
     refused("at51-e3", "x² − 4x + 7");
+    refused("at63-e3", "log_3(81)");
+    refused("at72-e3", "sin(pi/3)");
+    refused("at83-e3", "sin^-1(1/2)");
+    refused("at91-e1", "tan(x)cos(x)");
+    expect(checkExercise(ex("at103-e4"), "3/sin(θ)").correct).toBe(true);
+    expect(checkExercise(ex("at103-e4"), "3csc(theta)").correct).toBe(true);
+    refused("at94-e4", "sin(5x) + sin(x)");
+    expect(checkExercise(ex("at91-e5"), "sin(x)/cos(x)").correct).toBe(true);
+    expect(checkExercise(ex("at83-e6"), "arcsin(0.3)").correct).toBe(true);
+    expect(checkExercise(ex("at74-e10"), "cot(40pi/180)").correct).toBe(true);
+    refused("at65-e4", "ln(x^2y/z)");
+    refused("at65-e5", "3log(x) - log(y)");
+    expect(checkExercise(ex("at62-e6"), "-2^x + 4").correct).toBe(true);
+    expect(checkExercise(ex("at65-e6"), "log_5(30)").correct).toBe(true);
     refused("at54-e3", "(x^3-7x-6)/(x-3)");
     expect(checkExercise(ex("at55-e6"), "2x^3 - 4x^2 - 10x + 12").correct).toBe(true);
     expect(checkExercise(ex("at57-e2"), "∛((5-x)/2)").correct).toBe(true);
@@ -228,6 +250,97 @@ describe("instrument maths", () => {
     expect(signChanges(negateX([1, -3, 2, -1, 5]))).toBe(0);
     // Every hunt preset has at least one rational zero among its candidates.
     for (const h of HUNTS) expect(rationalCandidates(h).some((c) => Math.abs(polyEval(h, c)) < 1e-9)).toBe(true);
+  });
+  it("compounds interest and fits exponential and log models", () => {
+    expect(compound(1000, 1, 1, 1)).toBeCloseTo(2000);
+    expect(compound(1000, 1, Infinity, 1)).toBeCloseTo(1000 * Math.E);
+    expect(compound(1000, 1, 1e6, 1)).toBeLessThan(compound(1000, 1, Infinity, 1));
+    expect(logb(2, 32)).toBeCloseTo(5);
+    const e = fitExponential([[0, 5], [1, 7.5], [2, 11.25]]);
+    expect(e.a).toBeCloseTo(5);
+    expect(e.b).toBeCloseTo(1.5);
+    const l = fitLogarithmic([[1, 20], [Math.E, 32], [Math.E ** 2, 44]]);
+    expect(l.a).toBeCloseTo(20);
+    expect(l.b).toBeCloseTo(12);
+    expect(fitExponential(EXP_DATA[0].pts).r).toBeGreaterThan(0.99);
+    expect(fitLogarithmic(EXP_DATA[1].pts).r).toBeGreaterThan(0.99);
+  });
+  it("measures angles", () => {
+    expect(piText((5 * Math.PI) / 6)).toBe("5π/6");
+    expect(piText(Math.PI)).toBe("π");
+    expect(piText(-Math.PI / 3)).toBe("−π/3");
+    expect(coterminal(800)).toBe(80);
+    expect(coterminal(-60)).toBe(300);
+    expect([30, 150, 210, 330].map(referenceAngle)).toEqual([30, 30, 30, 30]);
+    expect([45, 135, 225, 315, 90].map(quadrant)).toEqual([1, 2, 3, 4, 0]);
+  });
+  it("places trig asymptotes", () => {
+    expect(trigAsymptotes("tan", 1, -Math.PI, Math.PI).map((x) => +x.toFixed(6))).toEqual([-Math.PI / 2, Math.PI / 2].map((x) => +x.toFixed(6)));
+    expect(trigAsymptotes("cot", 1, -0.1, 4).map((x) => +x.toFixed(6))).toEqual([0, +Math.PI.toFixed(6)]);
+    expect(trigAsymptotes("sec", 2, 0, Math.PI)).toHaveLength(2);
+  });
+  it("tells identities apart and solves trig equations", () => {
+    expect(looksIdentical((x) => Math.sin(2 * x), (x) => 2 * Math.sin(x) * Math.cos(x))).toBe(true);
+    expect(looksIdentical((x) => Math.sin(2 * x), (x) => 2 * Math.sin(x))).toBe(false);
+    const near = (a: number[], b: number[]) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
+    expect(near(solveTrig("sin", 1, 0.5), [Math.PI / 6, (5 * Math.PI) / 6])).toBe(true);
+    expect(near(solveTrig("tan", 1, -1), [(3 * Math.PI) / 4, (7 * Math.PI) / 4])).toBe(true);
+    expect(solveTrig("sin", 2, Math.sqrt(3) / 2)).toHaveLength(4);
+    expect(solveTrig("cos", 1, 2)).toEqual([]);
+    expect(near(solveTrig("cos", 1, 1), [0])).toBe(true);
+  });
+  it("solves triangles and finds complex roots", () => {
+    const t = triangle([0, 0], [4, 0], [0, 3]);
+    expect(t.c).toBeCloseTo(4);
+    expect((t.A * 180) / Math.PI).toBeCloseTo(90);
+    expect(t.area).toBeCloseTo(6);
+    expect(t.heron).toBeCloseTo(6);
+    expect(t.a / Math.sin(t.A)).toBeCloseTo(t.b / Math.sin(t.B));
+    const r = complexRoots(8, 0, 3);
+    expect(r).toHaveLength(3);
+    for (const [x, y] of r) {
+      // (x + iy)³ = 8
+      const re = x ** 3 - 3 * x * y * y;
+      const im = 3 * x * x * y - y ** 3;
+      expect(re).toBeCloseTo(8);
+      expect(im).toBeCloseTo(0);
+    }
+  });
+  it("multiplies, inverts and row-reduces matrices", () => {
+    expect(matMul([[1, 2], [3, 4]], [[2, 0], [1, 1]])).toEqual([[4, 2], [10, 4]]);
+    expect(det([[1, 2, 3], [0, 1, 4], [5, 6, 0]])).toBe(1);
+    expect(det([[1, 1, 1], [2, -1, 1], [1, 2, -1]])).toBe(7);
+    expect(inverse2([[2, 1], [5, 3]])).toEqual([[3, -1], [-5, 2]]);
+    expect(inverse2([[2, 4], [1, 2]])).toBeNull();
+    const kinds = SYSTEMS.map((s) => rowReduce(s.aug).kind);
+    expect(kinds).toEqual(["unique", "none", "infinite", "unique"]);
+    const last = rowReduce(SYSTEMS[0].aug).steps.at(-1)!.M;
+    expect(last.map((r) => +r[3].toFixed(9))).toEqual([1, 2, 3]);
+  });
+  it("classifies and rotates conics", () => {
+    expect(classifyConic(4, 0, 9)).toBe("ellipse");
+    expect(classifyConic(1, 0, 1)).toBe("circle");
+    expect(classifyConic(1, 0, -4)).toBe("hyperbola");
+    expect(classifyConic(0, 1, 0)).toBe("hyperbola");
+    expect(classifyConic(1, 2, 1)).toBe("parabola");
+    expect((rotationAngle(1, 2 * Math.sqrt(3), 3) * 180) / Math.PI).toBeCloseTo(60);
+    expect((rotationAngle(1, 1, 1) * 180) / Math.PI).toBeCloseTo(45);
+  });
+  it("counts, sequences and dice", () => {
+    expect(nPr(8, 3)).toBe(336);
+    expect(nCr(10, 4)).toBe(210);
+    expect(pascalRow(5)).toEqual([1, 5, 10, 10, 5, 1]);
+    expect(terms(SEQS[4].rule, 8)).toEqual([1, 1, 2, 3, 5, 8, 13, 21]);
+    expect(terms(SEQS[3].rule, 4)).toEqual([2, 5, 14, 41]);
+    const count = (name: string) => {
+      const e = EVENTS.find((x) => x.name === name)!;
+      let c = 0;
+      for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (e.test(a, b)) c++;
+      return c;
+    };
+    expect(count("sum = 7")).toBe(6);
+    expect(count("even sum or sum > 9")).toBe(20);
+    expect(count("at least one 6") + count("no 6 at all")).toBe(36);
   });
   it("finds extraneous roots and absolute-value solution sets", () => {
     expect(radicalCandidates(3, 3)).toEqual([

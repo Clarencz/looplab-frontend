@@ -11,6 +11,14 @@ import { AT2 } from "./lessons/at2";
 import { AT3 } from "./lessons/at3";
 import { AT4 } from "./lessons/at4";
 import { AT5 } from "./lessons/at5";
+import { AT6 } from "./lessons/at6";
+import { AT7 } from "./lessons/at7";
+import { AT8 } from "./lessons/at8";
+import { AT9 } from "./lessons/at9";
+import { AT10 } from "./lessons/at10";
+import { AT11 } from "./lessons/at11";
+import { AT12 } from "./lessons/at12";
+import { AT13 } from "./lessons/at13";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -376,16 +384,430 @@ export const BOOKS: Book[] = [
           ["5-8-modeling-using-variation", "Modeling Using Variation", ["Solve direct variation problems", "Solve inverse variation problems", "Solve problems involving joint variation"]],
         ]),
       },
-      ...chapters([
-        "Exponential and Logarithm Functions",
-        "The Unit Circle: Sine and Cosine Functions",
-        "Periodic Functions",
-        "Trigonometric Identities and Equations",
-        "Further Applications of Trigonometry",
-        "Systems of Equations and Inequalities",
-        "Analytic Geometry",
-        "Sequences, Probability, and Counting Theory",
-      ]).map((c) => ({ ...c, n: c.n + 5 })),
+      {
+        n: 6,
+        title: "Exponential and Logarithm Functions",
+        sections: sections("at", 6, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "6-1-exponential-functions",
+            "Exponential Functions",
+            ["Evaluate exponential functions", "Find the equation of an exponential function", "Use compound interest formulas", "Evaluate exponential functions with base e"],
+          ],
+          ["6-2-graphs-of-exponential-functions", "Graphs of Exponential Functions", ["Graph exponential functions", "Graph exponential functions using transformations"]],
+          [
+            "6-3-logarithmic-functions",
+            "Logarithmic Functions",
+            ["Convert from logarithmic to exponential form", "Convert from exponential to logarithmic form", "Evaluate logarithms", "Use common logarithms", "Use natural logarithms"],
+          ],
+          ["6-4-graphs-of-logarithmic-functions", "Graphs of Logarithmic Functions", ["Identify the domain of a logarithmic function", "Graph logarithmic functions"]],
+          [
+            "6-5-logarithmic-properties",
+            "Logarithmic Properties",
+            [
+              "Use the product rule for logarithms",
+              "Use the quotient rule for logarithms",
+              "Use the power rule for logarithms",
+              "Expand logarithmic expressions",
+              "Condense logarithmic expressions",
+              "Use the change-of-base formula for logarithms",
+            ],
+          ],
+          [
+            "6-6-exponential-and-logarithmic-equations",
+            "Exponential and Logarithmic Equations",
+            [
+              "Use like bases to solve exponential equations",
+              "Use logarithms to solve exponential equations",
+              "Use the definition of a logarithm to solve logarithmic equations",
+              "Use the one-to-one property of logarithms to solve logarithmic equations",
+              "Solve applied problems involving exponential and logarithmic equations",
+            ],
+          ],
+          [
+            "6-7-exponential-and-logarithmic-models",
+            "Exponential and Logarithmic Models",
+            [
+              "Model exponential growth and decay",
+              "Use Newton's Law of Cooling",
+              "Use logistic-growth models",
+              "Choose an appropriate model for data",
+              "Express an exponential model in base e",
+            ],
+          ],
+          ["6-8-fitting-exponential-models-to-data", "Fitting Exponential Models to Data", ["Build an exponential model from data", "Build a logarithmic model from data", "Build a logistic model from data"]],
+        ]),
+      },
+      {
+        n: 7,
+        title: "The Unit Circle: Sine and Cosine Functions",
+        sections: sections("at", 7, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "7-1-angles",
+            "Angles",
+            [
+              "Draw angles in standard position",
+              "Convert between degrees and radians",
+              "Find coterminal angles",
+              "Find the length of a circular arc",
+              "Use linear and angular speed to describe motion on a circular path",
+            ],
+          ],
+          [
+            "7-2-right-triangle-trigonometry",
+            "Right Triangle Trigonometry",
+            [
+              "Use right triangles to evaluate trigonometric functions",
+              "Find function values for 30° (π/6), 45° (π/4), and 60° (π/3)",
+              "Use equal cofunctions of complementary angles",
+              "Use the definitions of trigonometric functions of any angle",
+              "Use right-triangle trigonometry to solve applied problems",
+            ],
+          ],
+          [
+            "7-3-unit-circle",
+            "Unit Circle",
+            [
+              "Find function values for the sine and cosine of 30° (π/6), 45° (π/4), and 60° (π/3)",
+              "Identify the domain and range of sine and cosine functions",
+              "Find reference angles",
+              "Use reference angles to evaluate trigonometric functions",
+            ],
+          ],
+          [
+            "7-4-the-other-trigonometric-functions",
+            "The Other Trigonometric Functions",
+            [
+              "Find exact values of the trigonometric functions secant, cosecant, tangent, and cotangent of π/3, π/4, and π/6",
+              "Use reference angles to evaluate the trigonometric functions secant, tangent, and cotangent",
+              "Use properties of even and odd trigonometric functions",
+              "Recognize and use fundamental identities",
+              "Evaluate trigonometric functions with a calculator",
+            ],
+          ],
+        ]),
+      },
+      {
+        n: 8,
+        title: "Periodic Functions",
+        sections: sections("at", 8, `${OS}/algebra-and-trigonometry-2e`, [
+          ["8-1-graphs-of-the-sine-and-cosine-functions", "Graphs of the Sine and Cosine Functions", ["Graph variations of y = sin(x) and y = cos(x)", "Use phase shifts of sine and cosine curves"]],
+          [
+            "8-2-graphs-of-the-other-trigonometric-functions",
+            "Graphs of the Other Trigonometric Functions",
+            [
+              "Analyze the graph of y = tan x",
+              "Graph variations of y = tan x",
+              "Analyze the graphs of y = sec x and y = csc x",
+              "Graph variations of y = sec x and y = csc x",
+              "Analyze the graph of y = cot x",
+              "Graph variations of y = cot x",
+            ],
+          ],
+          [
+            "8-3-inverse-trigonometric-functions",
+            "Inverse Trigonometric Functions",
+            [
+              "Understand and use the inverse sine, cosine, and tangent functions",
+              "Find the exact value of expressions involving the inverse sine, cosine, and tangent functions",
+              "Use a calculator to evaluate inverse trigonometric functions",
+              "Find exact values of composite functions with inverse trigonometric functions",
+            ],
+          ],
+        ]),
+      },
+      {
+        n: 9,
+        title: "Trigonometric Identities and Equations",
+        sections: sections("at", 9, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "9-1-verifying-trigonometric-identities-and-using-trigonometric-identities-to-simplify-trigonometric-expressions",
+            "Verifying Trigonometric Identities and Using Trigonometric Identities to Simplify Trigonometric Expressions",
+            ["Verify the fundamental trigonometric identities", "Simplify trigonometric expressions using algebra and the identities"],
+          ],
+          [
+            "9-2-sum-and-difference-identities",
+            "Sum and Difference Identities",
+            [
+              "Use sum and difference formulas for cosine",
+              "Use sum and difference formulas for sine",
+              "Use sum and difference formulas for tangent",
+              "Use sum and difference formulas for cofunctions",
+              "Use sum and difference formulas to verify identities",
+            ],
+          ],
+          [
+            "9-3-double-angle-half-angle-and-reduction-formulas",
+            "Double-Angle, Half-Angle, and Reduction Formulas",
+            [
+              "Use double-angle formulas to find exact values",
+              "Use double-angle formulas to verify identities",
+              "Use reduction formulas to simplify an expression",
+              "Use half-angle formulas to find exact values",
+            ],
+          ],
+          ["9-4-sum-to-product-and-product-to-sum-formulas", "Sum-to-Product and Product-to-Sum Formulas", ["Express products as sums", "Express sums as products"]],
+          [
+            "9-5-solving-trigonometric-equations",
+            "Solving Trigonometric Equations",
+            [
+              "Solve linear trigonometric equations in sine and cosine",
+              "Solve equations involving a single trigonometric function",
+              "Solve trigonometric equations using a calculator",
+              "Solve trigonometric equations that are quadratic in form",
+              "Solve trigonometric equations using fundamental identities",
+              "Solve trigonometric equations with multiple angles",
+              "Solve right triangle problems",
+            ],
+          ],
+        ]),
+      },
+      {
+        n: 10,
+        title: "Further Applications of Trigonometry",
+        sections: sections("at", 10, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "10-1-non-right-triangles-law-of-sines",
+            "Non-right Triangles: Law of Sines",
+            ["Use the Law of Sines to solve oblique triangles", "Find the area of an oblique triangle using the sine function", "Solve applied problems using the Law of Sines"],
+          ],
+          [
+            "10-2-non-right-triangles-law-of-cosines",
+            "Non-right Triangles: Law of Cosines",
+            ["Use the Law of Cosines to solve oblique triangles", "Solve applied problems using the Law of Cosines", "Use Heron's formula to find the area of a triangle"],
+          ],
+          [
+            "10-3-polar-coordinates",
+            "Polar Coordinates",
+            [
+              "Plot points using polar coordinates",
+              "Convert from polar coordinates to rectangular coordinates",
+              "Convert from rectangular coordinates to polar coordinates",
+              "Transform equations between polar and rectangular forms",
+              "Identify and graph polar equations by converting to rectangular equations",
+            ],
+          ],
+          ["10-4-polar-coordinates-graphs", "Polar Coordinates: Graphs", ["Test polar equations for symmetry", "Graph polar equations by plotting points"]],
+          [
+            "10-5-polar-form-of-complex-numbers",
+            "Polar Form of Complex Numbers",
+            [
+              "Plot complex numbers in the complex plane",
+              "Find the absolute value of a complex number",
+              "Write complex numbers in polar form",
+              "Convert a complex number from polar to rectangular form",
+              "Find products of complex numbers in polar form",
+              "Find quotients of complex numbers in polar form",
+              "Find powers of complex numbers in polar form",
+              "Find roots of complex numbers in polar form",
+            ],
+          ],
+          [
+            "10-6-parametric-equations",
+            "Parametric Equations",
+            [
+              "Parameterize a curve",
+              "Eliminate the parameter",
+              "Find a rectangular equation for a curve defined parametrically",
+              "Find parametric equations for curves defined by rectangular equations",
+            ],
+          ],
+          ["10-7-parametric-equations-graphs", "Parametric Equations: Graphs", ["Graph plane curves described by parametric equations by plotting points", "Graph parametric equations"]],
+          [
+            "10-8-vectors",
+            "Vectors",
+            [
+              "View vectors geometrically",
+              "Find magnitude and direction",
+              "Perform vector addition and scalar multiplication",
+              "Find the component form of a vector",
+              "Find the unit vector in the direction of v",
+              "Perform operations with vectors in terms of i and j",
+              "Find the dot product of two vectors",
+            ],
+          ],
+        ]),
+      },
+      {
+        n: 11,
+        title: "Systems of Equations and Inequalities",
+        sections: sections("at", 11, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "11-1-systems-of-linear-equations-two-variables",
+            "Systems of Linear Equations: Two Variables",
+            [
+              "Solve systems of equations by graphing",
+              "Solve systems of equations by substitution",
+              "Solve systems of equations by addition",
+              "Identify inconsistent systems of equations containing two variables",
+              "Express the solution of a system of dependent equations containing two variables",
+            ],
+          ],
+          [
+            "11-2-systems-of-linear-equations-three-variables",
+            "Systems of Linear Equations: Three Variables",
+            [
+              "Solve systems of three equations in three variables",
+              "Identify inconsistent systems of equations containing three variables",
+              "Express the solution of a system of dependent equations containing three variables",
+            ],
+          ],
+          [
+            "11-3-systems-of-nonlinear-equations-and-inequalities-two-variables",
+            "Systems of Nonlinear Equations and Inequalities: Two Variables",
+            [
+              "Solve a system of nonlinear equations using substitution",
+              "Solve a system of nonlinear equations using elimination",
+              "Graph a nonlinear inequality",
+              "Graph a system of nonlinear inequalities",
+            ],
+          ],
+          [
+            "11-4-partial-fractions",
+            "Partial Fractions",
+            [
+              "Decompose P(x)/Q(x), where Q(x) has only nonrepeated linear factors",
+              "Decompose P(x)/Q(x), where Q(x) has repeated linear factors",
+              "Decompose P(x)/Q(x), where Q(x) has a nonrepeated irreducible quadratic factor",
+              "Decompose P(x)/Q(x), where Q(x) has a repeated irreducible quadratic factor",
+            ],
+          ],
+          [
+            "11-5-matrices-and-matrix-operations",
+            "Matrices and Matrix Operations",
+            ["Find the sum and difference of two matrices", "Find scalar multiples of a matrix", "Find the product of two matrices"],
+          ],
+          [
+            "11-6-solving-systems-with-gaussian-elimination",
+            "Solving Systems with Gaussian Elimination",
+            [
+              "Write the augmented matrix of a system of equations",
+              "Write the system of equations from an augmented matrix",
+              "Perform row operations on a matrix",
+              "Solve a system of linear equations using matrices",
+            ],
+          ],
+          ["11-7-solving-systems-with-inverses", "Solving Systems with Inverses", ["Find the inverse of a matrix", "Solve a system of linear equations using an inverse matrix"]],
+          [
+            "11-8-solving-systems-with-cramers-rule",
+            "Solving Systems with Cramer's Rule",
+            [
+              "Evaluate 2 × 2 determinants",
+              "Use Cramer's Rule to solve a system of equations in two variables",
+              "Evaluate 3 × 3 determinants",
+              "Use Cramer's Rule to solve a system of three equations in three variables",
+              "Know the properties of determinants",
+            ],
+          ],
+        ]),
+      },
+      {
+        n: 12,
+        title: "Analytic Geometry",
+        sections: sections("at", 12, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "12-1-the-ellipse",
+            "The Ellipse",
+            ["Write equations of ellipses in standard form", "Graph ellipses centered at the origin", "Graph ellipses not centered at the origin", "Solve applied problems involving ellipses"],
+          ],
+          [
+            "12-2-the-hyperbola",
+            "The Hyperbola",
+            [
+              "Locate a hyperbola's vertices and foci",
+              "Write equations of hyperbolas in standard form",
+              "Graph hyperbolas centered at the origin",
+              "Graph hyperbolas not centered at the origin",
+              "Solve applied problems involving hyperbolas",
+            ],
+          ],
+          [
+            "12-3-the-parabola",
+            "The Parabola",
+            ["Graph parabolas with vertices at the origin", "Write equations of parabolas in standard form", "Graph parabolas with vertices not at the origin", "Solve applied problems involving parabolas"],
+          ],
+          [
+            "12-4-rotation-of-axes",
+            "Rotation of Axes",
+            [
+              "Identify nondegenerate conic sections given their general form equations",
+              "Use rotation of axes formulas",
+              "Write equations of rotated conics in standard form",
+              "Identify conics without rotating axes",
+            ],
+          ],
+          [
+            "12-5-conic-sections-in-polar-coordinates",
+            "Conic Sections in Polar Coordinates",
+            ["Identify a conic in polar form", "Graph the polar equations of conics", "Define conics in terms of a focus and a directrix"],
+          ],
+        ]),
+      },
+      {
+        n: 13,
+        title: "Sequences, Probability, and Counting Theory",
+        sections: sections("at", 13, `${OS}/algebra-and-trigonometry-2e`, [
+          [
+            "13-1-sequences-and-their-notations",
+            "Sequences and Their Notations",
+            ["Write the terms of a sequence defined by an explicit formula", "Write the terms of a sequence defined by a recursive formula", "Use factorial notation"],
+          ],
+          [
+            "13-2-arithmetic-sequences",
+            "Arithmetic Sequences",
+            [
+              "Find the common difference for an arithmetic sequence",
+              "Write terms of an arithmetic sequence",
+              "Use a recursive formula for an arithmetic sequence",
+              "Use an explicit formula for an arithmetic sequence",
+            ],
+          ],
+          [
+            "13-3-geometric-sequences",
+            "Geometric Sequences",
+            [
+              "Find the common ratio for a geometric sequence",
+              "List the terms of a geometric sequence",
+              "Use a recursive formula for a geometric sequence",
+              "Use an explicit formula for a geometric sequence",
+            ],
+          ],
+          [
+            "13-4-series-and-their-notations",
+            "Series and Their Notations",
+            [
+              "Use summation notation",
+              "Use the formula for the sum of the first n terms of an arithmetic series",
+              "Use the formula for the sum of the first n terms of a geometric series",
+              "Use the formula for the sum of an infinite geometric series",
+              "Solve annuity problems",
+            ],
+          ],
+          [
+            "13-5-counting-principles",
+            "Counting Principles",
+            [
+              "Solve counting problems using the Addition Principle",
+              "Solve counting problems using the Multiplication Principle",
+              "Solve counting problems using permutations involving n distinct objects",
+              "Solve counting problems using combinations",
+              "Find the number of subsets of a given set",
+              "Solve counting problems using permutations involving n non-distinct objects",
+            ],
+          ],
+          ["13-6-binomial-theorem", "Binomial Theorem", ["Apply the Binomial Theorem"]],
+          [
+            "13-7-probability",
+            "Probability",
+            [
+              "Construct probability models",
+              "Compute probabilities of equally likely outcomes",
+              "Compute probabilities of the union of two events",
+              "Use the complement rule to find probabilities",
+              "Compute probability using counting theory",
+            ],
+          ],
+        ]),
+      },
     ],
   },
   {
@@ -490,7 +912,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13 };
 
 export interface SectionRef {
   book: Book;

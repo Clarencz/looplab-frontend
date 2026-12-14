@@ -16,6 +16,14 @@ import { ComplexPlane, DistanceMidpoint, ExtraneousRoot, InequalityLine, LinePai
 import { AbsV, ComposeMachine, InverseMirror, LineTests, Piecewise, RateWindow, Transform } from "@/book/visuals/ch3";
 import { BestFit, ModelBuilder, SlopeRate } from "@/book/visuals/ch4";
 import { Asymptotes, EndBehavior, Multiplicity, SyntheticDivision, Variation, VertexForm, ZeroHunt } from "@/book/visuals/ch5";
+import { CompoundInterest, ExpFit, ExpGraph, ExpSolve, GrowthModels, LogGraph, LogRuler, SlideRule } from "@/book/visuals/ch6";
+import { AngleDial, RightTriangle, SixFunctions, UnitCircle } from "@/book/visuals/ch7";
+import { InverseTrig, Sinusoid, TrigGraphs } from "@/book/visuals/ch8";
+import { AngleSum, Beats, DoubleAngle, IdentityCheck, TrigSolve } from "@/book/visuals/ch9";
+import { ComplexPolar, LawOfCosines, LawOfSines, Parametric, PolarGraph, PolarPoint, Vectors } from "@/book/visuals/ch10";
+import { MatrixGrid, NonlinearSystem, PartialFractions, RowReduce, System2 } from "@/book/visuals/ch11";
+import { Ellipse, Hyperbola, ParabolaFocus, PolarConic, RotatedConic } from "@/book/visuals/ch12";
+import { ArithGeo, Counting, DiceGrid, Pascal, SequencePlot, SeriesSum } from "@/book/visuals/ch13";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -87,4 +95,47 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "zero-hunt": { component: ZeroHunt },
   "asymptotes": { component: Asymptotes },
   "variation": { component: Variation },
+  "compound-interest": { component: CompoundInterest },
+  "exp-graph": { component: ExpGraph },
+  "log-ruler": { component: LogRuler },
+  "log-graph": { component: LogGraph },
+  "slide-rule": { component: SlideRule },
+  "exp-solve": { component: ExpSolve },
+  "growth-models": { component: GrowthModels },
+  "exp-fit": { component: ExpFit },
+  "angle-dial": { component: AngleDial },
+  "right-triangle": { component: RightTriangle },
+  "unit-circle": { component: UnitCircle },
+  "six-functions": { component: SixFunctions },
+  "sinusoid": { component: Sinusoid },
+  "trig-graphs": { component: TrigGraphs },
+  "inverse-trig": { component: InverseTrig },
+  "identity-check": { component: IdentityCheck },
+  "angle-sum": { component: AngleSum },
+  "double-angle": { component: DoubleAngle },
+  "beats": { component: Beats },
+  "trig-solve": { component: TrigSolve },
+  "law-of-sines": { component: LawOfSines },
+  "law-of-cosines": { component: LawOfCosines },
+  "polar-point": { component: PolarPoint },
+  "polar-graph": { component: PolarGraph },
+  "complex-polar": { component: ComplexPolar },
+  "parametric": { component: Parametric },
+  "vectors": { component: Vectors },
+  "system-2": { component: System2 },
+  "row-reduce": { component: RowReduce },
+  "nonlinear-system": { component: NonlinearSystem },
+  "partial-fractions": { component: PartialFractions },
+  "matrix-grid": { component: MatrixGrid },
+  "ellipse": { component: Ellipse },
+  "hyperbola": { component: Hyperbola },
+  "parabola-focus": { component: ParabolaFocus },
+  "rotated-conic": { component: RotatedConic },
+  "polar-conic": { component: PolarConic },
+  "sequence-plot": { component: SequencePlot },
+  "arith-geo": { component: ArithGeo },
+  "series-sum": { component: SeriesSum },
+  "counting": { component: Counting },
+  "pascal": { component: Pascal },
+  "dice-grid": { component: DiceGrid },
 };

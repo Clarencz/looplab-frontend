@@ -28,11 +28,19 @@ const FUNCTIONS: Record<string, (...args: number[]) => number> = {
   cosh: Math.cosh,
   tanh: Math.tanh,
   cbrt: Math.cbrt,
+  arcsin: Math.asin,
+  arccos: Math.acos,
+  arctan: Math.atan,
+  sec: (x: number) => 1 / Math.cos(x),
+  csc: (x: number) => 1 / Math.sin(x),
+  cot: (x: number) => 1 / Math.tan(x),
   sqrt: Math.sqrt,
   abs: Math.abs,
   exp: Math.exp,
   ln: Math.log,
-  log: Math.log10,
+  // log(x) is base 10; log(x, b) is base b (log_2(8) and log₂(8) are rewritten to logb(2, 8)).
+  log: (x: number, b?: number) => (b === undefined ? Math.log10(x) : Math.log(x) / Math.log(b)),
+  logb: (b: number, x: number) => Math.log(x) / Math.log(b),
   floor: Math.floor,
   ceil: Math.ceil,
   round: Math.round,
@@ -70,6 +78,10 @@ export function normalizeMathInput(input: string): string {
     .replace(/[×·⋅]/g, "*")
     .replace(/÷/g, "/")
     .replace(/π/g, "pi")
+    .replace(/θ/g, "theta")
+    .replace(/(sin|cos|tan)\s*(?:⁻¹|\^\s*\(\s*-1\s*\)|\^-1)/g, "a$1")
+    .replace(/[₀-₉]/g, (d) => String(d.charCodeAt(0) - 0x2080))
+    .replace(/log(?:_|(?=\d))(\d+(?:\.\d+)?|e)\s*\(/g, "logb($1,")
     .replace(/∛\s*(\d+(?:\.\d+)?|[a-zA-Z]\w*)/g, "cbrt($1)")
     .replace(/∛/g, "cbrt")
     .replace(/√\s*(\d+(?:\.\d+)?|[a-zA-Z]\w*)/g, "sqrt($1)")
@@ -187,10 +199,10 @@ export function evaluateExpression(
   }
 
   function parseTerm(): number {
-    let left = parsePower();
+    let left = parseUnary();
     while (peek()?.type === "op" && (peek() as { value: string }).value.match(/^[*/%]$/)) {
       const op = (consume() as { value: string }).value;
-      const right = parsePower();
+      const right = parseUnary();
       if (op === "*") left *= right;
       else if (op === "/") left /= right;
       else left %= right;
@@ -198,11 +210,12 @@ export function evaluateExpression(
     return left;
   }
 
+  // Unary minus binds looser than ^, as in written maths: -2^2 = -(2^2) = -4, while 2^-3 still works.
   function parsePower(): number {
-    const base = parseUnary();
+    const base = parsePrimary();
     if (peek()?.type === "op" && (peek() as { value: string }).value === "^") {
       consume();
-      const exp = parsePower();
+      const exp = parseUnary();
       return Math.pow(base, exp);
     }
     return base;
@@ -214,7 +227,7 @@ export function evaluateExpression(
       const val = parseUnary();
       return op === "-" ? -val : val;
     }
-    return parsePrimary();
+    return parsePower();
   }
 
   function parsePrimary(): number {

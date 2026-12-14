@@ -29,6 +29,7 @@ import { AreaRects, EpsilonDelta, LimitProbe, SecantTangent, Squeeze } from "@/b
 import { ChainRule, DerivativeGraph, ESlope, ImplicitTangent, InverseSlope, Motion, ProductRule } from "@/book/visuals/ca1-3";
 import { AntiderivFamily, ExtremaInterval, LHopital, Linearization, MeanValue, Newton, OptimizeBox, SlidingLadder } from "@/book/visuals/ca1-4";
 import { Accumulation, ArctanArea, LnArea, NetArea, NetChange, Substitution } from "@/book/visuals/ca1-5";
+import { ArcLength, Balance, BetweenCurves, DiskWasher, Shells, WorkSpring } from "@/book/visuals/ca1-6";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -171,4 +172,10 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "substitution": { component: Substitution },
   "ln-area": { component: LnArea },
   "arctan-area": { component: ArctanArea },
+  "between-curves": { component: BetweenCurves },
+  "disk-washer": { component: DiskWasher },
+  "shells": { component: Shells },
+  "arc-length": { component: ArcLength },
+  "work-spring": { component: WorkSpring },
+  "balance": { component: Balance },
 };

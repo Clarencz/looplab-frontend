@@ -24,6 +24,7 @@ import { CA1_2 } from "./lessons/ca1-2";
 import { CA1_3 } from "./lessons/ca1-3";
 import { CA1_4 } from "./lessons/ca1-4";
 import { CA1_5 } from "./lessons/ca1-5";
+import { CA1_6 } from "./lessons/ca1-6";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -1221,7 +1222,99 @@ export const BOOKS: Book[] = [
           "CA1",
         ),
       },
-      ...chapters(["Applications of Integration"]).map((c) => ({ ...c, n: c.n + 5 })),
+      {
+        n: 6,
+        title: "Applications of Integration",
+        sections: sections(
+          "calc1",
+          6,
+          `${OS}/calculus-volume-1`,
+          [
+            [
+              "6-1-areas-between-curves",
+              "Areas between Curves",
+              [
+                "Determine the area of a region between two curves by integrating with respect to the independent variable",
+                "Find the area of a compound region",
+                "Determine the area of a region between two curves by integrating with respect to the dependent variable",
+              ],
+            ],
+            [
+              "6-2-determining-volumes-by-slicing",
+              "Determining Volumes by Slicing",
+              [
+                "Determine the volume of a solid by integrating a cross-section (the slicing method)",
+                "Find the volume of a solid of revolution using the disk method",
+                "Find the volume of a solid of revolution with a cavity using the washer method",
+              ],
+            ],
+            [
+              "6-3-volumes-of-revolution-cylindrical-shells",
+              "Volumes of Revolution: Cylindrical Shells",
+              ["Calculate the volume of a solid of revolution by using the method of cylindrical shells", "Compare the different methods for calculating a volume of revolution"],
+            ],
+            [
+              "6-4-arc-length-of-a-curve-and-surface-area",
+              "Arc Length of a Curve and Surface Area",
+              ["Determine the length of a curve, y = f(x), between two points", "Determine the length of a curve, x = g(y), between two points", "Find the surface area of a solid of revolution"],
+            ],
+            [
+              "6-5-physical-applications",
+              "Physical Applications",
+              [
+                "Determine the mass of a one-dimensional object from its linear density function",
+                "Determine the mass of a two-dimensional circular object from its radial density function",
+                "Calculate the work done by a variable force acting along a line",
+                "Calculate the work done in pumping a liquid from one height to another",
+                "Find the hydrostatic force against a submerged vertical plate",
+              ],
+            ],
+            [
+              "6-6-moments-and-centers-of-mass",
+              "Moments and Centers of Mass",
+              [
+                "Find the center of mass of objects distributed along a line",
+                "Locate the center of mass of a thin plate",
+                "Use symmetry to help locate the centroid of a thin plate",
+                "Apply the theorem of Pappus for volume",
+              ],
+            ],
+            [
+              "6-7-integrals-exponential-functions-and-logarithms",
+              "Integrals, Exponential Functions, and Logarithms",
+              [
+                "Write the definition of the natural logarithm as an integral",
+                "Recognize the derivative of the natural logarithm",
+                "Integrate functions involving the natural logarithmic function",
+                "Define the number e through an integral",
+                "Recognize the derivative and integral of the exponential function",
+                "Prove properties of logarithms and exponential functions using integrals",
+                "Express general logarithmic and exponential functions in terms of natural logarithms and exponentials",
+              ],
+            ],
+            [
+              "6-8-exponential-growth-and-decay",
+              "Exponential Growth and Decay",
+              [
+                "Use the exponential growth model in applications, including population growth and compound interest",
+                "Explain the concept of doubling time",
+                "Use the exponential decay model in applications, including radioactive decay and Newton's law of cooling",
+                "Explain the concept of half-life",
+              ],
+            ],
+            [
+              "6-9-calculus-of-the-hyperbolic-functions",
+              "Calculus of the Hyperbolic Functions",
+              [
+                "Apply the formulas for derivatives and integrals of the hyperbolic functions",
+                "Apply the formulas for the derivatives of the inverse hyperbolic functions and their associated integrals",
+                "Describe the common applied conditions of a catenary curve",
+              ],
+            ],
+          ],
+          "CA1",
+        ),
+      },
     ],
   },
   {
@@ -1315,7 +1408,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5, ...CA1_6 };
 
 export interface SectionRef {
   book: Book;

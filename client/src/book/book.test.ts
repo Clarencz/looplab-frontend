@@ -21,6 +21,7 @@ import { PROBES, largestDelta, riemann } from "./visuals/ca1-2";
 import { DFUNCS, IMPLICIT, MOTIONS, deriv } from "./visuals/ca1-3";
 import { NEWTONS, newton, rootsOn } from "./visuals/ca1-4";
 import { simpson } from "./visuals/ca1-5";
+import { chordLength } from "./visuals/ca1-6";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -389,6 +390,10 @@ describe("instrument maths", () => {
     expect(simpson((t) => 1 / t, 1, Math.E)).toBeCloseTo(1, 8);
     expect(simpson((t) => 1 / (1 + t * t), 0, 1)).toBeCloseTo(Math.PI / 4, 8);
     expect(simpson((t) => Math.abs(t * t - 4 * t + 3), 0, 4, 4000)).toBeCloseTo(4, 3);
+  });
+  it("approximates arc length by chords", () => {
+    expect(chordLength((x) => 2 * x, 0, 3, 1)).toBeCloseTo(3 * Math.sqrt(5), 10);
+    expect(chordLength((x) => (2 / 3) * x ** 1.5, 0, 3, 2000)).toBeCloseTo(14 / 3, 5);
   });
   it("finds where exponentials overtake powers", () => {
     expect(crossover(2, 10)).toBe(59);

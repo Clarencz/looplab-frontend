@@ -26,6 +26,7 @@ import { CA1_4 } from "./lessons/ca1-4";
 import { CA1_5 } from "./lessons/ca1-5";
 import { CA1_6 } from "./lessons/ca1-6";
 import { CA2_3 } from "./lessons/ca2-3";
+import { CA2_4 } from "./lessons/ca2-4";
 
 export interface BookSection {
   /** e.g. "at-1-3" */
@@ -1392,9 +1393,60 @@ export const BOOKS: Book[] = [
           "CA2",
         ),
       },
-      ...chapters(["Introduction to Differential Equations", "Sequences and Series", "Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
+      {
+        n: 4,
+        title: "Introduction to Differential Equations",
+        sections: sections(
+          "calc2",
+          4,
+          `${OS}/calculus-volume-2`,
+          [
+            [
+              "4-1-basics-of-differential-equations",
+              "Basics of Differential Equations",
+              [
+                "Identify the order of a differential equation",
+                "Explain what is meant by a solution to a differential equation",
+                "Distinguish between the general solution and a particular solution of a differential equation",
+                "Identify an initial-value problem",
+                "Identify whether a given function is a solution to a differential equation or an initial-value problem",
+              ],
+            ],
+            [
+              "4-2-direction-fields-and-numerical-methods",
+              "Direction Fields and Numerical Methods",
+              [
+                "Draw the direction field for a given first-order differential equation",
+                "Use a direction field to draw a solution curve of a first-order differential equation",
+                "Use Euler's Method to approximate the solution to a first-order differential equation",
+              ],
+            ],
+            ["4-3-separable-equations", "Separable Equations", ["Use separation of variables to solve a differential equation", "Solve applications using separation of variables"]],
+            [
+              "4-4-the-logistic-equation",
+              "The Logistic Equation",
+              [
+                "Describe the concept of environmental carrying capacity in the logistic model of population growth",
+                "Draw a direction field for a logistic equation and interpret the solution curves",
+                "Solve a logistic equation and interpret the results",
+              ],
+            ],
+            [
+              "4-5-first-order-linear-equations",
+              "First-order Linear Equations",
+              [
+                "Write a first-order linear differential equation in standard form",
+                "Find an integrating factor and use it to solve a first-order linear differential equation",
+                "Solve applied problems involving first-order linear differential equations",
+              ],
+            ],
+          ],
+          "CA2",
+        ),
+      },
+      ...chapters(["Sequences and Series", "Power Series", "Parametric Equations and Polar Coordinates"]).map((c) => ({
         ...c,
-        n: c.n + 3,
+        n: c.n + 4,
       })),
     ],
   },
@@ -1471,7 +1523,7 @@ export const BOOKS: Book[] = [
 ];
 
 /** Written lessons by section id. */
-export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5, ...CA1_6, ...CA2_3 };
+export const LESSONS: Record<string, BookLesson> = { ...AT1, ...AT2, ...AT3, ...AT4, ...AT5, ...AT6, ...AT7, ...AT8, ...AT9, ...AT10, ...AT11, ...AT12, ...AT13, ...CA1_1, ...CA1_2, ...CA1_3, ...CA1_4, ...CA1_5, ...CA1_6, ...CA2_3, ...CA2_4 };
 
 export interface SectionRef {
   book: Book;

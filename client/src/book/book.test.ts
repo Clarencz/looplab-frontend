@@ -23,6 +23,7 @@ import { NEWTONS, newton, rootsOn } from "./visuals/ca1-4";
 import { simpson } from "./visuals/ca1-5";
 import { chordLength } from "./visuals/ca1-6";
 import { COVERS, PARTS, RULEFUNCS, TABLE, midpointRule, partsAreas, simpsonRule, spikeArea, tailArea, trapezoidRule, trigStrategy } from "./visuals/ca2-3";
+import { LINEARS, ODES, coolTime, cooling, euler, logistic, residual, rk4 } from "./visuals/ca2-4";
 import { absSolution, linear, lineThrough, quadRoots, radicalCandidates } from "./visuals/ch2";
 
 function canonical(ex: Exercise): string {
@@ -455,5 +456,25 @@ describe("instrument maths", () => {
     expect(tailArea(2, 1e9)).toBeCloseTo(1, 8);
     expect(tailArea(1, Math.E)).toBeCloseTo(1, 12);
     expect(spikeArea(0.5, 1e-12)).toBeCloseTo(2, 5);
+  });
+  it("checks the differential-equation instruments", () => {
+    for (const q of ODES) for (const c of q.cands) expect(residual(q, c, 1.7) < 0.01, `${q.eq} / ${c.name}`).toBe(c.ok);
+    const e = euler((_x, y) => y, 0, 1, 0.5, 1);
+    expect(e.at(-1)).toEqual([1, 2.25]);
+    expect(euler((x, y) => x - y, 0, 1, 0.5, 1).at(-1)![1]).toBeCloseTo(0.5, 12);
+    expect(rk4((_x, y) => y, 0, 1, 1).at(-1)![1]).toBeCloseTo(Math.E, 10);
+    expect(cooling(90, 20, 0.08, 10)).toBeCloseTo(51.45, 2);
+    expect(coolTime(90, 20, 0.08, 60)).toBeCloseTo(Math.log(1.75) / 0.08, 10);
+    expect(coolTime(90, 20, 0.08, 10)).toBeNaN();
+    expect(logistic(5, 0.5, 80, Math.log(15) / 0.5)).toBeCloseTo(40, 8);
+    const lg = rk4((_t, P) => 0.5 * P * (1 - P / 80), 0, 5, 10).at(-1)![1];
+    expect(lg).toBeCloseTo(logistic(5, 0.5, 80, 10), 6);
+    for (const l of LINEARS) {
+      const end = rk4((x, y) => l.Q(x) - l.P(x) * y, l.x0, 2.5, l.x0 + 2).at(-1)!;
+      expect(end[1]).toBeCloseTo(l.sol(end[0], 2.5), 6);
+    }
+  });
+  it("never nests a live value inside a coloured span (the markup can't parse it)", () => {
+    for (const [id, l] of Object.entries(LESSONS)) expect(JSON.stringify(l.blocks), id).not.toMatch(/\{\{[A-Za-z]+\|[^}]*\{\{/);
   });
 });

@@ -31,6 +31,7 @@ import { AntiderivFamily, ExtremaInterval, LHopital, Linearization, MeanValue, N
 import { Accumulation, ArctanArea, LnArea, NetArea, NetChange, Substitution } from "@/book/visuals/ca1-5";
 import { ArcLength, Balance, BetweenCurves, DiskWasher, Shells, WorkSpring } from "@/book/visuals/ca1-6";
 import { CoverUp, ImproperTail, NumericRules, PartsArea, TableCheck, TrigPowers, TrigSubTriangle } from "@/book/visuals/ca2-3";
+import { Cooling, IntegratingFactor, Logistic, SlopeField, SolutionCheck } from "@/book/visuals/ca2-4";
 import { AreaModel, ExponentTiles, FactorHunt, HoleGraph, NumberNest, OpOrder, RootSquare, ScaleDial, SquareCut } from "@/book/visuals/ch1";
 
 /** Every picture a lesson can place, by id. The four original labs are "bench" pictures. */
@@ -186,4 +187,9 @@ export const VISUALS: Record<string, { component: ComponentType; bench?: boolean
   "table-check": { component: TableCheck },
   "numeric-rules": { component: NumericRules },
   "improper-tail": { component: ImproperTail },
+  "solution-check": { component: SolutionCheck },
+  "slope-field": { component: SlopeField },
+  "cooling": { component: Cooling },
+  "logistic": { component: Logistic },
+  "integrating-factor": { component: IntegratingFactor },
 };
